@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barangay Health Worker Dashboard</title>
+    <link rel="stylesheet" href="../style/BHW.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2><i class="fas fa-heartbeat"></i> BHW Dashboard</h2>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="BHW.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="patients.html"><i class="fas fa-users"></i> Patients</a></li>
+                <li><a href="immunization.html"><i class="fas fa-syringe"></i> Immunizations</a></li>
+                <li><a href="prenatal.html"><i class="fas fa-baby"></i> Prenatal</a></li>
+                <li><a href="reports.html"><i class="fas fa-chart-line"></i> Reports</a></li>
+                <li><a href="settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+                <li><a href="index.html"><i class="fas fa-sign-out-alt"></i> Exit</a></li>
+            </ul>
+        </nav>
+    </div>
+    <div class="main-content">
+        <header>
+            <h1><i class="fas fa-stethoscope"></i> Barangay Health Station</h1>
+            <div class="user-info">
+                <span>Welcome, Health Worker</span>
+                <i class="fas fa-user-circle"></i>
+            </div>
+        </header>
+        <main>
+            <section class="cards">
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h2>Total Patients</h2>
+                    <p>150</p>
+                    <span class="trend up"><i class="fas fa-arrow-up"></i> +5%</span>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-syringe"></i>
+                    </div>
+                    <h2>Immunization Today</h2>
+                    <p>25</p>
+                    <span class="trend up"><i class="fas fa-arrow-up"></i> +12%</span>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-baby"></i>
+                    </div>
+                    <h2>Prenatal Checkups</h2>
+                    <p>10</p>
+                    <span class="trend neutral"><i class="fas fa-minus"></i> 0%</span>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h2>Active Cases</h2>
+                    <p>5</p>
+                    <span class="trend down"><i class="fas fa-arrow-down"></i> -8%</span>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h2>AI Health Insights</h2>
+                    <p>3</p>
+                    <span class="trend up"><i class="fas fa-arrow-up"></i> +25%</span>
+                </div>
+            </section>
+            <section class="data-analytics">
+                <h2><i class="fas fa-chart-bar"></i> Data Analytics</h2>
+                <div class="analytics-cards">
+                    <div class="analytics-card">
+                        <div class="analytics-header">
+                            <i class="fas fa-calendar-week"></i>
+                            <h3>Weekly Trends</h3>
+                        </div>
+                        <div class="analytics-content">
+                            <div class="column-chart">
+                                <div class="column-item">
+                                    <span class="column-value">18%</span>
+                                    <div class="column-bar-container">
+                                        <div class="column-bar" style="height: 18%;"></div>
+                                    </div>
+                                    <span class="column-label">Patient Registrations</span>
+                                </div>
+                                <div class="column-item">
+                                    <span class="column-value">12%</span>
+                                    <div class="column-bar-container">
+                                        <div class="column-bar" style="height: 12%;"></div>
+                                    </div>
+                                    <span class="column-label">Immunization Rate</span>
+                                </div>
+                                <div class="column-item">
+                                    <span class="column-value">8%</span>
+                                    <div class="column-bar-container">
+                                        <div class="column-bar" style="height: 8%;"></div>
+                                    </div>
+                                    <span class="column-label">Checkup Compliance</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <div class="analytics-header">
+                            <i class="fas fa-users"></i>
+                            <h3>Demographics</h3>
+                        </div>
+                        <div class="analytics-content">
+                            <div class="column-chart">
+                                <div class="column-item">
+                                    <span class="column-value">35%</span>
+                                    <div class="column-bar-container">
+                                        <div class="column-bar" style="height: 35%;"></div>
+                                    </div>
+                                    <span class="column-label">Age Group 0-18</span>
+                                </div>
+                                <div class="column-item">
+                                    <span class="column-value">55%</span>
+                                    <div class="column-bar-container">
+                                        <div class="column-bar" style="height: 55%;"></div>
+                                    </div>
+                                    <span class="column-label">Age Group 19-65</span>
+                                </div>
+                                <div class="column-item">
+                                    <span class="column-value">10%</span>
+                                    <div class="column-bar-container">
+                                        <div class="column-bar" style="height: 10%;"></div>
+                                    </div>
+                                    <span class="column-label">Age Group 65+</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <div class="analytics-header">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <h3>Geographic Distribution</h3>
+                        </div>
+                        <div class="analytics-content">
+                            <div class="column-chart">
+                                <div class="column-item">
+                                    <span class="column-value">92%</span>
+                                    <div class="column-bar-container">
+                                        <div class="column-bar" style="height: 92%;"></div>
+                                    </div>
+                                    <span class="column-label">Zone A Coverage</span>
+                                </div>
+                                <div class="column-item">
+                                    <span class="column-value">87%</span>
+                                    <div class="column-bar-container">
+                                        <div class="column-bar" style="height: 87%;"></div>
+                                    </div>
+                                    <span class="column-label">Zone B Coverage</span>
+                                </div>
+                                <div class="column-item">
+                                    <span class="column-value">95%</span>
+                                    <div class="column-bar-container">
+                                        <div class="column-bar" style="height: 95%;"></div>
+                                    </div>
+                                    <span class="column-label">Zone C Coverage</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="recent-activities">
+                <h2><i class="fas fa-history"></i> Recent Activities</h2>
+                <ul>
+                    <li><i class="fas fa-user-plus"></i> Patient John Doe registered on 2023-10-01</li>
+                    <li><i class="fas fa-syringe"></i> Immunization record added for Jane Smith</li>
+                    <li><i class="fas fa-baby"></i> Prenatal checkup completed for Mary Johnson</li>
+                    <li><i class="fas fa-file-medical"></i> Health record updated for Robert Brown</li>
+                </ul>
+            </section>
+            <section class="ai-insights">
+                <h2><i class="fas fa-brain"></i> AI Health Insights</h2>
+                <div class="insight-card">
+                    <p><i class="fas fa-lightbulb"></i> Based on recent data, there is a 15% increase in prenatal checkups this month. Consider increasing resources for maternal health.</p>
+                    <div class="insight-stats">
+                        <span>Trend: <strong>Positive</strong></span>
+                        <span>Confidence: <strong>92%</strong></span>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

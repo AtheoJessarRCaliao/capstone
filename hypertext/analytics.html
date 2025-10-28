@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Dashboard - AI-DSUHIS</title>
+    <link rel="stylesheet" href="../style/CHO.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Additional professional styling for analytics.html */
+        .analytics-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        .overview-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .overview-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #27374D 60%, #9DB2BF 30%, #DDE6ED 10%);
+        }
+        .overview-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        .overview-icon {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            color: #27374D;
+        }
+        .overview-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        .overview-card .value {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #34495e;
+            margin-bottom: 10px;
+        }
+        .overview-card .change {
+            font-size: 0.95rem;
+            padding: 5px 12px;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .change.positive {
+            background: #d4edda;
+            color: #155724;
+        }
+        .change.negative {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .charts-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .chart-container {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .chart-container h3 {
+            margin-bottom: 20px;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.3rem;
+        }
+        .bar-chart {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            height: 250px;
+            padding: 20px 0;
+        }
+        .bar-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            max-width: 80px;
+        }
+        .bar-value {
+            font-weight: bold;
+            color: #27374D;
+            font-size: 0.9rem;
+        }
+        .bar-container {
+            width: 100%;
+            height: 200px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            background: #f8f9fa;
+            border-radius: 5px 5px 0 0;
+            position: relative;
+        }
+        .bar {
+            width: 70%;
+            background: linear-gradient(to top, #27374D, #F7931E);
+            border-radius: 5px 5px 0 0;
+            transition: height 0.3s ease;
+        }
+        .bar-label {
+            font-weight: 600;
+            color: #555;
+            font-size: 0.8rem;
+            text-align: center;
+        }
+        .line-chart {
+            position: relative;
+            height: 250px;
+            padding: 20px;
+        }
+        .line-chart svg {
+            width: 100%;
+            height: 100%;
+        }
+        .insights-section {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+        .insights-section h3 {
+            margin-bottom: 20px;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.3rem;
+        }
+        .insight-item {
+            background: linear-gradient(135deg, #27374D 0%, #F7931E 100%);
+            color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+        .insight-item p {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 1rem;
+        }
+        .insight-metrics {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .insight-metrics span {
+            background: rgba(255,255,255,0.2);
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+        .reports-section {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .reports-section h3 {
+            margin-bottom: 20px;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.3rem;
+        }
+        .report-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .report-card {
+            border: 2px solid #e1e8ed;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .report-card:hover {
+            border-color: #27374D;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255,107,53,0.2);
+        }
+        .report-icon {
+            font-size: 2.5rem;
+            color: #27374D;
+            margin-bottom: 15px;
+        }
+        .report-card h4 {
+            margin-bottom: 10px;
+            color: #2c3e50;
+            font-size: 1.1rem;
+        }
+        .report-card p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        .report-btn {
+            background: linear-gradient(135deg, #27374D 0%, #F7931E 100%);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        .report-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(255,107,53,0.4);
+        }
+        @media (max-width: 768px) {
+            .charts-section {
+                grid-template-columns: 1fr;
+            }
+            .analytics-overview {
+                grid-template-columns: 1fr;
+            }
+            .report-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2><i class="fas fa-hospital"></i> CHO Dashboard</h2>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="CHO.html"><i class="fas fa-tachometer-alt"></i> City Overview</a></li>
+                <li><a href="city_patient.html"><i class="fas fa-users"></i> City Patients</a></li>
+                <li><a href="analytics.html" class="active"><i class="fas fa-chart-line"></i> Analytics</a></li>
+                <li><a href="system_settings.html"><i class="fas fa-cog"></i> System Settings</a></li>
+                <li><a href="index.html"><i class="fas fa-sign-out-alt"></i> Exit</a></li>
+            </ul>
+        </nav>
+    </div>
+    <div class="main-content">
+        <header>
+            <h1><i class="fas fa-chart-line"></i> Analytics Dashboard</h1>
+            <div class="user-info">
+                <span>Welcome, City Health Officer</span>
+                <i class="fas fa-user-tie"></i>
+            </div>
+        </header>
+        <main>
+            <section class="analytics-overview">
+                <div class="overview-card">
+                    <div class="overview-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Total Health Records</h3>
+                    <div class="value">1,247,890</div>
+                    <span class="change positive"><i class="fas fa-arrow-up"></i> +12.5%</span>
+                </div>
+                <div class="overview-card">
+                    <div class="overview-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>AI Predictions Generated</h3>
+                    <div class="value">8,432</div>
+                    <span class="change positive"><i class="fas fa-arrow-up"></i> +23.1%</span>
+                </div>
+                <div class="overview-card">
+                    <div class="overview-icon">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <h3>Data Accuracy Rate</h3>
+                    <div class="value">96.8%</div>
+                    <span class="change positive"><i class="fas fa-arrow-up"></i> +2.3%</span>
+                </div>
+                <div class="overview-card">
+                    <div class="overview-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Avg Response Time</h3>
+                    <div class="value">2.4s</div>
+                    <span class="change negative"><i class="fas fa-arrow-down"></i> -0.8%</span>
+                </div>
+            </section>
+
+            <section class="charts-section">
+                <div class="chart-container">
+                    <h3><i class="fas fa-chart-bar"></i> Health Coverage by Zone</h3>
+                    <div class="bar-chart">
+                        <div class="bar-item">
+                            <span class="bar-value">98%</span>
+                            <div class="bar-container">
+                                <div class="bar" style="height: 98%;"></div>
+                            </div>
+                            <span class="bar-label">Zone A</span>
+                        </div>
+                        <div class="bar-item">
+                            <span class="bar-value">94%</span>
+                            <div class="bar-container">
+                                <div class="bar" style="height: 94%;"></div>
+                            </div>
+                            <span class="bar-label">Zone B</span>
+                        </div>
+                        <div class="bar-item">
+                            <span class="bar-value">96%</span>
+                            <div class="bar-container">
+                                <div class="bar" style="height: 96%;"></div>
+                            </div>
+                            <span class="bar-label">Zone C</span>
+                        </div>
+                        <div class="bar-item">
+                            <span class="bar-value">92%</span>
+                            <div class="bar-container">
+                                <div class="bar" style="height: 92%;"></div>
+                            </div>
+                            <span class="bar-label">Zone D</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <h3><i class="fas fa-chart-line"></i> Disease Trends (Last 6 Months)</h3>
+                    <div class="line-chart">
+                        <!-- Placeholder for line chart - in a real implementation, use Chart.js or similar -->
+                        <svg viewBox="0 0 400 200">
+                            <polyline fill="none" stroke="#FF6B35" stroke-width="3" points="0,150 50,140 100,130 150,120 200,110 250,100 300,90 350,80 400,70"/>
+                            <circle cx="0" cy="150" r="4" fill="#FF6B35"/>
+                            <circle cx="50" cy="140" r="4" fill="#FF6B35"/>
+                            <circle cx="100" cy="130" r="4" fill="#FF6B35"/>
+                            <circle cx="150" cy="120" r="4" fill="#FF6B35"/>
+                            <circle cx="200" cy="110" r="4" fill="#FF6B35"/>
+                            <circle cx="250" cy="100" r="4" fill="#FF6B35"/>
+                            <circle cx="300" cy="90" r="4" fill="#FF6B35"/>
+                            <circle cx="350" cy="80" r="4" fill="#FF6B35"/>
+                            <circle cx="400" cy="70" r="4" fill="#FF6B35"/>
+                        </svg>
+                        <div style="display: flex; justify-content: space-between; margin-top: 10px; font-size: 0.8rem; color: #666;">
+                            <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="insights-section">
+                <h3><i class="fas fa-brain"></i> AI-Powered Health Insights</h3>
+                <div class="insight-item">
+                    <p><i class="fas fa-lightbulb"></i> Predictive analytics indicate a 15% increase in cardiovascular cases in Zone B over the next quarter. Early intervention programs recommended for high-risk patients.</p>
+                    <div class="insight-metrics">
+                        <span>Confidence: <strong>91%</strong></span>
+                        <span>Impact: <strong>High</strong></span>
+                        <span>Action: <strong>Preventive Care</strong></span>
+                    </div>
+                </div>
+                <div class="insight-item">
+                    <p><i class="fas fa-chart-line"></i> Immunization coverage has improved by 8% city-wide. Continue monitoring rural areas for potential gaps in coverage.</p>
+                    <div class="insight-metrics">
+                        <span>Confidence: <strong>87%</strong></span>
+                        <span>Impact: <strong>Medium</strong></span>
+                        <span>Action: <strong>Targeted Campaigns</strong></span>
+                    </div>
+                </div>
+                <div class="insight-item">
+                    <p><i class="fas fa-users-cog"></i> AI analysis suggests optimizing BHW deployment in Zone C based on patient load patterns. Redistribution could improve response times by 20%.</p>
+                    <div class="insight-metrics">
+                        <span>Confidence: <strong>89%</strong></span>
+                        <span>Impact: <strong>Medium</strong></span>
+                        <span>Action: <strong>Resource Optimization</strong></span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="reports-section">
+                <h3><i class="fas fa-file-alt"></i> Generated Reports</h3>
+                <div class="report-list">
+                    <div class="report-card">
+                        <div class="report-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <h4>Monthly Health Summary</h4>
+                        <p>Comprehensive overview of city health metrics for October 2023</p>
+                        <button class="report-btn">Download PDF</button>
+                    </div>
+                    <div class="report-card">
+                        <div class="report-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <h4>Disease Surveillance Report</h4>
+                        <p>Analysis of communicable diseases and outbreak patterns</p>
+                        <button class="report-btn">Download PDF</button>
+                    </div>
+                    <div class="report-card">
+                        <div class="report-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h4>Population Health Analysis</h4>
+                        <p>Demographic insights and health trends by barangay</p>
+                        <button class="report-btn">Download PDF</button>
+                    </div>
+                    <div class="report-card">
+                        <div class="report-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h4>AI Performance Metrics</h4>
+                        <p>Evaluation of AI prediction accuracy and system performance</p>
+                        <button class="report-btn">Download PDF</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

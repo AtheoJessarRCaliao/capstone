@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prenatal Care - BHW Dashboard</title>
+    <link rel="stylesheet" href="../style/BHW.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2><i class="fas fa-heartbeat"></i> BHW Dashboard</h2>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="BHW.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="patients.html"><i class="fas fa-users"></i> Patients</a></li>
+                <li><a href="immunization.html"><i class="fas fa-syringe"></i> Immunizations</a></li>
+                <li><a href="prenatal.html"><i class="fas fa-baby"></i> Prenatal</a></li>
+                <li><a href="reports.html"><i class="fas fa-chart-line"></i> Reports</a></li>
+                <li><a href="settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+                <li><a href="index.html"><i class="fas fa-sign-out-alt"></i> Exit</a></li>
+            </ul>
+        </nav>
+    </div>
+    <div class="main-content">
+        <header>
+            <h1><i class="fas fa-baby"></i> Prenatal Care Management</h1>
+            <div class="user-info">
+                <span>Welcome, Health Worker</span>
+                <i class="fas fa-user-circle"></i>
+            </div>
+        </header>
+        <main>
+            <section class="cards">
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-baby"></i>
+                    </div>
+                    <h2>Active Prenatal Cases</h2>
+                    <p>18</p>
+                    <span class="trend up"><i class="fas fa-arrow-up"></i> +15%</span>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h2>Checkups This Week</h2>
+                    <p>12</p>
+                    <span class="trend up"><i class="fas fa-arrow-up"></i> +8%</span>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h2>High-Risk Pregnancies</h2>
+                    <p>3</p>
+                    <span class="trend neutral"><i class="fas fa-minus"></i> 0%</span>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-birthday-cake"></i>
+                    </div>
+                    <h2>Due This Month</h2>
+                    <p>5</p>
+                    <span class="trend up"><i class="fas fa-arrow-up"></i> +25%</span>
+                </div>
+            </section>
+            <div class="content-grid">
+                <section class="quick-actions">
+                    <h2><i class="fas fa-bolt"></i> Quick Actions</h2>
+                    <div class="action-buttons">
+                        <button class="action-btn"><i class="fas fa-plus"></i> New Prenatal Registration</button>
+                        <button class="action-btn"><i class="fas fa-calendar-plus"></i> Schedule Checkup</button>
+                        <button class="action-btn"><i class="fas fa-file-medical"></i> Record Checkup</button>
+                    </div>
+                </section>
+                <section class="recent-activities">
+                    <h2><i class="fas fa-history"></i> Recent Prenatal Activities</h2>
+                    <ul>
+                        <li><i class="fas fa-plus"></i> New prenatal case registered for Elena Vargas</li>
+                        <li><i class="fas fa-calendar-check"></i> Monthly checkup completed for Rosa Martinez</li>
+                        <li><i class="fas fa-heartbeat"></i> High-risk monitoring initiated for Carmen Lopez</li>
+                        <li><i class="fas fa-birthday-cake"></i> Delivery preparation for Ana Rivera</li>
+                    </ul>
+                </section>
+            </div>
+            <section class="prenatal-schedule">
+                <h2><i class="fas fa-calendar"></i> Upcoming Prenatal Checkups</h2>
+                <div class="prenatal-cards">
+                    <div class="prenatal-card">
+                        <div class="prenatal-date">
+                            <h3>2023-10-05</h3>
+                        </div>
+                        <div class="prenatal-info">
+                            <h4>Maria Santos</h4>
+                            <p>Gestation: 24 weeks</p>
+                            <span class="status normal">Normal</span>
+                        </div>
+                        <div class="prenatal-actions">
+                            <button class="btn-small">View</button>
+                            <button class="btn-small">Schedule</button>
+                        </div>
+                    </div>
+                    <div class="prenatal-card">
+                        <div class="prenatal-date">
+                            <h3>2023-10-07</h3>
+                        </div>
+                        <div class="prenatal-info">
+                            <h4>Josefina Reyes</h4>
+                            <p>Gestation: 32 weeks</p>
+                            <span class="status high-risk">High Risk</span>
+                        </div>
+                        <div class="prenatal-actions">
+                            <button class="btn-small">View</button>
+                            <button class="btn-small">Schedule</button>
+                        </div>
+                    </div>
+                    <div class="prenatal-card">
+                        <div class="prenatal-date">
+                            <h3>2023-10-10</h3>
+                        </div>
+                        <div class="prenatal-info">
+                            <h4>Luisa Fernandez</h4>
+                            <p>Gestation: 28 weeks</p>
+                            <span class="status normal">Normal</span>
+                        </div>
+                        <div class="prenatal-actions">
+                            <button class="btn-small">View</button>
+                            <button class="btn-small">Schedule</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- New Prenatal Registration Modal -->
+    <div id="prenatalModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-plus"></i> New Prenatal Registration</h2>
+                <span class="close" id="prenatalCloseBtn">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="prenatalForm">
+                    <div class="form-section">
+                        <h3><i class="fas fa-user"></i> Patient Information</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="prPatientName">Patient Name *</label>
+                                <select id="prPatientName" name="prPatientName" required>
+                                    <option value="">Select Patient</option>
+                                    <option value="john-doe">John Doe</option>
+                                    <option value="jane-smith">Jane Smith</option>
+                                    <option value="mary-johnson">Mary Johnson</option>
+                                    <option value="anna-garcia">Anna Garcia</option>
+                                    <option value="roberto-santos">Roberto Santos</option>
+                                    <option value="maria-cruz">Maria Cruz</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="prPatientId">Patient ID</label>
+                                <input type="text" id="prPatientId" name="prPatientId" readonly placeholder="Auto-filled">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="prAge">Age *</label>
+                                <input type="number" id="prAge" name="prAge" required min="12" max="50">
+                            </div>
+                            <div class="form-group">
+                                <label for="prContact">Contact Number</label>
+                                <input type="tel" id="prContact" name="prContact" placeholder="e.g., +63 912 345 6789">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="prAddress">Address *</label>
+                                <textarea id="prAddress" name="prAddress" required placeholder="Complete address"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-baby"></i> Pregnancy Details</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="prLMP">Last Menstrual Period (LMP) *</label>
+                                <input type="date" id="prLMP" name="prLMP" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="prEDD">Estimated Due Date (EDD)</label>
+                                <input type="date" id="prEDD" name="prEDD" readonly placeholder="Auto-calculated">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="prGravida">Gravida (Number of Pregnancies) *</label>
+                                <input type="number" id="prGravida" name="prGravida" required min="1">
+                            </div>
+                            <div class="form-group">
+                                <label for="prPara">Para (Number of Live Births)</label>
+                                <input type="number" id="prPara" name="prPara" min="0">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="prGestationalAge">Current Gestational Age (weeks)</label>
+                                <input type="number" id="prGestationalAge" name="prGestationalAge" readonly placeholder="Auto-calculated">
+                            </div>
+                            <div class="form-group">
+                                <label for="prRiskLevel">Risk Level</label>
+                                <select id="prRiskLevel" name="prRiskLevel">
+                                    <option value="low">Low Risk</option>
+                                    <option value="moderate">Moderate Risk</option>
+                                    <option value="high">High Risk</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-heartbeat"></i> Medical History</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="prBloodType">Blood Type</label>
+                                <select id="prBloodType" name="prBloodType">
+                                    <option value="">Select Blood Type</option>
+                                    <option value="A+">A+</option>
+                                    <option value="A-">A-</option>
+                                    <option value="B+">B+</option>
+                                    <option value="B-">B-</option>
+                                    <option value="AB+">AB+</option>
+                                    <option value="AB-">AB-</option>
+                                    <option value="O+">O+</option>
+                                    <option value="O-">O-</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="prAllergies">Allergies</label>
+                                <input type="text" id="prAllergies" name="prAllergies" placeholder="e.g., Penicillin, Shellfish">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="prMedicalConditions">Pre-existing Medical Conditions</label>
+                                <textarea id="prMedicalConditions" name="prMedicalConditions" placeholder="e.g., Diabetes, Hypertension"></textarea>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="prPreviousPregnancyComplications">Previous Pregnancy Complications</label>
+                                <textarea id="prPreviousPregnancyComplications" name="prPreviousPregnancyComplications" placeholder="Details of any complications in previous pregnancies"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-calendar-check"></i> Registration Details</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="prRegistrationDate">Registration Date *</label>
+                                <input type="date" id="prRegistrationDate" name="prRegistrationDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="prRegisteredBy">Registered By *</label>
+                                <input type="text" id="prRegisteredBy" name="prRegisteredBy" required placeholder="Health Worker Name">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="prNotes">Additional Notes</label>
+                                <textarea id="prNotes" name="prNotes" placeholder="Any special notes or observations"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancelPrenatalBtn">Cancel</button>
+                <button type="submit" form="prenatalForm" class="btn btn-primary" id="submitPrenatalBtn">Register Patient</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get modal elements
+        const prenatalModal = document.getElementById('prenatalModal');
+        const newPrenatalBtn = document.querySelector('.action-btn:nth-child(1)'); // First button: New Prenatal Registration
+        const prenatalCloseBtn = document.getElementById('prenatalCloseBtn');
+        const cancelPrenatalBtn = document.getElementById('cancelPrenatalBtn');
+        const prenatalForm = document.getElementById('prenatalForm');
+
+        // Patient ID mapping
+        const patientIds = {
+            'john-doe': 'P001',
+            'jane-smith': 'P002',
+            'mary-johnson': 'P003',
+            'anna-garcia': 'P004',
+            'roberto-santos': 'P005',
+            'maria-cruz': 'P006'
+        };
+
+        // Open modal
+        newPrenatalBtn.onclick = function() {
+            prenatalModal.style.display = 'block';
+        }
+
+        // Close modal functions
+        prenatalCloseBtn.onclick = function() {
+            prenatalModal.style.display = 'none';
+        }
+
+        cancelPrenatalBtn.onclick = function() {
+            prenatalModal.style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target == prenatalModal) {
+                prenatalModal.style.display = 'none';
+            }
+        }
+
+        // Auto-fill patient ID when patient is selected
+        document.getElementById('prPatientName').addEventListener('change', function() {
+            const selectedValue = this.value;
+            const patientIdField = document.getElementById('prPatientId');
+            if (selectedValue && patientIds[selectedValue]) {
+                patientIdField.value = patientIds[selectedValue];
+            } else {
+                patientIdField.value = '';
+            }
+        });
+
+        // Calculate EDD and gestational age when LMP is selected
+        document.getElementById('prLMP').addEventListener('change', function() {
+            const lmpDate = new Date(this.value);
+            if (lmpDate) {
+                // Calculate EDD (280 days from LMP)
+                const eddDate = new Date(lmpDate);
+                eddDate.setDate(eddDate.getDate() + 280);
+                document.getElementById('prEDD').valueAsDate = eddDate;
+
+                // Calculate current gestational age in weeks
+                const today = new Date();
+                const diffTime = Math.abs(today - lmpDate);
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                const gestationalWeeks = Math.floor(diffDays / 7);
+                document.getElementById('prGestationalAge').value = gestationalWeeks;
+            }
+        });
+
+        // Set default registration date to today
+        document.getElementById('prRegistrationDate').valueAsDate = new Date();
+
+        // Set default registered by
+        document.getElementById('prRegisteredBy').value = 'Health Worker';
+
+        // Form submission
+        prenatalForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Basic validation
+            const requiredFields = ['prPatientName', 'prAge', 'prAddress', 'prLMP', 'prGravida', 'prRegistrationDate', 'prRegisteredBy'];
+            let isValid = true;
+
+            requiredFields.forEach(field => {
+                const element = document.getElementById(field);
+                if (!element.value.trim()) {
+                    element.style.borderColor = 'red';
+                    isValid = false;
+                } else {
+                    element.style.borderColor = '#ddd';
+                }
+            });
+
+            if (isValid) {
+                // Here you would typically send the data to a server
+                alert('Prenatal registration completed successfully!');
+                prenatalModal.style.display = 'none';
+                prenatalForm.reset();
+                document.getElementById('prPatientId').value = '';
+                document.getElementById('prEDD').value = '';
+                document.getElementById('prGestationalAge').value = '';
+                document.getElementById('prRegistrationDate').valueAsDate = new Date();
+                document.getElementById('prRegisteredBy').value = 'Health Worker';
+            } else {
+                alert('Please fill in all required fields.');
+            }
+        });
+
+        // Reset border colors on input
+        document.querySelectorAll('#prenatalModal input, #prenatalModal select, #prenatalModal textarea').forEach(element => {
+            element.addEventListener('input', function() {
+                this.style.borderColor = '#ddd';
+            });
+        });
+    </script>
+</body>
+</html>

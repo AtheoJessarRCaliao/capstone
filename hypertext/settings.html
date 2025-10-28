@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - BHW Dashboard</title>
+    <link rel="stylesheet" href="../style/BHW.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2><i class="fas fa-heartbeat"></i> BHW Dashboard</h2>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="BHW.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="patients.html"><i class="fas fa-users"></i> Patients</a></li>
+                <li><a href="immunization.html"><i class="fas fa-syringe"></i> Immunizations</a></li>
+                <li><a href="prenatal.html"><i class="fas fa-baby"></i> Prenatal</a></li>
+                <li><a href="reports.html"><i class="fas fa-chart-line"></i> Reports</a></li>
+                <li><a href="settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+                <li><a href="index.html"><i class="fas fa-sign-out-alt"></i> Exit</a></li>
+            </ul>
+        </nav>
+    </div>
+    <div class="main-content">
+        <header>
+            <h1><i class="fas fa-cog"></i> System Settings</h1>
+            <div class="user-info">
+                <span>Welcome, Health Worker</span>
+                <i class="fas fa-user-circle"></i>
+            </div>
+        </header>
+        <main>
+            <section class="settings-cards">
+                <div class="settings-card">
+                    <div class="card-header">
+                        <i class="fas fa-user"></i>
+                        <h2>Profile Settings</h2>
+                    </div>
+                    <div class="card-content">
+                        <div class="setting-item">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" value="Health Worker">
+                        </div>
+                        <div class="setting-item">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" value="worker@barangay.ph">
+                        </div>
+                        <div class="setting-item">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" value="+63 912 345 6789">
+                        </div>
+                        <button class="action-btn">Update Profile</button>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <div class="card-header">
+                        <i class="fas fa-bell"></i>
+                        <h2>Notifications</h2>
+                    </div>
+                    <div class="card-content">
+                        <div class="setting-item">
+                            <label class="checkbox-label">
+                                <input type="checkbox" checked> Email notifications for new patients
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label class="checkbox-label">
+                                <input type="checkbox" checked> SMS reminders for appointments
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label class="checkbox-label">
+                                <input type="checkbox"> Weekly health reports
+                            </label>
+                        </div>
+                        <button class="action-btn">Save Preferences</button>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <div class="card-header">
+                        <i class="fas fa-shield-alt"></i>
+                        <h2>Security</h2>
+                    </div>
+                    <div class="card-content">
+                        <div class="setting-item">
+                            <label for="current-password">Current Password</label>
+                            <input type="password" id="current-password">
+                        </div>
+                        <div class="setting-item">
+                            <label for="new-password">New Password</label>
+                            <input type="password" id="new-password">
+                        </div>
+                        <div class="setting-item">
+                            <label for="confirm-password">Confirm New Password</label>
+                            <input type="password" id="confirm-password">
+                        </div>
+                        <button class="action-btn">Change Password</button>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <div class="card-header">
+                        <i class="fas fa-database"></i>
+                        <h2>Data Management</h2>
+                    </div>
+                    <div class="card-content">
+                        <div class="setting-item">
+                            <label class="checkbox-label">
+                                <input type="checkbox" checked> Auto-backup data weekly
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label for="backup-frequency">Backup Frequency</label>
+                            <select id="backup-frequency">
+                                <option value="daily">Daily</option>
+                                <option value="weekly" selected>Weekly</option>
+                                <option value="monthly">Monthly</option>
+                            </select>
+                        </div>
+                        <div class="card-actions">
+                            <button class="action-btn">Backup Now</button>
+                            <button class="action-btn secondary">Export Data</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="system-info">
+                <h2><i class="fas fa-info-circle"></i> System Information</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <strong>Version:</strong> AI-DSUHIS v2.1.0
+                    </div>
+                    <div class="info-item">
+                        <strong>Last Update:</strong> October 2023
+                    </div>
+                    <div class="info-item">
+                        <strong>Database:</strong> Connected
+                    </div>
+                    <div class="info-item">
+                        <strong>AI Engine:</strong> Active
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
