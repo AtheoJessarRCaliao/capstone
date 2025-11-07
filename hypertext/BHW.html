@@ -75,13 +75,31 @@
     </nav>
     <div class="main-content">
         <main>
-            <div class="card welcome-card">
-                <div class="card-icon">
-                    <i class="fas fa-stethoscope"></i>
+            <section class="welcome-section">
+                <div class="welcome-card">
+                    <div class="welcome-content">
+                        <h1><i class="fas fa-stethoscope"></i> Welcome to BHW Dashboard</h1>
+                        <p>Your health monitoring hub for efficient patient care and data management.</p>
+                        <div class="welcome-stats">
+                            <div class="stat-item">
+                                <span class="stat-number">500</span>
+                                <span class="stat-label">Total Residents</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">150</span>
+                                <span class="stat-label">Patient Enrollments</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">300</span>
+                                <span class="stat-label">Total Immunizations</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="welcome-image">
+                        <i class="fas fa-stethoscope"></i>
+                    </div>
                 </div>
-                <h2>Welcome to BHW Dashboard</h2>
-                <p>Your health monitoring hub for efficient patient care and data management.</p>
-            </div>
+            </section>
             <section class="cards">
                 <div class="card">
                     <div class="card-icon">
@@ -415,9 +433,190 @@
             vaccinationChart.render();
         </script>
 
-        <footer class="medical-disclaimer">
-            <p><i class="fas fa-info-circle"></i> <strong>Medical Disclaimer:</strong> This dashboard provides health monitoring tools for barangay health workers. All medical decisions should be made in consultation with qualified healthcare professionals. Data presented is for informational purposes only and does not constitute medical advice.</p>
-        </footer>
+        <!-- Modals for View, Edit, and Print Actions -->
+        <div id="viewModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2><i class="fas fa-eye"></i> View Patient Record</h2>
+                    <span class="close" onclick="closeModal('viewModal')">&times;</span>
+                </div>
+                <div class="modal-body" id="viewModalContent">
+                    <!-- Content will be populated by JavaScript -->
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" onclick="closeModal('viewModal')">Close</button>
+                    <button class="btn btn-primary" onclick="printRecord()"><i class="fas fa-print"></i> Print Record</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="editModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2><i class="fas fa-edit"></i> Edit Patient Record</h2>
+                    <span class="close" onclick="closeModal('editModal')">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <form id="editForm">
+                        <div class="form-section">
+                            <h3>Patient Information</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="editPatientName">Patient Name</label>
+                                    <input type="text" id="editPatientName" name="patientName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="editPatientAge">Age</label>
+                                    <input type="number" id="editPatientAge" name="patientAge" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="editPatientGender">Gender</label>
+                                    <select id="editPatientGender" name="patientGender" required>
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="editPatientId">Patient ID</label>
+                                    <input type="text" id="editPatientId" name="patientId" readonly>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Clinical Details</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="editComplaint">Chief Complaint</label>
+                                    <textarea id="editComplaint" name="complaint" rows="2"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="editDiagnosis">Diagnosis</label>
+                                    <textarea id="editDiagnosis" name="diagnosis" rows="2"></textarea>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="editVitals">Vital Signs</label>
+                                    <input type="text" id="editVitals" name="vitals" placeholder="BP, Temp, HR, RR">
+                                </div>
+                                <div class="form-group">
+                                    <label for="editRecordType">Record Type</label>
+                                    <select id="editRecordType" name="recordType">
+                                        <option value="consultation">General Consultation</option>
+                                        <option value="prenatal">Prenatal Care</option>
+                                        <option value="followup">Chronic Disease Follow-up</option>
+                                        <option value="immunization">Immunization</option>
+                                        <option value="monitoring">Chronic Disease Monitoring</option>
+                                        <option value="referral">Emergency Referral</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Treatment Plan</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="editMedication">Medication</label>
+                                    <textarea id="editMedication" name="medication" rows="2"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="editInstructions">Instructions</label>
+                                    <textarea id="editInstructions" name="instructions" rows="2"></textarea>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="editFollowup">Follow-up</label>
+                                    <input type="text" id="editFollowup" name="followup">
+                                </div>
+                                <div class="form-group">
+                                    <label for="editStatus">Status</label>
+                                    <select id="editStatus" name="status">
+                                        <option value="active">Active Treatment</option>
+                                        <option value="stable">Stable</option>
+                                        <option value="completed">Completed</option>
+                                        <option value="referred">Referred</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" onclick="closeModal('editModal')">Cancel</button>
+                    <button class="btn btn-primary" onclick="saveRecord()"><i class="fas fa-save"></i> Save Changes</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="printModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2><i class="fas fa-print"></i> Print Patient Record</h2>
+                    <span class="close" onclick="closeModal('printModal')">&times;</span>
+                </div>
+                <div class="modal-body" id="printModalContent">
+                    <!-- Content will be populated by JavaScript -->
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" onclick="closeModal('printModal')">Cancel</button>
+                    <button class="btn btn-primary" onclick="window.print()"><i class="fas fa-print"></i> Print</button>
+                </div>
+            </div>
+        </div>
+
+    <footer class="professional-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4><i class="fas fa-stethoscope"></i> Barangay Health System</h4>
+                <p>Empowering communities with comprehensive health monitoring and management tools for better healthcare delivery.</p>
+                <div class="footer-links">
+                    <a href="about.html" class="footer-link">About Us</a>
+                    <a href="privacy.html" class="footer-link">Privacy Policy</a>
+                    <a href="terms.html" class="footer-link">Terms of Service</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4><i class="fas fa-phone"></i> Contact & Support</h4>
+                <p><i class="fas fa-envelope"></i> support@bhw-system.ph</p>
+                <p><i class="fas fa-phone"></i> Emergency: 911</p>
+                <p><i class="fas fa-clock"></i> 24/7 Health Support</p>
+                <button class="contact-btn" onclick="openContactModal()">
+                    <i class="fas fa-comments"></i> Get Support
+                </button>
+            </div>
+
+            <div class="footer-section">
+                <h4><i class="fas fa-info-circle"></i> Medical Disclaimer</h4>
+                <p>This dashboard provides health monitoring tools for barangay health workers. All medical decisions should be made in consultation with qualified healthcare professionals.</p>
+                <div class="disclaimer-note">
+                    <strong>Data presented is for informational purposes only and does not constitute medical advice.</strong>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4><i class="fas fa-share-alt"></i> Connect With Us</h4>
+                <div class="social-links">
+                    <a href="#" class="social-link" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link" title="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-link" title="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+                <div class="newsletter">
+                    <input type="email" placeholder="Subscribe to updates" class="newsletter-input">
+                    <button class="newsletter-btn"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+        </div>
+    </footer>
     </div>
 </body>
 </html>

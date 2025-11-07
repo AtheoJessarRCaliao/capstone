@@ -409,20 +409,310 @@
                             </tr>
                         </tbody>
                     </table>
-                </div>
 
-                <div class="pagination">
-                    <button class="btn-prev"><i class="fas fa-chevron-left"></i> Previous</button>
-                    <span class="page-info">Page 1 of 15</span>
-                    <button class="btn-next">Next <i class="fas fa-chevron-right"></i></button>
+                    <div class="pagination">
+                        <button class="btn-prev"><i class="fas fa-chevron-left"></i> Previous</button>
+                        <span class="page-info">Page 1 of 15</span>
+                        <button class="btn-next">Next <i class="fas fa-chevron-right"></i></button>
+                    </div>
                 </div>
             </section>
         </main>
 
-        <footer class="medical-disclaimer">
-            <p><i class="fas fa-info-circle"></i> <strong>Medical Disclaimer:</strong> This dashboard provides health monitoring tools for barangay health workers. All medical decisions should be made in consultation with qualified healthcare professionals. Data presented is for informational purposes only and does not constitute medical advice.</p>
-        </footer>
+        <!-- Modals -->
+        <div id="contactModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2><i class="fas fa-comments"></i> Contact Support</h2>
+                    <span class="close" onclick="closeModal('contactModal')">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="contactName">Name</label>
+                            <input type="text" id="contactName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactEmail">Email</label>
+                            <input type="email" id="contactEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactSubject">Subject</label>
+                            <select id="contactSubject" required>
+                                <option value="">Select Subject</option>
+                                <option value="technical">Technical Support</option>
+                                <option value="medical">Medical Consultation</option>
+                                <option value="feedback">Feedback</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactMessage">Message</label>
+                            <textarea id="contactMessage" rows="4" required></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" onclick="closeModal('contactModal')">Cancel</button>
+                    <button class="btn btn-primary" onclick="submitContactForm()">Send Message</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="feedbackModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2><i class="fas fa-star"></i> Share Your Feedback</h2>
+                    <span class="close" onclick="closeModal('feedbackModal')">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="rating-stars">
+                        <span class="star" data-rating="1">★</span>
+                        <span class="star" data-rating="2">★</span>
+                        <span class="star" data-rating="3">★</span>
+                        <span class="star" data-rating="4">★</span>
+                        <span class="star" data-rating="5">★</span>
+                    </div>
+                    <form id="feedbackForm">
+                        <div class="form-group">
+                            <label for="feedbackMessage">Your Feedback</label>
+                            <textarea id="feedbackMessage" rows="4" placeholder="Tell us what you think..." required></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" onclick="closeModal('feedbackModal')">Cancel</button>
+                    <button class="btn btn-primary" onclick="submitFeedback()">Submit Feedback</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="reportModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2><i class="fas fa-flag"></i> Report an Issue</h2>
+                    <span class="close" onclick="closeModal('reportModal')">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <form id="reportForm">
+                        <div class="form-group">
+                            <label for="reportType">Issue Type</label>
+                            <select id="reportType" required>
+                                <option value="">Select Issue Type</option>
+                                <option value="bug">Technical Bug</option>
+                                <option value="data">Data Inaccuracy</option>
+                                <option value="usability">Usability Issue</option>
+                                <option value="security">Security Concern</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="reportDescription">Description</label>
+                            <textarea id="reportDescription" rows="4" placeholder="Please describe the issue in detail..." required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="reportUrgency">Urgency Level</label>
+                            <select id="reportUrgency" required>
+                                <option value="low">Low</option>
+                                <option value="medium">Medium</option>
+                                <option value="high">High</option>
+                                <option value="critical">Critical</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" onclick="closeModal('reportModal')">Cancel</button>
+                    <button class="btn btn-primary" onclick="submitReport()">Submit Report</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modals for View, Edit, and Print Actions -->
+        <div id="viewModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2><i class="fas fa-eye"></i> View Patient Record</h2>
+                    <span class="close" onclick="closeModal('viewModal')">&times;</span>
+                </div>
+                <div class="modal-body" id="viewModalContent">
+                    <!-- Content will be populated by JavaScript -->
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" onclick="closeModal('viewModal')">Close</button>
+                    <button class="btn btn-primary" onclick="printRecord()"><i class="fas fa-print"></i> Print Record</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="editModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2><i class="fas fa-edit"></i> Edit Patient Record</h2>
+                    <span class="close" onclick="closeModal('editModal')">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <form id="editForm">
+                        <div class="form-section">
+                            <h3>Patient Information</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="editPatientName">Patient Name</label>
+                                    <input type="text" id="editPatientName" name="patientName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="editPatientAge">Age</label>
+                                    <input type="number" id="editPatientAge" name="patientAge" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="editPatientGender">Gender</label>
+                                    <select id="editPatientGender" name="patientGender" required>
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="editPatientId">Patient ID</label>
+                                    <input type="text" id="editPatientId" name="patientId" readonly>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Clinical Details</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="editComplaint">Chief Complaint</label>
+                                    <textarea id="editComplaint" name="complaint" rows="2"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="editDiagnosis">Diagnosis</label>
+                                    <textarea id="editDiagnosis" name="diagnosis" rows="2"></textarea>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="editVitals">Vital Signs</label>
+                                    <input type="text" id="editVitals" name="vitals" placeholder="BP, Temp, HR, RR">
+                                </div>
+                                <div class="form-group">
+                                    <label for="editRecordType">Record Type</label>
+                                    <select id="editRecordType" name="recordType">
+                                        <option value="consultation">General Consultation</option>
+                                        <option value="prenatal">Prenatal Care</option>
+                                        <option value="followup">Chronic Disease Follow-up</option>
+                                        <option value="immunization">Immunization</option>
+                                        <option value="monitoring">Chronic Disease Monitoring</option>
+                                        <option value="referral">Emergency Referral</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Treatment Plan</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="editMedication">Medication</label>
+                                    <textarea id="editMedication" name="medication" rows="2"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="editInstructions">Instructions</label>
+                                    <textarea id="editInstructions" name="instructions" rows="2"></textarea>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="editFollowup">Follow-up</label>
+                                    <input type="text" id="editFollowup" name="followup">
+                                </div>
+                                <div class="form-group">
+                                    <label for="editStatus">Status</label>
+                                    <select id="editStatus" name="status">
+                                        <option value="active">Active Treatment</option>
+                                        <option value="stable">Stable</option>
+                                        <option value="completed">Completed</option>
+                                        <option value="referred">Referred</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" onclick="closeModal('editModal')">Cancel</button>
+                    <button class="btn btn-primary" onclick="saveRecord()"><i class="fas fa-save"></i> Save Changes</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="printModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2><i class="fas fa-print"></i> Print Patient Record</h2>
+                    <span class="close" onclick="closeModal('printModal')">&times;</span>
+                </div>
+                <div class="modal-body" id="printModalContent">
+                    <!-- Content will be populated by JavaScript -->
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" onclick="closeModal('printModal')">Cancel</button>
+                    <button class="btn btn-primary" onclick="window.print()"><i class="fas fa-print"></i> Print</button>
+                </div>
+            </div>
+        </div>
     </div>
+
+    <footer class="professional-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4><i class="fas fa-stethoscope"></i> Barangay Health System</h4>
+                <p>Empowering communities with comprehensive health monitoring and management tools for better healthcare delivery.</p>
+                <div class="footer-links">
+                    <a href="about.html" class="footer-link">About Us</a>
+                    <a href="privacy.html" class="footer-link">Privacy Policy</a>
+                    <a href="terms.html" class="footer-link">Terms of Service</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4><i class="fas fa-phone"></i> Contact & Support</h4>
+                <p><i class="fas fa-envelope"></i> support@bhw-system.ph</p>
+                <p><i class="fas fa-phone"></i> Emergency: 911</p>
+                <p><i class="fas fa-clock"></i> 24/7 Health Support</p>
+                <button class="contact-btn" onclick="openContactModal()">
+                    <i class="fas fa-comments"></i> Get Support
+                </button>
+            </div>
+
+            <div class="footer-section">
+                <h4><i class="fas fa-info-circle"></i> Medical Disclaimer</h4>
+                <p>This dashboard provides health monitoring tools for barangay health workers. All medical decisions should be made in consultation with qualified healthcare professionals.</p>
+                <div class="disclaimer-note">
+                    <strong>Data presented is for informational purposes only and does not constitute medical advice.</strong>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4><i class="fas fa-share-alt"></i> Connect With Us</h4>
+                <div class="social-links">
+                    <a href="#" class="social-link" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link" title="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-link" title="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+                <div class="newsletter">
+                    <input type="email" placeholder="Subscribe to updates" class="newsletter-input">
+                    <button class="newsletter-btn"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+        </div>
+    </footer>
 
     <script>
         // Enhanced search functionality
@@ -489,35 +779,260 @@
             });
         }
 
+        // Modal functions
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
         // Action button handlers
         document.addEventListener('DOMContentLoaded', function() {
             // View button functionality
             document.querySelectorAll('.btn-view').forEach(button => {
-                button.addEventListener('click', function() {
+                button.addEventListener('click', function(event) {
+                    event.stopPropagation(); // Prevent row click
                     const row = this.closest('tr');
-                    const patientName = row.querySelector('.patient-name').textContent;
-                    alert(`Viewing full record for: ${patientName}\n\nThis would open a detailed modal or page with complete patient information.`);
+                    viewRecord(row);
                 });
             });
 
             // Edit button functionality
             document.querySelectorAll('.btn-edit').forEach(button => {
-                button.addEventListener('click', function() {
+                button.addEventListener('click', function(event) {
+                    event.stopPropagation(); // Prevent row click
                     const row = this.closest('tr');
-                    const patientName = row.querySelector('.patient-name').textContent;
-                    alert(`Editing record for: ${patientName}\n\nThis would open an edit form with all record details.`);
+                    editRecord(row);
                 });
             });
 
             // Print button functionality
             document.querySelectorAll('.btn-print').forEach(button => {
-                button.addEventListener('click', function() {
+                button.addEventListener('click', function(event) {
+                    event.stopPropagation(); // Prevent row click
                     const row = this.closest('tr');
-                    const patientName = row.querySelector('.patient-name').textContent;
-                    alert(`Printing record for: ${patientName}\n\nThis would generate a printable version of the health record.`);
+                    printRecord(row);
                 });
             });
+
+            // Make table rows clickable
+            document.querySelectorAll('.records-table tbody tr').forEach(row => {
+                row.addEventListener('click', function() {
+                    viewRecord(this);
+                });
+            });
+
+            // Footer interactive functionality
+            // Star rating functionality
+            document.querySelectorAll('.star').forEach(star => {
+                star.addEventListener('click', function() {
+                    const rating = this.getAttribute('data-rating');
+                    document.querySelectorAll('.star').forEach(s => s.classList.remove('active'));
+                    for (let i = 1; i <= rating; i++) {
+                        document.querySelector(`.star[data-rating="${i}"]`).classList.add('active');
+                    }
+                });
+            });
+
+            // Newsletter subscription
+            document.querySelector('.newsletter-btn').addEventListener('click', function() {
+                const email = document.querySelector('.newsletter-input').value;
+                if (email) {
+                    alert('Thank you for subscribing! You will receive updates at ' + email);
+                    document.querySelector('.newsletter-input').value = '';
+                } else {
+                    alert('Please enter a valid email address.');
+                }
+            });
         });
+
+        // View record function
+        function viewRecord(row) {
+            const patientName = row.querySelector('.patient-name').textContent;
+            const patientDetails = row.querySelector('.patient-details').textContent;
+            const patientId = row.querySelector('.patient-id').textContent;
+            const date = row.querySelector('.date').textContent;
+            const time = row.querySelector('.time').textContent;
+            const recordType = row.querySelector('.record-type').textContent;
+            const complaint = row.querySelector('.complaint').textContent;
+            const diagnosis = row.querySelector('.diagnosis').textContent;
+            const vitals = row.querySelector('.vitals').textContent;
+            const medication = row.querySelector('.medication').textContent;
+            const instructions = row.querySelector('.instructions').textContent;
+            const followup = row.querySelector('.followup').textContent;
+            const status = row.querySelector('.status').textContent;
+
+            const content = `
+                <div class="record-detail">
+                    <div class="detail-section">
+                        <h4><i class="fas fa-user"></i> Patient Information</h4>
+                        <p><strong>Name:</strong> ${patientName}</p>
+                        <p><strong>Details:</strong> ${patientDetails}</p>
+                        <p><strong>ID:</strong> ${patientId}</p>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4><i class="fas fa-calendar"></i> Record Details</h4>
+                        <p><strong>Date & Time:</strong> ${date} at ${time}</p>
+                        <p><strong>Record Type:</strong> ${recordType}</p>
+                        <p><strong>Status:</strong> ${status}</p>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4><i class="fas fa-stethoscope"></i> Clinical Information</h4>
+                        <p><strong>Chief Complaint:</strong> ${complaint}</p>
+                        <p><strong>Diagnosis:</strong> ${diagnosis}</p>
+                        <p><strong>Vital Signs:</strong> ${vitals}</p>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4><i class="fas fa-pills"></i> Treatment Plan</h4>
+                        <p><strong>Medication:</strong> ${medication}</p>
+                        <p><strong>Instructions:</strong> ${instructions}</p>
+                        <p><strong>Follow-up:</strong> ${followup}</p>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('viewModalContent').innerHTML = content;
+            openModal('viewModal');
+        }
+
+        // Edit record function
+        function editRecord(row) {
+            const patientName = row.querySelector('.patient-name').textContent;
+            const patientDetails = row.querySelector('.patient-details').textContent;
+            const patientId = row.querySelector('.patient-id').textContent;
+            const complaint = row.querySelector('.complaint').textContent;
+            const diagnosis = row.querySelector('.diagnosis').textContent;
+            const vitals = row.querySelector('.vitals').textContent;
+            const medication = row.querySelector('.medication').textContent;
+            const instructions = row.querySelector('.instructions').textContent;
+            const followup = row.querySelector('.followup').textContent;
+
+            // Parse patient details
+            const detailsParts = patientDetails.split(', ');
+            const age = detailsParts[0].split(' ')[0];
+            const gender = detailsParts[1];
+
+            // Fill form
+            document.getElementById('editPatientName').value = patientName;
+            document.getElementById('editPatientAge').value = age;
+            document.getElementById('editPatientGender').value = gender;
+            document.getElementById('editPatientId').value = patientId.replace('ID: ', '');
+            document.getElementById('editComplaint').value = complaint;
+            document.getElementById('editDiagnosis').value = diagnosis;
+            document.getElementById('editVitals').value = vitals;
+            document.getElementById('editMedication').value = medication;
+            document.getElementById('editInstructions').value = instructions;
+            document.getElementById('editFollowup').value = followup;
+
+            // Store reference to the row being edited
+            document.getElementById('editForm').dataset.rowIndex = Array.from(row.parentNode.children).indexOf(row);
+
+            openModal('editModal');
+        }
+
+        // Save record function
+        function saveRecord() {
+            // In a real application, this would send data to server
+            alert('Record saved successfully! (This is a demo - data would be saved to database)');
+            closeModal('editModal');
+        }
+
+        // Print record function
+        function printRecord(row) {
+            if (row) {
+                // If called from button, populate print modal
+                const patientName = row.querySelector('.patient-name').textContent;
+                const content = `
+                    <div class="print-header">
+                        <h3>Barangay Health Record</h3>
+                        <p>Patient: ${patientName}</p>
+                        <p>Printed on: ${new Date().toLocaleDateString()}</p>
+                    </div>
+                    <div class="print-notice">
+                        <p>This is a printable version of the health record. Please ensure all information is accurate before use.</p>
+                    </div>
+                `;
+                document.getElementById('printModalContent').innerHTML = content;
+                openModal('printModal');
+            } else {
+                // If called from view modal, trigger browser print
+                window.print();
+            }
+        }
+
+        // Footer interactive functions
+        function openContactModal() {
+            openModal('contactModal');
+        }
+
+        function openFeedbackModal() {
+            openModal('feedbackModal');
+        }
+
+        function openReportModal() {
+            openModal('reportModal');
+        }
+
+        function submitContactForm() {
+            const name = document.getElementById('contactName').value;
+            const email = document.getElementById('contactEmail').value;
+            const subject = document.getElementById('contactSubject').value;
+            const message = document.getElementById('contactMessage').value;
+
+            if (name && email && subject && message) {
+                alert('Thank you for contacting us! We will respond to your message soon.');
+                closeModal('contactModal');
+                // Reset form
+                document.getElementById('contactForm').reset();
+            } else {
+                alert('Please fill in all required fields.');
+            }
+        }
+
+        function submitFeedback() {
+            const message = document.getElementById('feedbackMessage').value;
+            const rating = document.querySelectorAll('.star.active').length;
+
+            if (message && rating > 0) {
+                alert('Thank you for your feedback! Your rating: ' + rating + ' stars');
+                closeModal('feedbackModal');
+                // Reset form
+                document.getElementById('feedbackForm').reset();
+                document.querySelectorAll('.star').forEach(s => s.classList.remove('active'));
+            } else {
+                alert('Please provide feedback and select a rating.');
+            }
+        }
+
+        function submitReport() {
+            const type = document.getElementById('reportType').value;
+            const description = document.getElementById('reportDescription').value;
+            const urgency = document.getElementById('reportUrgency').value;
+
+            if (type && description && urgency) {
+                alert('Thank you for your report. We will investigate this issue promptly.');
+                closeModal('reportModal');
+                // Reset form
+                document.getElementById('reportForm').reset();
+            } else {
+                alert('Please fill in all required fields.');
+            }
+        }
     </script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>

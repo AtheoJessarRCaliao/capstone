@@ -55,13 +55,13 @@ main {
 
 /* Medical Disclaimer */
 .medical-disclaimer {
-    background: #f8f9fa;
-    border-top: 2px solid #96A78D;
+    background: #115173;
+    border-top: 2px solid #115173;
     padding: 20px 40px;
     margin-top: 40px;
     text-align: center;
     font-size: 0.9rem;
-    color: #555;
+    color: white;
     line-height: 1.5;
 }
 
@@ -72,6 +72,6 @@ main {
 }
 
 .medical-disclaimer i {
-    color: #96A78D;
+    color: white;
     margin-right: 8px;
 }

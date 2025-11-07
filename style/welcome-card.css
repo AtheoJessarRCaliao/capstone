@@ -1,0 +1,43 @@
+/* Welcome card adjustments */
+.welcome-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 40px 30px;
+    margin-bottom: 40px;
+    background-color: var(--pure-white);
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+.welcome-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.welcome-text h2 {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    color: var(--dark-gray);
+    font-weight: 700;
+}
+
+.welcome-text p {
+    font-size: 1.3rem;
+    color: var(--medium-gray);
+    line-height: 1.5;
+}
+
+.welcome-card .card-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--medical-green) 0%, var(--light-green) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--pure-white);
+    font-size: 4rem;
+    margin-bottom: 0;
+}

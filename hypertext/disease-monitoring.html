@@ -7,6 +7,622 @@
     <link rel="stylesheet" href="../style/BHW.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+    <style>
+        /* Enhanced Professional Styles - Modern UI */
+        .main-content {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 50%, #dee2e6 100%);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .main-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 80%, rgba(2, 44, 67, 0.03) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(40, 167, 69, 0.03) 0%, transparent 50%),
+                        radial-gradient(circle at 50% 50%, rgba(0, 123, 255, 0.02) 0%, transparent 50%);
+            pointer-events: none;
+            animation: backgroundFloat 20s ease-in-out infinite;
+        }
+
+        @keyframes backgroundFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-10px) rotate(1deg); }
+            66% { transform: translateY(10px) rotate(-1deg); }
+        }
+
+        .monitoring-section {
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, #022C43 0%, #1a4a5e 50%, #2c5f75 100%);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 20px 40px rgba(2, 44, 67, 0.25),
+                        0 8px 16px rgba(2, 44, 67, 0.1);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .section-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.08)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.08)"/><circle cx="50" cy="10" r="0.5" fill="rgba(255,255,255,0.06)"/><circle cx="90" cy="40" r="0.5" fill="rgba(255,255,255,0.06)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.6;
+        }
+
+        .section-header h2 {
+            position: relative;
+            z-index: 1;
+            font-weight: 800;
+            font-size: 2.5rem;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.02em;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            color: white;
+        }
+
+        .section-header .subtitle {
+            position: relative;
+            z-index: 1;
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+        }
+
+        .alert-status {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 0.75rem 1.25rem;
+            border-radius: 30px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .status-indicator:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-1px);
+        }
+
+        .status-indicator i {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .btn-alert {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 50%, #b21f2d 100%);
+            border: none;
+            padding: 0.875rem 1.75rem;
+            border-radius: 30px;
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 6px 20px rgba(220, 53, 69, 0.3),
+                        0 2px 8px rgba(220, 53, 69, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-alert::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-alert:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 12px 28px rgba(220, 53, 69, 0.4),
+                        0 6px 12px rgba(220, 53, 69, 0.2);
+        }
+
+        .btn-alert:hover::before {
+            left: 100%;
+        }
+
+        .btn-alert:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .overview-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .overview-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-bottom: 2px solid #dee2e6;
+            padding: 1.5rem;
+            font-weight: 600;
+            color: #495057;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-badge {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .card-badge.alert {
+            background: linear-gradient(135deg, #dc3545 0%, #fd7e14 100%);
+        }
+
+        .card-badge.info {
+            background: linear-gradient(135deg, #007bff 0%, #6610f2 100%);
+        }
+
+        /* Animated Counters */
+        .count-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #022C43;
+            display: inline-block;
+            animation: countUp 2s ease-out;
+        }
+
+        @keyframes countUp {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* Enhanced Chart Container */
+        .chart-container {
+            position: relative;
+            padding: 2rem;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+        }
+
+        .chart-container canvas {
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Chart Legend Enhancement */
+        .chart-legend {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .legend-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .legend-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        /* Enhanced Table Styles */
+        .records-table-container {
+            overflow-x: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .records-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        .records-table th {
+            background: linear-gradient(135deg, #022C43 0%, #1a4a5e 100%);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            border: none;
+        }
+
+        .records-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #dee2e6;
+            transition: all 0.3s ease;
+        }
+
+        .table-row {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .table-row:hover {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            transform: scale(1.01);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .table-row:hover .actions-cell {
+            opacity: 1;
+        }
+
+        .actions-cell {
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+        }
+
+        /* Enhanced Status Badges */
+        .status {
+            padding: 0.375rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .status.high-risk {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            color: white;
+        }
+
+        .status.pending {
+            background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%);
+            color: white;
+        }
+
+        .status.normal {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+        }
+
+        .status.active {
+            background: linear-gradient(135deg, #007bff 0%, #6610f2 100%);
+            color: white;
+        }
+
+        .status.recovered {
+            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+            color: white;
+        }
+
+        /* Enhanced Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, #007bff 0%, #6610f2 100%);
+            border: none;
+            border-radius: 25px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 123, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+            border: none;
+            border-radius: 25px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(108, 117, 125, 0.3);
+        }
+
+        .btn-alert {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            border: none;
+            border-radius: 25px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3);
+        }
+
+        .btn-alert:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(220, 53, 69, 0.4);
+        }
+
+        /* Loading States */
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Progress Bars */
+        .progress-bar {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            transition: width 1s ease;
+        }
+
+        /* Notification Badge */
+        .notification-badge {
+            position: relative;
+            display: inline-block;
+        }
+
+        .notification-badge::after {
+            content: '';
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 10px;
+            height: 10px;
+            background: #dc3545;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.7; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Enhanced Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+            outline: none;
+        }
+
+        /* Enhanced Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn-prev, .btn-next {
+            background: linear-gradient(135deg, #007bff 0%, #6610f2 100%);
+            border: none;
+            border-radius: 25px;
+            padding: 0.5rem 1rem;
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-prev:hover, .btn-next:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+        }
+
+        .page-info {
+            background: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            font-weight: 600;
+        }
+
+        /* Search Functionality */
+        .search-container {
+            position: relative;
+            margin-bottom: 1rem;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 3rem;
+            border: 2px solid #dee2e6;
+            border-radius: 25px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+            outline: none;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6c757d;
+        }
+
+        /* Auto-refresh Indicator */
+        .auto-refresh {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 123, 255, 0.9);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .auto-refresh i {
+            animation: spin 2s linear infinite;
+        }
+
+        /* Enhanced Modal Styles */
+        .modal-content {
+            border-radius: 15px;
+            border: none;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #022C43 0%, #1a4a5e 100%);
+            color: white;
+            border-radius: 15px 15px 0 0;
+            border-bottom: none;
+        }
+
+        .modal-footer {
+            border-top: 1px solid #dee2e6;
+            border-radius: 0 0 15px 15px;
+        }
+
+        /* Responsive Enhancements */
+        @media (max-width: 768px) {
+            .monitoring-section {
+                padding: 1rem;
+            }
+
+            .section-header {
+                padding: 1.5rem;
+            }
+
+            .alert-status {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: stretch;
+            }
+
+            .chart-legend {
+                gap: 1rem;
+            }
+
+            .legend-item {
+                padding: 0.375rem 0.75rem;
+                font-size: 0.875rem;
+            }
+        }
+
+        /* Smooth Transitions */
+        * {
+            transition: all 0.3s ease;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #022C43 0%, #1a4a5e 100%);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #1a4a5e 0%, #022C43 100%);
+        }
+    </style>
 </head>
 <body>
 
@@ -81,9 +697,12 @@
 
                 <div class="disease-overview">
                     <div class="overview-card alert-card">
-                        <h3><i class="fas fa-exclamation-triangle"></i> Active Alerts</h3>
+                        <div class="card-header">
+                            <h3><i class="fas fa-exclamation-triangle"></i> Active Alerts</h3>
+                            <span class="card-badge alert">3 Active</span>
+                        </div>
                         <div class="records-table-container">
-                            <table class="records-table" id="alertsTable">
+                            <table class="records-table enhanced-table" id="alertsTable">
                                 <thead>
                                     <tr>
                                         <th><i class="fas fa-exclamation-triangle"></i> Disease</th>
@@ -93,21 +712,45 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr>
-                                        <td>Dengue Fever</td>
-                                        <td>12 cases</td>
+                                    <tr class="table-row">
+                                        <td class="disease-name">
+                                            <div class="disease-icon">
+                                                <i class="fas fa-virus"></i>
+                                            </div>
+                                            <span>Dengue Fever</span>
+                                        </td>
+                                        <td class="case-count">
+                                            <span class="count-number">12</span>
+                                            <span class="count-label">cases</span>
+                                        </td>
                                         <td><span class="trend up"><i class="fas fa-arrow-up"></i> 25%</span></td>
                                         <td><span class="status high-risk"><i class="fas fa-exclamation-triangle"></i> High</span></td>
                                     </tr>
-                                    <tr>
-                                        <td>Acute Respiratory Infection</td>
-                                        <td>8 cases</td>
+                                    <tr class="table-row">
+                                        <td class="disease-name">
+                                            <div class="disease-icon">
+                                                <i class="fas fa-lungs"></i>
+                                            </div>
+                                            <span>Acute Respiratory Infection</span>
+                                        </td>
+                                        <td class="case-count">
+                                            <span class="count-number">8</span>
+                                            <span class="count-label">cases</span>
+                                        </td>
                                         <td><span class="trend up"><i class="fas fa-arrow-up"></i> 15%</span></td>
                                         <td><span class="status pending"><i class="fas fa-clock"></i> Medium</span></td>
                                     </tr>
-                                    <tr>
-                                        <td>Diarrheal Diseases</td>
-                                        <td>5 cases</td>
+                                    <tr class="table-row">
+                                        <td class="disease-name">
+                                            <div class="disease-icon">
+                                                <i class="fas fa-toilet"></i>
+                                            </div>
+                                            <span>Diarrheal Diseases</span>
+                                        </td>
+                                        <td class="case-count">
+                                            <span class="count-number">5</span>
+                                            <span class="count-label">cases</span>
+                                        </td>
                                         <td><span class="trend neutral"><i class="fas fa-minus"></i> Stable</span></td>
                                         <td><span class="status normal"><i class="fas fa-circle"></i> Low</span></td>
                                     </tr>
@@ -117,63 +760,45 @@
                     </div>
 
                     <div class="overview-card">
-                        <h3><i class="fas fa-chart-line"></i> Weekly Disease Trends</h3>
-                        <div class="records-table-container">
-                            <table class="records-table" id="trendsTable">
-                                <thead>
-                                    <tr>
-                                        <th><i class="fas fa-virus"></i> Disease</th>
-                                        <th><i class="fas fa-users"></i> Case Count</th>
-                                        <th><i class="fas fa-chart-bar"></i> Trend Level</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td>COVID-19</td>
-                                        <td>0 cases</td>
-                                        <td>
-                                            <div class="trend-bar">
-                                                <div class="trend-fill" style="width: 0%"></div>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>Dengue</td>
-                                        <td>12 cases</td>
-                                        <td>
-                                            <div class="trend-bar">
-                                                <div class="trend-fill" style="width: 60%"></div>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>ARI</td>
-                                        <td>8 cases</td>
-                                        <td>
-                                            <div class="trend-bar">
-                                                <div class="trend-fill" style="width: 40%"></div>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>Diarrhea</td>
-                                        <td>5 cases</td>
-                                        <td>
-                                            <div class="trend-bar">
-                                                <div class="trend-fill" style="width: 25%"></div>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
+                        <div class="card-header">
+                            <h3><i class="fas fa-chart-line"></i> Weekly Disease Trends</h3>
+                            <span class="card-badge info">4 Diseases</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="diseaseTrendsChart" width="400" height="200"></canvas>
+                        </div>
+                        <div class="chart-legend">
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #022C43;"></div>
+                                <span>COVID-19</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #DC3545;"></div>
+                                <span>Dengue</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #FFC107;"></div>
+                                <span>ARI</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #28A745;"></div>
+                                <span>Diarrhea</span>
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 <div class="disease-logs">
                     <div class="logs-header">
-                        <h3>Disease Monitoring Logs</h3>
+                        <div class="card-header">
+                            <h3><i class="fas fa-list"></i> Disease Monitoring Logs</h3>
+                            <span class="card-badge info">6 Records</span>
+                        </div>
                         <div class="log-filters">
+                            <div class="search-container">
+                                <input type="text" id="logSearch" class="search-input" placeholder="Search logs by patient ID, disease, symptoms, or status...">
+                                <i class="fas fa-search search-icon"></i>
+                            </div>
                             <select id="diseaseFilter">
                                 <option value="all">All Diseases</option>
                                 <option value="dengue">Dengue</option>
@@ -191,7 +816,7 @@
                     </div>
 
                     <div class="records-table-container">
-                        <table class="records-table" id="logsTable">
+                        <table class="records-table enhanced-table" id="logsTable">
                             <thead>
                                 <tr>
                                     <th><i class="fas fa-calendar"></i> Date</th>
@@ -203,70 +828,236 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <td>2023-10-15</td>
-                                    <td>PAT-2023-0456</td>
-                                    <td>Dengue Fever</td>
-                                    <td>Fever, headache, body pain</td>
-                                    <td><span class="status active">Active</span></td>
-                                    <td>
-                                        <button class="btn-view"><i class="fas fa-eye"></i></button>
-                                        <button class="btn-edit"><i class="fas fa-edit"></i></button>
+                                <tr class="table-row">
+                                    <td class="date-cell">
+                                        <div class="date-display">
+                                            <span class="date-number">15</span>
+                                            <span class="date-month">Oct 2023</span>
+                                        </div>
+                                    </td>
+                                    <td class="patient-id">
+                                        <span class="id-badge">PAT-2023-0456</span>
+                                    </td>
+                                    <td class="disease-name">
+                                        <div class="disease-icon">
+                                            <i class="fas fa-virus"></i>
+                                        </div>
+                                        <span>Dengue Fever</span>
+                                    </td>
+                                    <td class="symptoms-cell">
+                                        <div class="symptoms-list">
+                                            <span class="symptom-tag">Fever</span>
+                                            <span class="symptom-tag">Headache</span>
+                                            <span class="symptom-tag">Body Pain</span>
+                                        </div>
+                                    </td>
+                                    <td><span class="status active"><i class="fas fa-circle"></i> Active</span></td>
+                                    <td class="actions-cell">
+                                        <div class="dropdown">
+                                            <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+                                                <i class="fas fa-cogs"></i> Actions
+                                            </button>
+                                            <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+                                                <li><a class="dropdown-item action-view" href="#" data-bs-toggle="tooltip" title="View Details"><i class="fas fa-eye"></i> View Details</a></li>
+                                                <li><a class="dropdown-item action-edit" href="#" data-bs-toggle="tooltip" title="Edit Record"><i class="fas fa-edit"></i> Edit Record</a></li>
+                                                <li><hr class="dropdown-divider"></li>
+                                                <li><a class="dropdown-item action-print" href="#" data-bs-toggle="tooltip" title="Print Report"><i class="fas fa-print"></i> Print Report</a></li>
+                                                <li><a class="dropdown-item action-delete text-danger" href="#" data-bs-toggle="tooltip" title="Delete Record"><i class="fas fa-trash"></i> Delete Record</a></li>
+                                            </ul>
+                                        </div>
                                     </td>
                                 </tr>
-                                <tr>
-                                    <td>2023-10-14</td>
-                                    <td>PAT-2023-0451</td>
-                                    <td>Acute Respiratory Infection</td>
-                                    <td>Cough, fever, sore throat</td>
-                                    <td><span class="status recovered">Recovered</span></td>
-                                    <td>
-                                        <button class="btn-view"><i class="fas fa-eye"></i></button>
-                                        <button class="btn-edit"><i class="fas fa-edit"></i></button>
+                                <tr class="table-row">
+                                    <td class="date-cell">
+                                        <div class="date-display">
+                                            <span class="date-number">14</span>
+                                            <span class="date-month">Oct 2023</span>
+                                        </div>
+                                    </td>
+                                    <td class="patient-id">
+                                        <span class="id-badge">PAT-2023-0451</span>
+                                    </td>
+                                    <td class="disease-name">
+                                        <div class="disease-icon">
+                                            <i class="fas fa-lungs"></i>
+                                        </div>
+                                        <span>Acute Respiratory Infection</span>
+                                    </td>
+                                    <td class="symptoms-cell">
+                                        <div class="symptoms-list">
+                                            <span class="symptom-tag">Cough</span>
+                                            <span class="symptom-tag">Fever</span>
+                                            <span class="symptom-tag">Sore Throat</span>
+                                        </div>
+                                    </td>
+                                    <td><span class="status recovered"><i class="fas fa-check-circle"></i> Recovered</span></td>
+                                    <td class="actions-cell">
+                                        <div class="dropdown">
+                                            <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" id="dropdownMenuButton2" data-bs-toggle="dropdown" aria-expanded="false">
+                                                <i class="fas fa-cogs"></i> Actions
+                                            </button>
+                                            <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton2">
+                                                <li><a class="dropdown-item action-view" href="#" data-bs-toggle="tooltip" title="View Details"><i class="fas fa-eye"></i> View Details</a></li>
+                                                <li><a class="dropdown-item action-edit" href="#" data-bs-toggle="tooltip" title="Edit Record"><i class="fas fa-edit"></i> Edit Record</a></li>
+                                                <li><hr class="dropdown-divider"></li>
+                                                <li><a class="dropdown-item action-print" href="#" data-bs-toggle="tooltip" title="Print Report"><i class="fas fa-print"></i> Print Report</a></li>
+                                                <li><a class="dropdown-item action-delete text-danger" href="#" data-bs-toggle="tooltip" title="Delete Record"><i class="fas fa-trash"></i> Delete Record</a></li>
+                                            </ul>
+                                        </div>
                                     </td>
                                 </tr>
-                                <tr>
-                                    <td>2023-10-13</td>
-                                    <td>PAT-2023-0448</td>
-                                    <td>Dengue Fever</td>
-                                    <td>High fever, rash, joint pain</td>
-                                    <td><span class="status active">Active</span></td>
-                                    <td>
-                                        <button class="btn-view"><i class="fas fa-eye"></i></button>
-                                        <button class="btn-edit"><i class="fas fa-edit"></i></button>
+                                <tr class="table-row">
+                                    <td class="date-cell">
+                                        <div class="date-display">
+                                            <span class="date-number">13</span>
+                                            <span class="date-month">Oct 2023</span>
+                                        </div>
+                                    </td>
+                                    <td class="patient-id">
+                                        <span class="id-badge">PAT-2023-0448</span>
+                                    </td>
+                                    <td class="disease-name">
+                                        <div class="disease-icon">
+                                            <i class="fas fa-virus"></i>
+                                        </div>
+                                        <span>Dengue Fever</span>
+                                    </td>
+                                    <td class="symptoms-cell">
+                                        <div class="symptoms-list">
+                                            <span class="symptom-tag">High Fever</span>
+                                            <span class="symptom-tag">Rash</span>
+                                            <span class="symptom-tag">Joint Pain</span>
+                                        </div>
+                                    </td>
+                                    <td><span class="status active"><i class="fas fa-circle"></i> Active</span></td>
+                                    <td class="actions-cell">
+                                        <div class="dropdown">
+                                            <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" id="dropdownMenuButton3" data-bs-toggle="dropdown" aria-expanded="false">
+                                                <i class="fas fa-cogs"></i> Actions
+                                            </button>
+                                            <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton3">
+                                                <li><a class="dropdown-item action-view" href="#" data-bs-toggle="tooltip" title="View Details"><i class="fas fa-eye"></i> View Details</a></li>
+                                                <li><a class="dropdown-item action-edit" href="#" data-bs-toggle="tooltip" title="Edit Record"><i class="fas fa-edit"></i> Edit Record</a></li>
+                                                <li><hr class="dropdown-divider"></li>
+                                                <li><a class="dropdown-item action-print" href="#" data-bs-toggle="tooltip" title="Print Report"><i class="fas fa-print"></i> Print Report</a></li>
+                                                <li><a class="dropdown-item action-delete text-danger" href="#" data-bs-toggle="tooltip" title="Delete Record"><i class="fas fa-trash"></i> Delete Record</a></li>
+                                            </ul>
+                                        </div>
                                     </td>
                                 </tr>
-                                <tr>
-                                    <td>2023-10-12</td>
-                                    <td>PAT-2023-0442</td>
-                                    <td>Diarrheal Disease</td>
-                                    <td>Watery diarrhea, vomiting</td>
-                                    <td><span class="status recovered">Recovered</span></td>
-                                    <td>
-                                        <button class="btn-view"><i class="fas fa-eye"></i></button>
-                                        <button class="btn-edit"><i class="fas fa-edit"></i></button>
+                                <tr class="table-row">
+                                    <td class="date-cell">
+                                        <div class="date-display">
+                                            <span class="date-number">12</span>
+                                            <span class="date-month">Oct 2023</span>
+                                        </div>
+                                    </td>
+                                    <td class="patient-id">
+                                        <span class="id-badge">PAT-2023-0442</span>
+                                    </td>
+                                    <td class="disease-name">
+                                        <div class="disease-icon">
+                                            <i class="fas fa-toilet"></i>
+                                        </div>
+                                        <span>Diarrheal Disease</span>
+                                    </td>
+                                    <td class="symptoms-cell">
+                                        <div class="symptoms-list">
+                                            <span class="symptom-tag">Watery Diarrhea</span>
+                                            <span class="symptom-tag">Vomiting</span>
+                                        </div>
+                                    </td>
+                                    <td><span class="status recovered"><i class="fas fa-check-circle"></i> Recovered</span></td>
+                                    <td class="actions-cell">
+                                        <div class="dropdown">
+                                            <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" id="dropdownMenuButton4" data-bs-toggle="dropdown" aria-expanded="false">
+                                                <i class="fas fa-cogs"></i> Actions
+                                            </button>
+                                            <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton4">
+                                                <li><a class="dropdown-item action-view" href="#" data-bs-toggle="tooltip" title="View Details"><i class="fas fa-eye"></i> View Details</a></li>
+                                                <li><a class="dropdown-item action-edit" href="#" data-bs-toggle="tooltip" title="Edit Record"><i class="fas fa-edit"></i> Edit Record</a></li>
+                                                <li><hr class="dropdown-divider"></li>
+                                                <li><a class="dropdown-item action-print" href="#" data-bs-toggle="tooltip" title="Print Report"><i class="fas fa-print"></i> Print Report</a></li>
+                                                <li><a class="dropdown-item action-delete text-danger" href="#" data-bs-toggle="tooltip" title="Delete Record"><i class="fas fa-trash"></i> Delete Record</a></li>
+                                            </ul>
+                                        </div>
                                     </td>
                                 </tr>
-                                <tr>
-                                    <td>2023-10-11</td>
-                                    <td>PAT-2023-0439</td>
-                                    <td>Acute Respiratory Infection</td>
-                                    <td>Cough, nasal congestion</td>
-                                    <td><span class="status recovered">Recovered</span></td>
-                                    <td>
-                                        <button class="btn-view"><i class="fas fa-eye"></i></button>
-                                        <button class="btn-edit"><i class="fas fa-edit"></i></button>
+                                <tr class="table-row">
+                                    <td class="date-cell">
+                                        <div class="date-display">
+                                            <span class="date-number">11</span>
+                                            <span class="date-month">Oct 2023</span>
+                                        </div>
+                                    </td>
+                                    <td class="patient-id">
+                                        <span class="id-badge">PAT-2023-0439</span>
+                                    </td>
+                                    <td class="disease-name">
+                                        <div class="disease-icon">
+                                            <i class="fas fa-lungs"></i>
+                                        </div>
+                                        <span>Acute Respiratory Infection</span>
+                                    </td>
+                                    <td class="symptoms-cell">
+                                        <div class="symptoms-list">
+                                            <span class="symptom-tag">Cough</span>
+                                            <span class="symptom-tag">Nasal Congestion</span>
+                                        </div>
+                                    </td>
+                                    <td><span class="status recovered"><i class="fas fa-check-circle"></i> Recovered</span></td>
+                                    <td class="actions-cell">
+                                        <div class="dropdown">
+                                            <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" id="dropdownMenuButton5" data-bs-toggle="dropdown" aria-expanded="false">
+                                                <i class="fas fa-cogs"></i> Actions
+                                            </button>
+                                            <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton5">
+                                                <li><a class="dropdown-item action-view" href="#" data-bs-toggle="tooltip" title="View Details"><i class="fas fa-eye"></i> View Details</a></li>
+                                                <li><a class="dropdown-item action-edit" href="#" data-bs-toggle="tooltip" title="Edit Record"><i class="fas fa-edit"></i> Edit Record</a></li>
+                                                <li><hr class="dropdown-divider"></li>
+                                                <li><a class="dropdown-item action-print" href="#" data-bs-toggle="tooltip" title="Print Report"><i class="fas fa-print"></i> Print Report</a></li>
+                                                <li><a class="dropdown-item action-delete text-danger" href="#" data-bs-toggle="tooltip" title="Delete Record"><i class="fas fa-trash"></i> Delete Record</a></li>
+                                            </ul>
+                                        </div>
                                     </td>
                                 </tr>
-                                <tr>
-                                    <td>2023-10-10</td>
-                                    <td>PAT-2023-0435</td>
-                                    <td>Dengue Fever</td>
-                                    <td>Fever, fatigue, loss of appetite</td>
-                                    <td><span class="status active">Active</span></td>
-                                    <td>
-                                        <button class="btn-view"><i class="fas fa-eye"></i></button>
-                                        <button class="btn-edit"><i class="fas fa-edit"></i></button>
+                                <tr class="table-row">
+                                    <td class="date-cell">
+                                        <div class="date-display">
+                                            <span class="date-number">10</span>
+                                            <span class="date-month">Oct 2023</span>
+                                        </div>
+                                    </td>
+                                    <td class="patient-id">
+                                        <span class="id-badge">PAT-2023-0435</span>
+                                    </td>
+                                    <td class="disease-name">
+                                        <div class="disease-icon">
+                                            <i class="fas fa-virus"></i>
+                                        </div>
+                                        <span>Dengue Fever</span>
+                                    </td>
+                                    <td class="symptoms-cell">
+                                        <div class="symptoms-list">
+                                            <span class="symptom-tag">Fever</span>
+                                            <span class="symptom-tag">Fatigue</span>
+                                            <span class="symptom-tag">Loss of Appetite</span>
+                                        </div>
+                                    </td>
+                                    <td><span class="status active"><i class="fas fa-circle"></i> Active</span></td>
+                                    <td class="actions-cell">
+                                        <div class="dropdown">
+                                            <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" id="dropdownMenuButton6" data-bs-toggle="dropdown" aria-expanded="false">
+                                                <i class="fas fa-cogs"></i> Actions
+                                            </button>
+                                            <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton6">
+                                                <li><a class="dropdown-item action-view" href="#" data-bs-toggle="tooltip" title="View Details"><i class="fas fa-eye"></i> View Details</a></li>
+                                                <li><a class="dropdown-item action-edit" href="#" data-bs-toggle="tooltip" title="Edit Record"><i class="fas fa-edit"></i> Edit Record</a></li>
+                                                <li><hr class="dropdown-divider"></li>
+                                                <li><a class="dropdown-item action-print" href="#" data-bs-toggle="tooltip" title="Print Report"><i class="fas fa-print"></i> Print Report</a></li>
+                                                <li><a class="dropdown-item action-delete text-danger" href="#" data-bs-toggle="tooltip" title="Delete Record"><i class="fas fa-trash"></i> Delete Record</a></li>
+                                            </ul>
+                                        </div>
                                     </td>
                                 </tr>
                             </tbody>
@@ -281,10 +1072,15 @@
                 </div>
 
                 <div class="normal-surveillance">
-                    <h3><i class="fas fa-eye"></i> Normal Surveillance</h3>
+                    <div class="card-header">
+                        <h3><i class="fas fa-eye"></i> Normal Surveillance</h3>
+                        <span class="card-badge info">6 Diseases</span>
+                    </div>
                     <div class="surveillance-grid">
                         <div class="overview-card">
-                            <h4><i class="fas fa-shield-alt"></i> Surveillance Status</h4>
+                            <div class="card-header">
+                                <h4><i class="fas fa-shield-alt"></i> Surveillance Status</h4>
+                            </div>
                             <div class="status-metrics">
                                 <div class="metric-item">
                                     <span class="metric-label">Active Monitoring</span>
@@ -302,9 +1098,11 @@
                         </div>
 
                         <div class="overview-card">
-                            <h4><i class="fas fa-chart-line"></i> Monitoring Parameters</h4>
+                            <div class="card-header">
+                                <h4><i class="fas fa-chart-line"></i> Monitoring Parameters</h4>
+                            </div>
                             <div class="records-table-container">
-                                <table class="records-table" id="surveillanceTable">
+                                <table class="records-table enhanced-table" id="surveillanceTable">
                                     <thead>
                                         <tr>
                                             <th><i class="fas fa-virus"></i> Disease</th>
@@ -314,41 +1112,101 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <tr>
-                                            <td>Dengue Fever</td>
-                                            <td>5 cases/week</td>
-                                            <td>Daily</td>
-                                            <td><span class="status high-risk">Above Threshold</span></td>
+                                        <tr class="table-row">
+                                            <td class="disease-name">
+                                                <div class="disease-icon">
+                                                    <i class="fas fa-virus"></i>
+                                                </div>
+                                                <span>Dengue Fever</span>
+                                            </td>
+                                            <td class="threshold-cell">
+                                                <span class="threshold-value">5</span>
+                                                <span class="threshold-unit">cases/week</span>
+                                            </td>
+                                            <td class="frequency-cell">
+                                                <span class="frequency-badge daily">Daily</span>
+                                            </td>
+                                            <td><span class="status high-risk"><i class="fas fa-exclamation-triangle"></i> Above Threshold</span></td>
                                         </tr>
-                                        <tr>
-                                            <td>Acute Respiratory Infection</td>
-                                            <td>8 cases/week</td>
-                                            <td>Weekly</td>
-                                            <td><span class="status normal">Normal</span></td>
+                                        <tr class="table-row">
+                                            <td class="disease-name">
+                                                <div class="disease-icon">
+                                                    <i class="fas fa-lungs"></i>
+                                                </div>
+                                                <span>Acute Respiratory Infection</span>
+                                            </td>
+                                            <td class="threshold-cell">
+                                                <span class="threshold-value">8</span>
+                                                <span class="threshold-unit">cases/week</span>
+                                            </td>
+                                            <td class="frequency-cell">
+                                                <span class="frequency-badge weekly">Weekly</span>
+                                            </td>
+                                            <td><span class="status normal"><i class="fas fa-circle"></i> Normal</span></td>
                                         </tr>
-                                        <tr>
-                                            <td>Diarrheal Diseases</td>
-                                            <td>6 cases/week</td>
-                                            <td>Weekly</td>
-                                            <td><span class="status normal">Normal</span></td>
+                                        <tr class="table-row">
+                                            <td class="disease-name">
+                                                <div class="disease-icon">
+                                                    <i class="fas fa-toilet"></i>
+                                                </div>
+                                                <span>Diarrheal Diseases</span>
+                                            </td>
+                                            <td class="threshold-cell">
+                                                <span class="threshold-value">6</span>
+                                                <span class="threshold-unit">cases/week</span>
+                                            </td>
+                                            <td class="frequency-cell">
+                                                <span class="frequency-badge weekly">Weekly</span>
+                                            </td>
+                                            <td><span class="status normal"><i class="fas fa-circle"></i> Normal</span></td>
                                         </tr>
-                                        <tr>
-                                            <td>Tuberculosis</td>
-                                            <td>2 cases/month</td>
-                                            <td>Monthly</td>
-                                            <td><span class="status normal">Normal</span></td>
+                                        <tr class="table-row">
+                                            <td class="disease-name">
+                                                <div class="disease-icon">
+                                                    <i class="fas fa-lungs-virus"></i>
+                                                </div>
+                                                <span>Tuberculosis</span>
+                                            </td>
+                                            <td class="threshold-cell">
+                                                <span class="threshold-value">2</span>
+                                                <span class="threshold-unit">cases/month</span>
+                                            </td>
+                                            <td class="frequency-cell">
+                                                <span class="frequency-badge monthly">Monthly</span>
+                                            </td>
+                                            <td><span class="status normal"><i class="fas fa-circle"></i> Normal</span></td>
                                         </tr>
-                                        <tr>
-                                            <td>Malaria</td>
-                                            <td>1 case/month</td>
-                                            <td>Monthly</td>
-                                            <td><span class="status normal">Normal</span></td>
+                                        <tr class="table-row">
+                                            <td class="disease-name">
+                                                <div class="disease-icon">
+                                                    <i class="fas fa-mosquito"></i>
+                                                </div>
+                                                <span>Malaria</span>
+                                            </td>
+                                            <td class="threshold-cell">
+                                                <span class="threshold-value">1</span>
+                                                <span class="threshold-unit">case/month</span>
+                                            </td>
+                                            <td class="frequency-cell">
+                                                <span class="frequency-badge monthly">Monthly</span>
+                                            </td>
+                                            <td><span class="status normal"><i class="fas fa-circle"></i> Normal</span></td>
                                         </tr>
-                                        <tr>
-                                            <td>COVID-19</td>
-                                            <td>3 cases/week</td>
-                                            <td>Daily</td>
-                                            <td><span class="status normal">Normal</span></td>
+                                        <tr class="table-row">
+                                            <td class="disease-name">
+                                                <div class="disease-icon">
+                                                    <i class="fas fa-shield-virus"></i>
+                                                </div>
+                                                <span>COVID-19</span>
+                                            </td>
+                                            <td class="threshold-cell">
+                                                <span class="threshold-value">3</span>
+                                                <span class="threshold-unit">cases/week</span>
+                                            </td>
+                                            <td class="frequency-cell">
+                                                <span class="frequency-badge daily">Daily</span>
+                                            </td>
+                                            <td><span class="status normal"><i class="fas fa-circle"></i> Normal</span></td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -447,22 +1305,73 @@
                                 <tr>
                                     <td><i class="fas fa-plus-circle"></i> Add New Case</td>
                                     <td>Report a new disease case for monitoring</td>
-                                    <td><button class="btn-edit"><i class="fas fa-plus"></i> Add Case</button></td>
+                                    <td class="actions-cell">
+                                        <div class="dropdown">
+                                            <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" id="dropdownTool1" data-bs-toggle="dropdown" aria-expanded="false">
+                                                <i class="fas fa-cogs"></i> Actions
+                                            </button>
+                                            <ul class="dropdown-menu" aria-labelledby="dropdownTool1">
+                                                <li><a class="dropdown-item action-add" href="#" data-bs-toggle="tooltip" title="Add New Case"><i class="fas fa-plus"></i> Add Case</a></li>
+                                                <li><a class="dropdown-item action-view" href="#" data-bs-toggle="tooltip" title="View All Cases"><i class="fas fa-eye"></i> View Cases</a></li>
+                                                <li><hr class="dropdown-divider"></li>
+                                                <li><a class="dropdown-item action-import" href="#" data-bs-toggle="tooltip" title="Import Cases"><i class="fas fa-upload"></i> Import Data</a></li>
+                                            </ul>
+                                        </div>
+                                    </td>
                                 </tr>
                                 <tr>
                                     <td><i class="fas fa-chart-bar"></i> Generate Report</td>
                                     <td>Create disease surveillance reports</td>
-                                    <td><button class="btn-view"><i class="fas fa-chart-bar"></i> Generate</button></td>
+                                    <td class="actions-cell">
+                                        <div class="dropdown">
+                                            <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" id="dropdownTool2" data-bs-toggle="dropdown" aria-expanded="false">
+                                                <i class="fas fa-cogs"></i> Actions
+                                            </button>
+                                            <ul class="dropdown-menu" aria-labelledby="dropdownTool2">
+                                                <li><a class="dropdown-item action-generate" href="#" data-bs-toggle="tooltip" title="Generate Weekly Report"><i class="fas fa-calendar-week"></i> Weekly Report</a></li>
+                                                <li><a class="dropdown-item action-generate" href="#" data-bs-toggle="tooltip" title="Generate Monthly Report"><i class="fas fa-calendar-alt"></i> Monthly Report</a></li>
+                                                <li><hr class="dropdown-divider"></li>
+                                                <li><a class="dropdown-item action-print" href="#" data-bs-toggle="tooltip" title="Print Report"><i class="fas fa-print"></i> Print Report</a></li>
+                                                <li><a class="dropdown-item action-export" href="#" data-bs-toggle="tooltip" title="Export Data"><i class="fas fa-download"></i> Export Data</a></li>
+                                            </ul>
+                                        </div>
+                                    </td>
                                 </tr>
                                 <tr>
                                     <td><i class="fas fa-bell"></i> Alert Management</td>
                                     <td>Manage outbreak alerts and notifications</td>
-                                    <td><button class="btn-edit"><i class="fas fa-bell"></i> Manage</button></td>
+                                    <td class="actions-cell">
+                                        <div class="dropdown">
+                                            <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" id="dropdownTool3" data-bs-toggle="dropdown" aria-expanded="false">
+                                                <i class="fas fa-cogs"></i> Actions
+                                            </button>
+                                            <ul class="dropdown-menu" aria-labelledby="dropdownTool3">
+                                                <li><a class="dropdown-item action-create" href="#" data-bs-toggle="tooltip" title="Create New Alert"><i class="fas fa-plus"></i> Create Alert</a></li>
+                                                <li><a class="dropdown-item action-view" href="#" data-bs-toggle="tooltip" title="View Active Alerts"><i class="fas fa-eye"></i> View Alerts</a></li>
+                                                <li><hr class="dropdown-divider"></li>
+                                                <li><a class="dropdown-item action-manage" href="#" data-bs-toggle="tooltip" title="Manage Notifications"><i class="fas fa-cog"></i> Manage Settings</a></li>
+                                                <li><a class="dropdown-item action-delete" href="#" data-bs-toggle="tooltip" title="Clear Resolved Alerts"><i class="fas fa-trash"></i> Clear Alerts</a></li>
+                                            </ul>
+                                        </div>
+                                    </td>
                                 </tr>
                                 <tr>
                                     <td><i class="fas fa-map-marked-alt"></i> Geographic Mapping</td>
                                     <td>View disease distribution on maps</td>
-                                    <td><button class="btn-view"><i class="fas fa-map"></i> View Map</button></td>
+                                    <td class="actions-cell">
+                                        <div class="dropdown">
+                                            <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" id="dropdownTool4" data-bs-toggle="dropdown" aria-expanded="false">
+                                                <i class="fas fa-cogs"></i> Actions
+                                            </button>
+                                            <ul class="dropdown-menu" aria-labelledby="dropdownTool4">
+                                                <li><a class="dropdown-item action-view" href="#" data-bs-toggle="tooltip" title="View Interactive Map"><i class="fas fa-map"></i> View Map</a></li>
+                                                <li><a class="dropdown-item action-heatmap" href="#" data-bs-toggle="tooltip" title="View Heat Map"><i class="fas fa-fire"></i> Heat Map</a></li>
+                                                <li><hr class="dropdown-divider"></li>
+                                                <li><a class="dropdown-item action-export" href="#" data-bs-toggle="tooltip" title="Export Map"><i class="fas fa-download"></i> Export Map</a></li>
+                                                <li><a class="dropdown-item action-settings" href="#" data-bs-toggle="tooltip" title="Map Settings"><i class="fas fa-cog"></i> Settings</a></li>
+                                            </ul>
+                                        </div>
+                                    </td>
                                 </tr>
                             </tbody>
                         </table>
@@ -476,39 +1385,778 @@
         </footer>
     </div>
 
-    <script>
-        // Filter functionality
-        document.getElementById('diseaseFilter').addEventListener('change', function() {
-            const filterValue = this.value;
-            const rows = document.querySelectorAll('tbody tr');
+    <!-- Modal for Log Details -->
+    <div class="modal fade" id="logDetailModal" tabindex="-1" aria-labelledby="logDetailModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="logDetailModalLabel"><i class="fas fa-file-medical"></i> Disease Log Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="logDetailContent">
+                    <!-- Content will be populated by JavaScript -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><i class="fas fa-times"></i> Close</button>
+                    <button type="button" class="btn btn-primary" id="editLogBtn"><i class="fas fa-edit"></i> Edit Record</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
-            rows.forEach(row => {
-                const diseaseCell = row.cells[2].textContent.toLowerCase();
-                if (filterValue === 'all' || diseaseCell.includes(filterValue)) {
-                    row.style.display = '';
-                } else {
-                    row.style.display = 'none';
+    <!-- Modal for Surveillance Tools -->
+    <div class="modal fade" id="toolModal" tabindex="-1" aria-labelledby="toolModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="toolModalLabel"><i class="fas fa-wrench"></i> Surveillance Tool</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="toolModalContent">
+                    <!-- Content will be populated by JavaScript -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><i class="fas fa-times"></i> Close</button>
+                    <button type="button" class="btn btn-primary" id="executeToolBtn"><i class="fas fa-play"></i> Execute</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Chart Drill-Down -->
+    <div class="modal fade" id="chartDrillDownModal" tabindex="-1" aria-labelledby="chartDrillDownModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="chartDrillDownModalLabel"><i class="fas fa-chart-line"></i> Disease Trend Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="chartDrillDownContent">
+                    <!-- Content will be populated by JavaScript -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><i class="fas fa-times"></i> Close</button>
+                    <button type="button" class="btn btn-primary" id="viewFullReportBtn"><i class="fas fa-file-alt"></i> View Full Report</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables for enhanced functionality
+        let diseaseTrendsChart;
+        let currentPage = 1;
+        let totalPages = 8;
+        let filteredData = [];
+        let originalData = [];
+        let autoRefreshInterval;
+        let notificationCount = 0;
+        let isLoading = false;
+
+        // Initialize Bootstrap tooltips
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+
+        // Initialize all functionality when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeChart();
+            initializeTableInteractions();
+            initializeAnimatedCounters();
+            initializeFormValidation();
+            initializeTooltips();
+            initializeLoadingStates();
+            initializeAccessibility();
+            setupAutoRefresh();
+        });
+
+        // Phase 1: Core Enhancements - Chart.js Integration
+        function initializeChart() {
+            try {
+                const canvas = document.getElementById('diseaseTrendsChart');
+                if (!canvas) {
+                    console.error('Chart canvas not found');
+                    return;
+                }
+
+                const ctx = canvas.getContext('2d');
+                if (!ctx) {
+                    console.error('Could not get canvas context');
+                    return;
+                }
+
+                // Ensure canvas is visible
+                canvas.style.display = 'block';
+                canvas.style.width = '100%';
+                canvas.style.height = '300px';
+
+                // Sample data for the past 7 weeks
+                const labels = ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5', 'Week 6', 'Week 7'];
+
+                const data = {
+                    labels: labels,
+                    datasets: [{
+                        label: 'COVID-19',
+                        data: [2, 1, 3, 2, 1, 0, 1],
+                        borderColor: '#022C43',
+                        backgroundColor: 'rgba(2, 44, 67, 0.1)',
+                        tension: 0.4,
+                        fill: true,
+                        pointBackgroundColor: '#022C43',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointRadius: 6,
+                        pointHoverRadius: 8
+                    }, {
+                        label: 'Dengue',
+                        data: [8, 12, 15, 18, 14, 12, 16],
+                        borderColor: '#DC3545',
+                        backgroundColor: 'rgba(220, 53, 69, 0.1)',
+                        tension: 0.4,
+                        fill: true,
+                        pointBackgroundColor: '#DC3545',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointRadius: 6,
+                        pointHoverRadius: 8
+                    }, {
+                        label: 'ARI',
+                        data: [6, 8, 7, 9, 11, 8, 10],
+                        borderColor: '#FFC107',
+                        backgroundColor: 'rgba(255, 193, 7, 0.1)',
+                        tension: 0.4,
+                        fill: true,
+                        pointBackgroundColor: '#FFC107',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointRadius: 6,
+                        pointHoverRadius: 8
+                    }, {
+                        label: 'Diarrhea',
+                        data: [4, 5, 3, 6, 4, 5, 7],
+                        borderColor: '#28A745',
+                        backgroundColor: 'rgba(40, 167, 69, 0.1)',
+                        tension: 0.4,
+                        fill: true,
+                        pointBackgroundColor: '#28A745',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointRadius: 6,
+                        pointHoverRadius: 8
+                    }]
+                };
+
+                const config = {
+                    type: 'line',
+                    data: data,
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        interaction: {
+                            intersect: false,
+                            mode: 'index'
+                        },
+                        plugins: {
+                            legend: {
+                                display: false // Hide legend, using custom legend below
+                            },
+                            tooltip: {
+                                backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                                titleColor: '#fff',
+                                bodyColor: '#fff',
+                                borderColor: 'rgba(255, 255, 255, 0.2)',
+                                borderWidth: 1,
+                                cornerRadius: 8,
+                                displayColors: true,
+                                callbacks: {
+                                    title: function(context) {
+                                        return `Week ${context[0].dataIndex + 1}`;
+                                    },
+                                    label: function(context) {
+                                        return `${context.dataset.label}: ${context.parsed.y} cases`;
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                grid: {
+                                    display: false
+                                },
+                                ticks: {
+                                    color: '#6c757d',
+                                    font: {
+                                        size: 12,
+                                        weight: '500'
+                                    }
+                                }
+                            },
+                            y: {
+                                beginAtZero: true,
+                                grid: {
+                                    color: 'rgba(0, 0, 0, 0.05)'
+                                },
+                                ticks: {
+                                    color: '#6c757d',
+                                    font: {
+                                        size: 12,
+                                        weight: '500'
+                                    },
+                                    callback: function(value) {
+                                        return value;
+                                    }
+                                }
+                            }
+                        },
+                        animation: {
+                            duration: 2000,
+                            easing: 'easeInOutQuart'
+                        },
+                        elements: {
+                            point: {
+                                hoverBorderWidth: 3
+                            }
+                        }
+                    }
+                };
+
+                // Destroy existing chart if it exists
+                if (diseaseTrendsChart) {
+                    diseaseTrendsChart.destroy();
+                }
+
+                diseaseTrendsChart = new Chart(ctx, config);
+                console.log('Chart initialized successfully');
+
+                // Add click handlers for legend items
+                document.querySelectorAll('.legend-item').forEach((item, index) => {
+                    item.addEventListener('click', function() {
+                        if (diseaseTrendsChart && diseaseTrendsChart.data.datasets[index]) {
+                            const dataset = diseaseTrendsChart.data.datasets[index];
+                            dataset.hidden = !dataset.hidden;
+                            diseaseTrendsChart.update();
+                            this.style.opacity = dataset.hidden ? '0.5' : '1';
+                        }
+                    });
+                });
+
+            } catch (error) {
+                console.error('Error initializing chart:', error);
+                // Fallback: show error message in chart container
+                const container = document.querySelector('.chart-container');
+                if (container) {
+                    container.innerHTML = '<div style="text-align: center; padding: 2rem; color: #dc3545;"><i class="fas fa-exclamation-triangle"></i> Chart could not be loaded. Please check console for details.</div>';
+                }
+            }
+        }
+
+        // Phase 1: Table Interactivity - Sorting and Filtering
+        function initializeTableInteractions() {
+            // Table sorting functionality
+            document.querySelectorAll('th').forEach(header => {
+                if (!header.querySelector('.fas')) return; // Skip headers without icons
+
+                header.style.cursor = 'pointer';
+                header.addEventListener('click', function() {
+                    const table = this.closest('table');
+                    const tbody = table.querySelector('tbody');
+                    const rows = Array.from(tbody.querySelectorAll('tr'));
+                    const columnIndex = Array.from(this.parentNode.children).indexOf(this);
+                    const isAscending = this.getAttribute('data-sort') !== 'asc';
+
+                    // Remove sort indicators from other headers
+                    table.querySelectorAll('th').forEach(th => {
+                        th.removeAttribute('data-sort');
+                        const icon = th.querySelector('.sort-icon');
+                        if (icon) icon.remove();
+                    });
+
+                    // Add sort indicator
+                    const sortIcon = document.createElement('i');
+                    sortIcon.className = `fas fa-sort-${isAscending ? 'up' : 'down'} sort-icon`;
+                    sortIcon.style.marginLeft = '5px';
+                    this.appendChild(sortIcon);
+                    this.setAttribute('data-sort', isAscending ? 'asc' : 'desc');
+
+                    // Sort rows
+                    rows.sort((a, b) => {
+                        const aVal = a.children[columnIndex].textContent.trim();
+                        const bVal = b.children[columnIndex].textContent.trim();
+
+                        // Handle numeric values
+                        const aNum = parseFloat(aVal.replace(/[^\d.-]/g, ''));
+                        const bNum = parseFloat(bVal.replace(/[^\d.-]/g, ''));
+
+                        if (!isNaN(aNum) && !isNaN(bNum)) {
+                            return isAscending ? aNum - bNum : bNum - aNum;
+                        }
+
+                        // Handle string values
+                        return isAscending ? aVal.localeCompare(bVal) : bVal.localeCompare(aVal);
+                    });
+
+                    // Re-append sorted rows
+                    rows.forEach(row => tbody.appendChild(row));
+                });
+            });
+
+            // Table filtering
+            document.getElementById('diseaseFilter').addEventListener('change', filterTable);
+            document.getElementById('timeFilter').addEventListener('change', filterTable);
+
+            function filterTable() {
+                const diseaseFilter = document.getElementById('diseaseFilter').value;
+                const timeFilter = document.getElementById('timeFilter').value;
+                const rows = document.querySelectorAll('#logsTable tbody tr');
+
+                rows.forEach(row => {
+                    const disease = row.children[2].textContent.toLowerCase();
+                    const date = row.children[0].textContent.toLowerCase();
+
+                    const diseaseMatch = diseaseFilter === 'all' || disease.includes(diseaseFilter.toLowerCase());
+                    const timeMatch = timeFilter === 'week' || date.includes(timeFilter.toLowerCase());
+
+                    row.style.display = diseaseMatch && timeMatch ? '' : 'none';
+                });
+            }
+
+            // Phase 2: Expandable table rows
+            document.querySelectorAll('.table-row').forEach(row => {
+                row.addEventListener('click', function(e) {
+                    // Don't expand if clicking on action buttons
+                    if (e.target.closest('.dropdown')) return;
+
+                    const nextRow = this.nextElementSibling;
+                    if (nextRow && nextRow.classList.contains('expanded-row')) {
+                        // Toggle existing expanded row
+                        nextRow.remove();
+                        this.classList.remove('expanded');
+                    } else {
+                        // Remove any existing expanded rows
+                        document.querySelectorAll('.expanded-row').forEach(er => er.remove());
+                        document.querySelectorAll('.table-row.expanded').forEach(tr => tr.classList.remove('expanded'));
+
+                        // Create new expanded row
+                        const expandedRow = document.createElement('tr');
+                        expandedRow.className = 'expanded-row';
+                        expandedRow.innerHTML = `
+                            <td colspan="6">
+                                <div class="expanded-content">
+                                    <div class="expanded-section">
+                                        <h6><i class="fas fa-user-md"></i> Patient Details</h6>
+                                        <p><strong>Age:</strong> ${Math.floor(Math.random() * 60) + 10} years</p>
+                                        <p><strong>Gender:</strong> ${Math.random() > 0.5 ? 'Male' : 'Female'}</p>
+                                        <p><strong>Barangay:</strong> ${['Poblacion', 'San Jose', 'Santa Cruz', 'Santo Niño'][Math.floor(Math.random() * 4)]}</p>
+                                    </div>
+                                    <div class="expanded-section">
+                                        <h6><i class="fas fa-stethoscope"></i> Medical Details</h6>
+                                        <p><strong>Treatment:</strong> ${['Antibiotics', 'Antivirals', 'Supportive Care', 'Vaccination'][Math.floor(Math.random() * 4)]}</p>
+                                        <p><strong>Outcome:</strong> ${['Recovering', 'Stable', 'Critical', 'Recovered'][Math.floor(Math.random() * 4)]}</p>
+                                        <p><strong>Follow-up:</strong> ${new Date(Date.now() + Math.random() * 7 * 24 * 60 * 60 * 1000).toLocaleDateString()}</p>
+                                    </div>
+                                    <div class="expanded-section">
+                                        <h6><i class="fas fa-chart-line"></i> Trend Analysis</h6>
+                                        <div class="mini-chart">
+                                            <canvas id="miniChart${this.rowIndex}" width="200" height="60"></canvas>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                        `;
+
+                        this.insertAdjacentElement('afterend', expandedRow);
+                        this.classList.add('expanded');
+
+                        // Animate expansion
+                        expandedRow.style.maxHeight = '0';
+                        expandedRow.style.overflow = 'hidden';
+                        setTimeout(() => {
+                            expandedRow.style.maxHeight = '300px';
+                            expandedRow.style.transition = 'max-height 0.3s ease';
+                        }, 10);
+                    }
+                });
+            });
+        }
+
+        // Phase 2: Real-time Animated Counters
+        function initializeAnimatedCounters() {
+            const counters = document.querySelectorAll('.count-number');
+
+            counters.forEach(counter => {
+                const target = parseInt(counter.textContent.replace(/,/g, ''));
+                animateCounter(counter, target);
+            });
+
+            function animateCounter(element, target) {
+                const duration = 2000;
+                const start = performance.now();
+                const startValue = 0;
+
+                function update(currentTime) {
+                    const elapsed = currentTime - start;
+                    const progress = Math.min(elapsed / duration, 1);
+
+                    // Easing function
+                    const easeOutQuart = 1 - Math.pow(1 - progress, 4);
+                    const current = Math.floor(startValue + (target - startValue) * easeOutQuart);
+
+                    element.textContent = current.toLocaleString();
+
+                    if (progress < 1) {
+                        requestAnimationFrame(update);
+                    }
+                }
+
+                requestAnimationFrame(update);
+            }
+        }
+
+        // Phase 2: Enhanced Form Validation
+        function initializeFormValidation() {
+            const form = document.getElementById('outbreakForm');
+            const createBtn = document.getElementById('createOutbreakReport');
+            const formContainer = document.getElementById('outbreakFormContainer');
+            const clearBtn = document.getElementById('clearForm');
+
+            // Toggle form visibility
+            createBtn.addEventListener('click', function() {
+                const isVisible = formContainer.style.display !== 'none';
+                formContainer.style.display = isVisible ? 'none' : 'block';
+
+                if (!isVisible) {
+                    formContainer.scrollIntoView({ behavior: 'smooth' });
                 }
             });
-        });
 
-        document.getElementById('timeFilter').addEventListener('change', function() {
-            // In a real implementation, this would filter by date ranges
-            console.log('Time filter changed:', this.value);
-        });
+            // Clear form
+            clearBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                form.reset();
+                clearValidationErrors();
+            });
 
-        // Outbreak form toggle functionality
-        document.getElementById('createOutbreakReport').addEventListener('click', function() {
-            const formContainer = document.getElementById('outbreakFormContainer');
-            if (formContainer.style.display === 'none' || formContainer.style.display === '') {
-                formContainer.style.display = 'block';
-                this.innerHTML = '<i class="fas fa-minus-circle"></i> Hide Outbreak Report Form';
-            } else {
-                formContainer.style.display = 'none';
-                this.innerHTML = '<i class="fas fa-plus-circle"></i> Create Outbreak Report';
+            // Real-time validation
+            const inputs = form.querySelectorAll('input, select, textarea');
+            inputs.forEach(input => {
+                input.addEventListener('blur', validateField);
+                input.addEventListener('input', function() {
+                    if (this.classList.contains('invalid')) {
+                        validateField.call(this);
+                    }
+                });
+            });
+
+            // Form submission
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                if (validateForm()) {
+                    showLoadingState(true);
+                    // Simulate API call
+                    setTimeout(() => {
+                        showSuccessMessage('Outbreak report submitted successfully!');
+                        form.reset();
+                        formContainer.style.display = 'none';
+                        showLoadingState(false);
+                    }, 2000);
+                }
+            });
+
+            function validateField() {
+                const value = this.value.trim();
+                const fieldName = this.name;
+                let isValid = true;
+                let errorMessage = '';
+
+                switch(fieldName) {
+                    case 'diseaseType':
+                        if (!value) {
+                            isValid = false;
+                            errorMessage = 'Please select a disease type';
+                        }
+                        break;
+                    case 'outbreakDate':
+                        if (!value) {
+                            isValid = false;
+                            errorMessage = 'Please select the date of first case';
+                        } else if (new Date(value) > new Date()) {
+                            isValid = false;
+                            errorMessage = 'Date cannot be in the future';
+                        }
+                        break;
+                    case 'caseCount':
+                        if (!value || value < 1) {
+                            isValid = false;
+                            errorMessage = 'Please enter a valid number of cases';
+                        }
+                        break;
+                    case 'location':
+                        if (!value) {
+                            isValid = false;
+                            errorMessage = 'Please enter the location/area';
+                        }
+                        break;
+                    case 'symptoms':
+                        if (!value || value.length < 10) {
+                            isValid = false;
+                            errorMessage = 'Please provide detailed symptoms (minimum 10 characters)';
+                        }
+                        break;
+                }
+
+                showFieldError(this, errorMessage);
+                return isValid;
             }
-        });
+
+            function validateForm() {
+                let isValid = true;
+                inputs.forEach(input => {
+                    if (!validateField.call(input)) {
+                        isValid = false;
+                    }
+                });
+                return isValid;
+            }
+
+            function showFieldError(field, message) {
+                // Remove existing error
+                const existingError = field.parentNode.querySelector('.error-message');
+                if (existingError) existingError.remove();
+
+                field.classList.remove('invalid', 'valid');
+
+                if (message) {
+                    field.classList.add('invalid');
+                    const errorDiv = document.createElement('div');
+                    errorDiv.className = 'error-message';
+                    errorDiv.textContent = message;
+                    field.parentNode.appendChild(errorDiv);
+                } else if (field.value.trim()) {
+                    field.classList.add('valid');
+                }
+            }
+
+            function clearValidationErrors() {
+                inputs.forEach(input => {
+                    input.classList.remove('invalid', 'valid');
+                    const error = input.parentNode.querySelector('.error-message');
+                    if (error) error.remove();
+                });
+            }
+        }
+
+        // Phase 3: Advanced Tooltips and Loading States
+        function initializeTooltips() {
+            // Enhanced tooltips for action buttons
+            document.querySelectorAll('.action-view, .action-edit, .action-delete, .action-print').forEach(btn => {
+                btn.addEventListener('mouseenter', function(e) {
+                    const tooltip = document.createElement('div');
+                    tooltip.className = 'custom-tooltip';
+                    tooltip.textContent = this.getAttribute('title') || this.textContent.trim();
+                    tooltip.style.position = 'fixed';
+                    tooltip.style.left = e.pageX + 10 + 'px';
+                    tooltip.style.top = e.pageY - 30 + 'px';
+                    tooltip.style.background = 'rgba(0, 0, 0, 0.8)';
+                    tooltip.style.color = 'white';
+                    tooltip.style.padding = '5px 10px';
+                    tooltip.style.borderRadius = '4px';
+                    tooltip.style.fontSize = '12px';
+                    tooltip.style.zIndex = '9999';
+                    tooltip.style.pointerEvents = 'none';
+
+                    document.body.appendChild(tooltip);
+
+                    this.addEventListener('mouseleave', function() {
+                        tooltip.remove();
+                    });
+
+                    this.addEventListener('mousemove', function(e) {
+                        tooltip.style.left = e.pageX + 10 + 'px';
+                        tooltip.style.top = e.pageY - 30 + 'px';
+                    });
+                });
+            });
+        }
+
+        function initializeLoadingStates() {
+            // Add loading states to buttons
+            document.querySelectorAll('.btn-primary, .btn-alert').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    if (this.form && !this.form.checkValidity()) return;
+
+                    const originalText = this.innerHTML;
+                    this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+                    this.disabled = true;
+
+                    setTimeout(() => {
+                        this.innerHTML = originalText;
+                        this.disabled = false;
+                    }, 2000);
+                });
+            });
+        }
+
+        // Phase 3: Accessibility Features
+        function initializeAccessibility() {
+            // Keyboard navigation for tables
+            document.querySelectorAll('.table-row').forEach(row => {
+                row.setAttribute('tabindex', '0');
+
+                row.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        this.click();
+                    }
+                });
+            });
+
+            // ARIA labels for form elements
+            document.querySelectorAll('input, select, textarea').forEach(element => {
+                const label = document.querySelector(`label[for="${element.id}"]`);
+                if (label) {
+                    element.setAttribute('aria-labelledby', label.id);
+                }
+            });
+
+            // Screen reader announcements
+            const announcer = document.createElement('div');
+            announcer.setAttribute('aria-live', 'polite');
+            announcer.setAttribute('aria-atomic', 'true');
+            announcer.className = 'sr-only';
+            document.body.appendChild(announcer);
+
+            function announce(message) {
+                announcer.textContent = message;
+                setTimeout(() => announcer.textContent = '', 1000);
+            }
+
+            // Announce filter changes
+            document.getElementById('diseaseFilter').addEventListener('change', function() {
+                announce(`Disease filter changed to ${this.options[this.selectedIndex].text}`);
+            });
+        }
+
+        // Auto-refresh functionality
+        function setupAutoRefresh() {
+            const refreshIndicator = document.querySelector('.auto-refresh');
+            if (!refreshIndicator) {
+                const indicator = document.createElement('div');
+                indicator.className = 'auto-refresh';
+                indicator.innerHTML = '<i class="fas fa-sync"></i> Auto-refresh in 30s';
+                document.body.appendChild(indicator);
+            }
+
+            let countdown = 30;
+            autoRefreshInterval = setInterval(() => {
+                countdown--;
+                const indicator = document.querySelector('.auto-refresh');
+                if (indicator) {
+                    indicator.innerHTML = `<i class="fas fa-sync"></i> Auto-refresh in ${countdown}s`;
+                }
+
+                if (countdown <= 0) {
+                    refreshData();
+                    countdown = 30;
+                }
+            }, 1000);
+        }
+
+        function refreshData() {
+            showLoadingState(true);
+            // Simulate data refresh
+            setTimeout(() => {
+                // Update counters with new random data
+                document.querySelectorAll('.count-number').forEach(counter => {
+                    const current = parseInt(counter.textContent.replace(/,/g, ''));
+                    const change = Math.floor(Math.random() * 6) - 3; // -3 to +3
+                    const newValue = Math.max(0, current + change);
+                    animateCounter(counter, newValue);
+                });
+
+                showLoadingState(false);
+                showSuccessMessage('Data refreshed successfully');
+            }, 1500);
+        }
+
+        // Utility functions
+        function showLoadingState(show) {
+            isLoading = show;
+            const loader = document.querySelector('.loading-overlay') || createLoadingOverlay();
+
+            if (show) {
+                loader.style.display = 'flex';
+            } else {
+                loader.style.display = 'none';
+            }
+        }
+
+        function createLoadingOverlay() {
+            const overlay = document.createElement('div');
+            overlay.className = 'loading-overlay';
+            overlay.innerHTML = `
+                <div class="loading-spinner">
+                    <div class="loading-content">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Loading...</p>
+                    </div>
+                </div>
+            `;
+            overlay.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.5);
+                display: none;
+                justify-content: center;
+                align-items: center;
+                z-index: 9999;
+            `;
+            document.body.appendChild(overlay);
+            return overlay;
+        }
+
+        function showSuccessMessage(message) {
+            const toast = document.createElement('div');
+            toast.className = 'success-toast';
+            toast.innerHTML = `<i class="fas fa-check-circle"></i> ${message}`;
+            toast.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #28a745;
+                color: white;
+                padding: 15px 20px;
+                border-radius: 8px;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+                z-index: 10000;
+                animation: slideInRight 0.3s ease;
+            `;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.animation = 'slideOutRight 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Progress indicators
+        function updateProgressIndicators() {
+            document.querySelectorAll('.progress-bar').forEach(bar => {
+                const width = Math.floor(Math.random() * 100) + 1;
+                bar.style.width = width + '%';
+                bar.textContent = width + '%';
+            });
+        }
+
+        // Initialize progress updates
+        setInterval(updateProgressIndicators, 5000);
+
     </script>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

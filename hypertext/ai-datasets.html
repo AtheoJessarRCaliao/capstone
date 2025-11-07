@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Training Datasets - BHW System</title>
     <link rel="stylesheet" href="../style/BHW.css">
+    <link rel="stylesheet" href="../style/ai-datasets.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
@@ -80,10 +81,10 @@
                     </div>
                 </div>
 
-                <div class="ai-overview">
-                    <div class="overview-card">
+                <div class="ai-overview-grid">
+                    <div class="overview-card stats-card">
                         <h3><i class="fas fa-database"></i> Dataset Statistics</h3>
-                        <div class="dataset-stats">
+                        <div class="dataset-stats-grid">
                             <div class="stat-item">
                                 <span class="stat-value">45,230</span>
                                 <span class="stat-label">Patient Records</span>
@@ -103,206 +104,269 @@
                         </div>
                     </div>
 
-                    <div class="overview-card">
+                    <div class="overview-card performance-card">
                         <h3><i class="fas fa-chart-line"></i> AI Model Performance</h3>
-                        <div class="records-table-container">
-                            <table class="records-table" id="performanceTable">
-                                <thead>
-                                    <tr>
-                                        <th><i class="fas fa-brain"></i> Model Name</th>
-                                        <th><i class="fas fa-percentage"></i> Accuracy</th>
-                                        <th><i class="fas fa-chart-line"></i> Performance</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td>Disease Prediction</td>
-                                        <td>87.3%</td>
-                                        <td>
-                                            <div class="performance-bar">
-                                                <div class="performance-fill" style="width: 87.3%"></div>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>Risk Assessment</td>
-                                        <td>92.1%</td>
-                                        <td>
-                                            <div class="performance-bar">
-                                                <div class="performance-fill" style="width: 92.1%"></div>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>Treatment Recommendation</td>
-                                        <td>84.7%</td>
-                                        <td>
-                                            <div class="performance-bar">
-                                                <div class="performance-fill" style="width: 84.7%"></div>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
+                        <div class="performance-list">
+                            <div class="performance-item">
+                                <div class="model-info">
+                                    <span class="model-name">Disease Prediction</span>
+                                    <span class="model-accuracy">87.3%</span>
+                                </div>
+                                <div class="performance-bar">
+                                    <div class="performance-fill" style="width: 87.3%"></div>
+                                </div>
+                            </div>
+                            <div class="performance-item">
+                                <div class="model-info">
+                                    <span class="model-name">Risk Assessment</span>
+                                    <span class="model-accuracy">92.1%</span>
+                                </div>
+                                <div class="performance-bar">
+                                    <div class="performance-fill" style="width: 92.1%"></div>
+                                </div>
+                            </div>
+                            <div class="performance-item">
+                                <div class="model-info">
+                                    <span class="model-name">Treatment Recommendation</span>
+                                    <span class="model-accuracy">84.7%</span>
+                                </div>
+                                <div class="performance-bar">
+                                    <div class="performance-fill" style="width: 84.7%"></div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 <div class="datasets-section">
                     <div class="datasets-header">
-                        <h3>Available Datasets</h3>
+                        <h3><i class="fas fa-database"></i> Available Datasets</h3>
                         <div class="dataset-filters">
-                            <select id="categoryFilter">
-                                <option value="all">All Categories</option>
-                                <option value="patient">Patient Data</option>
-                                <option value="clinical">Clinical Records</option>
-                                <option value="epidemiological">Epidemiological Data</option>
-                                <option value="outcomes">Health Outcomes</option>
-                            </select>
-                            <select id="formatFilter">
-                                <option value="all">All Formats</option>
-                                <option value="csv">CSV</option>
-                                <option value="json">JSON</option>
-                                <option value="xml">XML</option>
-                            </select>
+                            <div class="filter-group">
+                                <label for="categoryFilter"><i class="fas fa-filter"></i> Category:</label>
+                                <select id="categoryFilter">
+                                    <option value="all">All Categories</option>
+                                    <option value="patient">Patient Data</option>
+                                    <option value="clinical">Clinical Records</option>
+                                    <option value="epidemiological">Epidemiological Data</option>
+                                    <option value="outcomes">Health Outcomes</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label for="formatFilter"><i class="fas fa-file"></i> Format:</label>
+                                <select id="formatFilter">
+                                    <option value="all">All Formats</option>
+                                    <option value="csv">CSV</option>
+                                    <option value="json">JSON</option>
+                                    <option value="xml">XML</option>
+                                </select>
+                            </div>
                             <button class="btn-export"><i class="fas fa-download"></i> Export Dataset</button>
                         </div>
                     </div>
 
-                    <div class="records-table-container">
-                        <table class="records-table" id="datasetsTable">
-                            <thead>
-                                <tr>
-                                    <th><i class="fas fa-database"></i> Dataset Name</th>
-                                    <th><i class="fas fa-info-circle"></i> Description</th>
-                                    <th><i class="fas fa-hashtag"></i> Size</th>
-                                    <th><i class="fas fa-file"></i> Format</th>
-                                    <th><i class="fas fa-clock"></i> Updated</th>
-                                    <th><i class="fas fa-cogs"></i> Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td><i class="fas fa-users"></i> Patient Demographics Dataset</td>
-                                    <td>Comprehensive patient demographic information including age, gender, location, and socioeconomic data</td>
-                                    <td>45,230 records</td>
-                                    <td>CSV</td>
-                                    <td>Updated: Daily</td>
-                                    <td>
-                                        <button class="btn-view"><i class="fas fa-eye"></i></button>
-                                        <button class="btn-download"><i class="fas fa-download"></i></button>
-                                        <button class="btn-analyze"><i class="fas fa-chart-bar"></i></button>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td><i class="fas fa-heartbeat"></i> Vital Signs & Biometrics</td>
-                                    <td>Blood pressure, heart rate, temperature, BMI, and other biometric measurements over time</td>
-                                    <td>156,780 data points</td>
-                                    <td>JSON</td>
-                                    <td>Updated: Hourly</td>
-                                    <td>
-                                        <button class="btn-view"><i class="fas fa-eye"></i></button>
-                                        <button class="btn-download"><i class="fas fa-download"></i></button>
-                                        <button class="btn-analyze"><i class="fas fa-chart-bar"></i></button>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td><i class="fas fa-file-medical"></i> Medical History Records</td>
-                                    <td>Patient medical histories, diagnoses, treatments, medications, and clinical notes</td>
-                                    <td>67,450 records</td>
-                                    <td>XML</td>
-                                    <td>Updated: Daily</td>
-                                    <td>
-                                        <button class="btn-view"><i class="fas fa-eye"></i></button>
-                                        <button class="btn-download"><i class="fas fa-download"></i></button>
-                                        <button class="btn-analyze"><i class="fas fa-chart-bar"></i></button>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td><i class="fas fa-virus"></i> Disease Surveillance Data</td>
-                                    <td>Epidemiological data on disease patterns, outbreaks, and public health trends</td>
-                                    <td>23,890 cases</td>
-                                    <td>CSV</td>
-                                    <td>Updated: Weekly</td>
-                                    <td>
-                                        <button class="btn-view"><i class="fas fa-eye"></i></button>
-                                        <button class="btn-download"><i class="fas fa-download"></i></button>
-                                        <button class="btn-analyze"><i class="fas fa-chart-bar"></i></button>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td><i class="fas fa-syringe"></i> Immunization Records</td>
-                                    <td>Vaccination history, coverage rates, adverse reactions, and immunization schedules</td>
-                                    <td>89,340 records</td>
-                                    <td>JSON</td>
-                                    <td>Updated: Daily</td>
-                                    <td>
-                                        <button class="btn-view"><i class="fas fa-eye"></i></button>
-                                        <button class="btn-download"><i class="fas fa-download"></i></button>
-                                        <button class="btn-analyze"><i class="fas fa-chart-bar"></i></button>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td><i class="fas fa-chart-line"></i> Health Outcomes Dataset</td>
-                                    <td>Treatment outcomes, recovery rates, complication data, and quality metrics</td>
-                                    <td>34,560 outcomes</td>
-                                    <td>CSV</td>
-                                    <td>Updated: Monthly</td>
-                                    <td>
-                                        <button class="btn-view"><i class="fas fa-eye"></i></button>
-                                        <button class="btn-download"><i class="fas fa-download"></i></button>
-                                        <button class="btn-analyze"><i class="fas fa-chart-bar"></i></button>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
+                    <div class="datasets-grid">
+                        <div class="dataset-card" data-category="patient" data-format="csv">
+                            <div class="dataset-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="dataset-content">
+                                <h4>Patient Demographics Dataset</h4>
+                                <p>Comprehensive patient demographic information including age, gender, location, and socioeconomic data</p>
+                                <div class="dataset-meta">
+                                    <span class="dataset-size"><i class="fas fa-hashtag"></i> 45,230 records</span>
+                                    <span class="dataset-format csv">CSV</span>
+                                    <span class="dataset-update"><i class="fas fa-clock"></i> Daily</span>
+                                </div>
+                                <div class="dataset-actions">
+                                    <button class="btn-view"><i class="fas fa-eye"></i> View</button>
+                                    <button class="btn-download"><i class="fas fa-download"></i> Download</button>
+                                    <button class="btn-analyze"><i class="fas fa-chart-bar"></i> Analyze</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dataset-card" data-category="clinical" data-format="json">
+                            <div class="dataset-icon">
+                                <i class="fas fa-heartbeat"></i>
+                            </div>
+                            <div class="dataset-content">
+                                <h4>Vital Signs & Biometrics</h4>
+                                <p>Blood pressure, heart rate, temperature, BMI, and other biometric measurements over time</p>
+                                <div class="dataset-meta">
+                                    <span class="dataset-size"><i class="fas fa-hashtag"></i> 156,780 data points</span>
+                                    <span class="dataset-format json">JSON</span>
+                                    <span class="dataset-update"><i class="fas fa-clock"></i> Hourly</span>
+                                </div>
+                                <div class="dataset-actions">
+                                    <button class="btn-view"><i class="fas fa-eye"></i> View</button>
+                                    <button class="btn-download"><i class="fas fa-download"></i> Download</button>
+                                    <button class="btn-analyze"><i class="fas fa-chart-bar"></i> Analyze</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dataset-card" data-category="clinical" data-format="xml">
+                            <div class="dataset-icon">
+                                <i class="fas fa-file-medical"></i>
+                            </div>
+                            <div class="dataset-content">
+                                <h4>Medical History Records</h4>
+                                <p>Patient medical histories, diagnoses, treatments, medications, and clinical notes</p>
+                                <div class="dataset-meta">
+                                    <span class="dataset-size"><i class="fas fa-hashtag"></i> 67,450 records</span>
+                                    <span class="dataset-format xml">XML</span>
+                                    <span class="dataset-update"><i class="fas fa-clock"></i> Daily</span>
+                                </div>
+                                <div class="dataset-actions">
+                                    <button class="btn-view"><i class="fas fa-eye"></i> View</button>
+                                    <button class="btn-download"><i class="fas fa-download"></i> Download</button>
+                                    <button class="btn-analyze"><i class="fas fa-chart-bar"></i> Analyze</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dataset-card" data-category="epidemiological" data-format="csv">
+                            <div class="dataset-icon">
+                                <i class="fas fa-virus"></i>
+                            </div>
+                            <div class="dataset-content">
+                                <h4>Disease Surveillance Data</h4>
+                                <p>Epidemiological data on disease patterns, outbreaks, and public health trends</p>
+                                <div class="dataset-meta">
+                                    <span class="dataset-size"><i class="fas fa-hashtag"></i> 23,890 cases</span>
+                                    <span class="dataset-format csv">CSV</span>
+                                    <span class="dataset-update"><i class="fas fa-clock"></i> Weekly</span>
+                                </div>
+                                <div class="dataset-actions">
+                                    <button class="btn-view"><i class="fas fa-eye"></i> View</button>
+                                    <button class="btn-download"><i class="fas fa-download"></i> Download</button>
+                                    <button class="btn-analyze"><i class="fas fa-chart-bar"></i> Analyze</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dataset-card" data-category="clinical" data-format="json">
+                            <div class="dataset-icon">
+                                <i class="fas fa-syringe"></i>
+                            </div>
+                            <div class="dataset-content">
+                                <h4>Immunization Records</h4>
+                                <p>Vaccination history, coverage rates, adverse reactions, and immunization schedules</p>
+                                <div class="dataset-meta">
+                                    <span class="dataset-size"><i class="fas fa-hashtag"></i> 89,340 records</span>
+                                    <span class="dataset-format json">JSON</span>
+                                    <span class="dataset-update"><i class="fas fa-clock"></i> Daily</span>
+                                </div>
+                                <div class="dataset-actions">
+                                    <button class="btn-view"><i class="fas fa-eye"></i> View</button>
+                                    <button class="btn-download"><i class="fas fa-download"></i> Download</button>
+                                    <button class="btn-analyze"><i class="fas fa-chart-bar"></i> Analyze</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dataset-card" data-category="outcomes" data-format="csv">
+                            <div class="dataset-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="dataset-content">
+                                <h4>Health Outcomes Dataset</h4>
+                                <p>Treatment outcomes, recovery rates, complication data, and quality metrics</p>
+                                <div class="dataset-meta">
+                                    <span class="dataset-size"><i class="fas fa-hashtag"></i> 34,560 outcomes</span>
+                                    <span class="dataset-format csv">CSV</span>
+                                    <span class="dataset-update"><i class="fas fa-clock"></i> Monthly</span>
+                                </div>
+                                <div class="dataset-actions">
+                                    <button class="btn-view"><i class="fas fa-eye"></i> View</button>
+                                    <button class="btn-download"><i class="fas fa-download"></i> Download</button>
+                                    <button class="btn-analyze"><i class="fas fa-chart-bar"></i> Analyze</button>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <div class="ai-tools">
-                    <h3>AI Analysis Tools</h3>
-                    <div class="records-table-container">
-                        <table class="records-table" id="toolsTable">
-                            <thead>
-                                <tr>
-                                    <th><i class="fas fa-wrench"></i> Tool Name</th>
-                                    <th><i class="fas fa-info-circle"></i> Description</th>
-                                    <th><i class="fas fa-cogs"></i> Action</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td><i class="fas fa-search"></i> Predictive Analytics</td>
-                                    <td>Run AI models for disease prediction and risk assessment</td>
-                                    <td><button class="btn-primary">Run Analysis</button></td>
-                                </tr>
-                                <tr>
-                                    <td><i class="fas fa-robot"></i> Automated Insights</td>
-                                    <td>Generate AI-powered health insights and recommendations</td>
-                                    <td><button class="btn-primary">Generate</button></td>
-                                </tr>
-                                <tr>
-                                    <td><i class="fas fa-chart-pie"></i> Pattern Recognition</td>
-                                    <td>Identify health patterns and trends using machine learning</td>
-                                    <td><button class="btn-primary">Analyze</button></td>
-                                </tr>
-                                <tr>
-                                    <td><i class="fas fa-flask"></i> Model Training</td>
-                                    <td>Train new AI models with updated datasets</td>
-                                    <td><button class="btn-primary">Train Model</button></td>
-                                </tr>
-                            </tbody>
-                        </table>
+                <div class="ai-tools-section">
+                    <h3><i class="fas fa-wrench"></i> AI Analysis Tools</h3>
+                    <div class="ai-tools-grid">
+                        <div class="tool-card">
+                            <div class="tool-icon">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <div class="tool-content">
+                                <h4>Predictive Analytics</h4>
+                                <p>Run AI models for disease prediction and risk assessment</p>
+                                <button class="btn-tool"><i class="fas fa-play"></i> Run Analysis</button>
+                            </div>
+                        </div>
+
+                        <div class="tool-card">
+                            <div class="tool-icon">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="tool-content">
+                                <h4>Automated Insights</h4>
+                                <p>Generate AI-powered health insights and recommendations</p>
+                                <button class="btn-tool"><i class="fas fa-magic"></i> Generate</button>
+                            </div>
+                        </div>
+
+                        <div class="tool-card">
+                            <div class="tool-icon">
+                                <i class="fas fa-chart-pie"></i>
+                            </div>
+                            <div class="tool-content">
+                                <h4>Pattern Recognition</h4>
+                                <p>Identify health patterns and trends using machine learning</p>
+                                <button class="btn-tool"><i class="fas fa-search-plus"></i> Analyze</button>
+                            </div>
+                        </div>
+
+                        <div class="tool-card">
+                            <div class="tool-icon">
+                                <i class="fas fa-flask"></i>
+                            </div>
+                            <div class="tool-content">
+                                <h4>Model Training</h4>
+                                <p>Train new AI models with updated datasets</p>
+                                <button class="btn-tool"><i class="fas fa-graduation-cap"></i> Train Model</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <div class="data-privacy">
-                    <div class="privacy-notice">
-                        <h3><i class="fas fa-shield-alt"></i> Data Privacy & Ethics</h3>
-                        <p>All AI training datasets are anonymized and comply with HIPAA and local data protection regulations. Patient identifiable information is removed or encrypted before use in AI models. Data usage is strictly limited to healthcare research and improvement purposes.</p>
+                <div class="data-privacy-section">
+                    <div class="privacy-notice-card">
+                        <div class="privacy-header">
+                            <i class="fas fa-shield-alt"></i>
+                            <h3>Data Privacy & Ethics</h3>
+                        </div>
+                        <div class="privacy-content">
+                            <p>All AI training datasets are anonymized and comply with HIPAA and local data protection regulations. Patient identifiable information is removed or encrypted before use in AI models. Data usage is strictly limited to healthcare research and improvement purposes.</p>
+                            <div class="privacy-features">
+                                <div class="privacy-feature">
+                                    <i class="fas fa-lock"></i>
+                                    <span>Data Encryption</span>
+                                </div>
+                                <div class="privacy-feature">
+                                    <i class="fas fa-user-secret"></i>
+                                    <span>Anonymization</span>
+                                </div>
+                                <div class="privacy-feature">
+                                    <i class="fas fa-gavel"></i>
+                                    <span>Regulatory Compliance</span>
+                                </div>
+                                <div class="privacy-feature">
+                                    <i class="fas fa-eye-slash"></i>
+                                    <span>Access Control</span>
+                                </div>
+                            </div>
+                        </div>
                         <div class="privacy-actions">
-                            <button class="btn-secondary"><i class="fas fa-file-contract"></i> View Privacy Policy</button>
-                            <button class="btn-secondary"><i class="fas fa-user-shield"></i> Data Ethics Guidelines</button>
+                            <button class="btn-privacy"><i class="fas fa-file-contract"></i> View Privacy Policy</button>
+                            <button class="btn-privacy"><i class="fas fa-user-shield"></i> Data Ethics Guidelines</button>
                         </div>
                     </div>
                 </div>
@@ -316,31 +380,31 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        // Filter functionality for table rows
+        // Filter functionality for dataset cards
         document.getElementById('categoryFilter').addEventListener('change', function() {
             const filterValue = this.value;
-            const rows = document.querySelectorAll('#datasetsTable tbody tr');
+            const cards = document.querySelectorAll('.dataset-card');
 
-            rows.forEach(row => {
-                if (filterValue === 'all') {
-                    row.style.display = 'table-row';
+            cards.forEach(card => {
+                const category = card.getAttribute('data-category');
+                if (filterValue === 'all' || category === filterValue) {
+                    card.style.display = 'block';
                 } else {
-                    // In a real implementation, datasets would have data attributes for filtering
-                    row.style.display = 'table-row'; // Placeholder - show all for now
+                    card.style.display = 'none';
                 }
             });
         });
 
         document.getElementById('formatFilter').addEventListener('change', function() {
             const filterValue = this.value;
-            const rows = document.querySelectorAll('#datasetsTable tbody tr');
+            const cards = document.querySelectorAll('.dataset-card');
 
-            rows.forEach(row => {
-                const formatText = row.cells[3].textContent.toLowerCase(); // Format column
-                if (filterValue === 'all' || formatText === filterValue) {
-                    row.style.display = 'table-row';
+            cards.forEach(card => {
+                const format = card.getAttribute('data-format');
+                if (filterValue === 'all' || format === filterValue) {
+                    card.style.display = 'block';
                 } else {
-                    row.style.display = 'none';
+                    card.style.display = 'none';
                 }
             });
         });
