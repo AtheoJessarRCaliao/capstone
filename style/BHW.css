@@ -1,0 +1,308 @@
+@import url('base.css');
+@import url('navbar.css');
+@import url('cards.css');
+@import url('content.css');
+@import url('forms.css');
+@import url('analytics.css');
+@import url('modals.css');
+@import url('sidebar.css');
+@import url('quick-access.css');
+@import url('trends.css');
+@import url('responsive.css');
+
+/* Override body background and text color for BHW page */
+body {
+    background: white;
+    color: #022C43;
+}
+
+/* Navbar background for BHW page */
+nav.navbar {
+    background: #022C43 !important;
+    color: white;
+}
+
+/* Navbar text color for BHW page */
+.navbar-brand {
+    color: white !important;
+}
+
+.nav-link {
+    color: white !important;
+}
+
+.offcanvas-title {
+    color: #022C43 !important; /* Keep title dark for contrast */
+}
+
+/* Offcanvas background for BHW page */
+.offcanvas {
+    background: white;
+}
+
+/* Offcanvas nav links color */
+.offcanvas .nav-link {
+    color: #022C43 !important;
+}
+
+/* Burger menu color for BHW page */
+.navbar-toggler {
+   border-color: white !important;
+}
+.navbar-toggler-icon {
+   filter: invert(1) !important;
+}
+/* Main content background */
+.main-content {
+    background-color: rgb(255, 255, 255);
+    padding: 20px;
+    min-height: 100vh;
+}
+
+/* Change color of all icons in main content to #022C43 */
+.main-content i.fas {
+    color: #022C43;
+}
+
+/* Welcome card adjustments */
+.welcome-card {
+    text-align: center;
+    padding: 30px 20px;
+    margin-bottom: 40px;
+    background-color: white;
+}
+
+.welcome-card h1 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    color: #022C43;
+    font-weight: 700;
+}
+
+.welcome-card p {
+    font-size: 1.1rem;
+    color: #022C43;
+    line-height: 1.5;
+}
+
+.welcome-card i {
+    color: #022C43;
+}
+
+/* Cards section */
+.cards {
+    margin-bottom: 40px;
+}
+
+/* Data analytics section */
+.data-analytics {
+    margin-bottom: 40px;
+}
+
+.analytics-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.analytics-card {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+.analytics-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.analytics-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.analytics-header i {
+    font-size: 2rem;
+    margin-right: 15px;
+    color: #022C43;
+}
+
+.analytics-header h3 {
+    font-size: 1.5rem;
+    color: #022C43;
+    margin: 0;
+}
+
+.analytics-content {
+    height: 300px;
+}
+
+/* Communicable diseases section */
+.communicable-diseases {
+    margin-bottom: 40px;
+}
+
+.communicable-diseases h2 {
+    font-size: 1.8rem;
+    color: #022C43;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+}
+
+.communicable-diseases h2 i {
+    margin-right: 10px;
+    color: #022C43;
+}
+
+/* Non-communicable diseases section */
+.non-communicable-diseases {
+    margin-bottom: 40px;
+}
+
+.non-communicable-diseases h2 {
+    font-size: 1.8rem;
+    color: #022C43;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+}
+
+.non-communicable-diseases h2 i {
+    margin-right: 10px;
+    color: #022C43;
+}
+
+/* Full-width analytics card */
+.full-width {
+    grid-column: 1 / -1;
+}
+
+/* Recent activities section */
+.recent-activities {
+    margin-bottom: 40px;
+}
+
+.recent-activities h2 {
+    font-size: 1.8rem;
+    color: #022C43;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+}
+
+.recent-activities h2 i {
+    margin-right: 10px;
+    color: #022C43;
+}
+
+.recent-activities ul {
+    list-style: none;
+    padding: 0;
+}
+
+.recent-activities li {
+    background: white;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+}
+
+.recent-activities li i {
+    margin-right: 15px;
+    color: #022C43;
+    font-size: 1.2rem;
+}
+
+/* Action buttons */
+.action-btn {
+    background-color: #022C43;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    margin-right: 10px;
+    transition: all 0.3s ease;
+}
+
+.action-btn:hover {
+    background-color: #1a3a5c;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(2, 44, 67, 0.3);
+}
+
+.action-btn i {
+    margin-right: 8px;
+}
+
+/* Table action buttons */
+.btn-view {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin-right: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-view:hover {
+    background-color: #218838;
+}
+
+.btn-edit {
+    background-color: #c4c2c2;
+    color: #212529;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin-right: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-edit:hover {
+    background-color: #e0a800;
+}
+
+.btn-print {
+    background-color: #17a2b8;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background-color 0.3s ease;
+}
+
+.btn-print:hover {
+    background-color: #138496;
+}
+
+/* Footer */
+.medical-disclaimer {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    margin-top: 40px;
+}
+
+.medical-disclaimer p {
+    margin: 0;
+    color: #022C43;
+    font-size: 0.9rem;
+}

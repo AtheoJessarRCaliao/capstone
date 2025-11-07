@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Settings - AI-DSUHIS</title>
+    <link rel="stylesheet" href="../style/CHO.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Additional professional styling for system_settings.html */
+        .settings-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+        }
+        .settings-sidebar {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            height: fit-content;
+        }
+        .settings-sidebar h3 {
+            margin-bottom: 20px;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.3rem;
+        }
+        .settings-menu {
+            list-style: none;
+            padding: 0;
+        }
+        .settings-menu li {
+            margin-bottom: 10px;
+        }
+        .settings-menu a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #555;
+            transition: all 0.3s ease;
+        }
+        .settings-menu a:hover, .settings-menu a.active {
+            background: linear-gradient(135deg, #2c3e50 0%, #2c3e50 100%);
+            color: white;
+        }
+        .settings-menu i {
+            font-size: 1.1rem;
+            width: 20px;
+        }
+        .settings-content {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .settings-section {
+            margin-bottom: 30px;
+        }
+        .settings-section h4 {
+            margin-bottom: 15px;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.2rem;
+        }
+        .settings-group {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .settings-group h5 {
+            margin-bottom: 15px;
+            color: #34495e;
+            font-size: 1rem;
+        }
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #e1e8ed;
+        }
+        .setting-item:last-child {
+            border-bottom: none;
+        }
+        .setting-info {
+            flex: 1;
+        }
+        .setting-info label {
+            display: block;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        .setting-info p {
+            color: #666;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+        .setting-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 24px;
+            background: #ccc;
+            border-radius: 24px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        .toggle-switch.active {
+            background: #1976D2;
+        }
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+        }
+        .toggle-switch.active::after {
+            transform: translateX(26px);
+        }
+        .select-control {
+            padding: 8px 12px;
+            border: 2px solid #e1e8ed;
+            border-radius: 6px;
+            background: white;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        .input-control {
+            padding: 8px 12px;
+            border: 2px solid #e1e8ed;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            width: 200px;
+        }
+        .btn-save {
+            background: linear-gradient(135deg, #388E3C 0%, #4CAF50 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-save:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(56, 142, 60, 0.4);
+        }
+        .system-status {
+            background: linear-gradient(135deg, #27374D 0%, #27374D 100%);
+            color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .status-info h5 {
+            margin: 0 0 5px 0;
+            font-size: 1.1rem;
+        }
+        .status-info p {
+            margin: 0;
+            opacity: 0.9;
+        }
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #4CAF50;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        @media (max-width: 768px) {
+            .settings-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2><i class="fas fa-hospital"></i> CHO Dashboard</h2>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="CHO.html"><i class="fas fa-tachometer-alt"></i> City Overview</a></li>
+                <li><a href="city_patient.html"><i class="fas fa-users"></i> City Patients</a></li>
+                <li><a href="analytics.html"><i class="fas fa-chart-line"></i> Analytics</a></li>
+                <li><a href="system_settings.html" class="active"><i class="fas fa-cog"></i> System Settings</a></li>
+                <li><a href="index.html"><i class="fas fa-sign-out-alt"></i> Exit</a></li>
+            </ul>
+        </nav>
+    </div>
+    <div class="main-content">
+        <header>
+            <h1><i class="fas fa-cog"></i> System Settings</h1>
+            <div class="user-info">
+                <span>Welcome, City Health Officer</span>
+                <i class="fas fa-user-tie"></i>
+            </div>
+        </header>
+        <main>
+            <div class="system-status">
+                <div class="status-info">
+                    <h5><i class="fas fa-server"></i> AI-DSUHIS System Status</h5>
+                    <p>All systems operational - Last updated: 2 minutes ago</p>
+                </div>
+                <div class="status-indicator">
+                    <div class="status-dot"></div>
+                    <span>ONLINE</span>
+                </div>
+            </div>
+
+            <div class="settings-container">
+                <div class="settings-sidebar">
+                    <h3><i class="fas fa-sliders-h"></i> Settings Menu</h3>
+                    <ul class="settings-menu">
+                        <li><a href="#general" class="active"><i class="fas fa-cogs"></i> General</a></li>
+                        <li><a href="#ai-config"><i class="fas fa-brain"></i> AI Configuration</a></li>
+                        <li><a href="#data-management"><i class="fas fa-database"></i> Data Management</a></li>
+                        <li><a href="#security"><i class="fas fa-shield-alt"></i> Security</a></li>
+                        <li><a href="#notifications"><i class="fas fa-bell"></i> Notifications</a></li>
+                        <li><a href="#integrations"><i class="fas fa-plug"></i> Integrations</a></li>
+                    </ul>
+                </div>
+
+                <div class="settings-content">
+                    <section id="general" class="settings-section">
+                        <h4><i class="fas fa-cogs"></i> General Settings</h4>
+
+                        <div class="settings-group">
+                            <h5>System Preferences</h5>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <label>System Language</label>
+                                    <p>Choose the primary language for the system interface</p>
+                                </div>
+                                <div class="setting-control">
+                                    <select class="select-control">
+                                        <option value="en">English</option>
+                                        <option value="tl">Filipino</option>
+                                        <option value="es">Spanish</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <label>Timezone</label>
+                                    <p>Set the timezone for system timestamps and scheduling</p>
+                                </div>
+                                <div class="setting-control">
+                                    <select class="select-control">
+                                        <option value="pst">Philippine Standard Time (PST)</option>
+                                        <option value="utc">UTC</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <label>Auto-save Interval</label>
+                                    <p>Frequency of automatic data saving (in minutes)</p>
+                                </div>
+                                <div class="setting-control">
+                                    <input type="number" class="input-control" value="5" min="1" max="60">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-group">
+                            <h5>Display Options</h5>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <label>Dark Mode</label>
+                                    <p>Enable dark theme for reduced eye strain</p>
+                                </div>
+                                <div class="setting-control">
+                                    <div class="toggle-switch"></div>
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <label>Compact View</label>
+                                    <p>Show more data in less space</p>
+                                </div>
+                                <div class="setting-control">
+                                    <div class="toggle-switch active"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="ai-config" class="settings-section">
+                        <h4><i class="fas fa-brain"></i> AI Configuration</h4>
+
+                        <div class="settings-group">
+                            <h5>AI Engine Settings</h5>
+                            <div class="setting-item">
+                <!-- Settings content removed, now using modals -->
+            </div>
+                                <div class="setting-info">
+                                    <label>AI Prediction Engine</label>
+                                    <p>Enable/disable AI-powered health predictions</p>
+                                </div>
+                                <div class="setting-control">
+                                    <div class="toggle-switch active"></div>
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <label>Confidence Threshold</label>
+                                    <p>Minimum confidence level for AI insights (0-100%)</p>
+                                </div>
+                                <div class="setting-control">
+                                    <input type="number" class="input-control" value="75" min="50" max="95">
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <label>Data Training Frequency</label>
+                                    <p>How often the AI model is retrained with new data</p>
+                                </div>
+                                <div class="setting-control">
+                                    <select class="select-control">
+                                        <option value="daily">Daily</option>
+                                        <option value="weekly" selected>Weekly</option>
+                                        <option value="monthly">Monthly</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-group">
+                            <h5>AI Monitoring</h5>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <label>Real-time Analysis</label>
+                                    <p>Enable continuous health data analysis</p>
+                                </div>
+                                <div class="setting-control">
+                                    <div class="toggle-switch active"></div>
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <label>Anomaly Detection</label>
+                                    <p>Alert on unusual health patterns</p>
+                                </div>
+                                <div class="setting-control">
+                                    <div class="toggle-switch active"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="data-management" class="settings-section">
+                        <h4><i class="fas fa-database"></i> Data Management</h4>
+
+                        <div class="settings-group">
+                            <h5>Data Retention</h5>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <label>Patient Records Retention</label>
+                                    <p>Duration to keep patient health records (years)</p>
+                                </div>
+                                <div class="setting-control">
+                                    <input type="number" class="input-control" value="7" min="1" max="20">
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <label>Analytics Data Retention</label>
+                                    <p>Duration to keep analytics and AI insights (years)</p>
+                                </div>
+                                <div class="setting-control">
+                                    <input type="number" class="input-control" value="5" min="1" max="10">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-group">
+                            <h5>Data Backup</h5>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <label>Automatic Backup</label>
+                                    <p>Enable scheduled automatic data backups</p>
+                                </div>
+                                <div class="setting-control">
+                                    <div class="toggle-switch active"></div>
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <label>Backup Frequency</label>
+                                    <p>How often to perform automatic backups</p>
+                                </div>
+                                <div class="setting-control">
+                                    <select class="select-control">
+                                        <option value="daily">Daily</option>
+                                        <option value="weekly" selected>Weekly</option>
+                                        <option value="monthly">Monthly</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="security" class="settings-section">
+                        <h4><i class="fas fa-shield-alt"></i> Security Settings</h4>
+
+                        <div class="settings-group">
+                            <h5>Access Control</h5>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <label>Two-Factor Authentication</label>
+                                    <p>Require 2FA for all user accounts</p>
+                                </div>
+                                <div class="setting-control">
+                                    <div class="toggle-switch active"></div>
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <label>Session Timeout</label>
+                                    <p>Auto-logout after period of inactivity (minutes)</p>
+                                </div>
+                                <div class="setting-control">
+                                    <input type="number" class="input-control" value="30" min="5" max="120">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-group">
+                            <h5>Data Encryption</h5>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <label>Encrypt Patient Data</label>
+                                    <p>Enable end-to-end encryption for sensitive health data</p>
+                                </div>
+                                <div class="setting-control">
+                                    <div class="toggle-switch active"></div>
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <label>Audit Logging</label>
+                                    <p>Log all system access and data modifications</p>
+                                </div>
+                                <div class="setting-control">
+                                    <div class="toggle-switch active"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="notifications" class="settings-section">
+                        <h4><i class="fas fa-bell"></i> Notification Settings</h4>
+
+                        <div class="settings-group">
+                            <h5>Alert Preferences</h5>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <label>Health Alerts</label>
+                                    <p>Receive notifications for critical health events</p>
+                                </div>
+                                <div class="setting-control">
+                                    <div class="toggle-switch active"></div>
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <label>AI Insights</label>
+                                    <p>Get notified when AI generates new health insights</p>
+                                </div>
+                                <div class="setting-control">
+                                    <div class="toggle-switch active"></div>
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <label>System Updates</label>
+                                    <p>Receive notifications about system maintenance and updates</p>
+                                </div>
+                                <div class="setting-control">
+                                    <div class="toggle-switch"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-group">
+                            <h5>Communication Channels</h5>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <label>Email Notifications</label>
+                                    <p>Send alerts via email</p>
+                                </div>
+                                <div class="setting-control">
+                                    <div class="toggle-switch active"></div>
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <label>SMS Alerts</label>
+                                    <p>Send critical alerts via SMS</p>
+                                </div>
+                                <div class="setting-control">
+                                    <div class="toggle-switch"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="integrations" class="settings-section">
+                        <h4><i class="fas fa-plug"></i> System Integrations</h4>
+
+                        <div class="settings-group">
+                            <h5>External Systems</h5>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <label>Hospital Information System</label>
+                                    <p>Integrate with city hospital databases</p>
+                                </div>
+                                <div class="setting-control">
+                                    <div class="toggle-switch active"></div>
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <label>PHILHEALTH Integration</label>
+                                    <p>Connect with national health insurance system</p>
+                                </div>
+                                <div class="setting-control">
+                                    <div class="toggle-switch active"></div>
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <label>DOH Data Sync</label>
+                                    <p>Synchronize with Department of Health databases</p>
+                                </div>
+                                <div class="setting-control">
+                                    <div class="toggle-switch"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-group">
+                            <h5>API Access</h5>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <label>REST API</label>
+                                    <p>Enable external API access for third-party applications</p>
+                                </div>
+                                <div class="setting-control">
+                                    <div class="toggle-switch"></div>
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <label>Webhook Notifications</label>
+                                    <p>Send real-time data updates to external systems</p>
+                                </div>
+                                <div class="setting-control">
+                                    <div class="toggle-switch active"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <div style="text-align: center; margin-top: 30px;">

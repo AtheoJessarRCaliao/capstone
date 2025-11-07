@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mortality Records - BHW System</title>
+    <link rel="stylesheet" href="../style/BHW.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/dataTables.bootstrap5.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js"></script>
+</head>
+<body>
+
+<nav class="navbar bg-body-tertiary fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#"><i class="fas fa-stethoscope"></i> BHW Dashboard</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+                <div class="offcanvas-header">
+                    <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Menu</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                </div>
+                <div class="offcanvas-body">
+                    <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+                        <li class="nav-item">
+                            <a class="nav-link" href="BHW.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li class="nav-item">
+                            <small class="text-muted fw-bold">RECORDS</small>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="barangay-records.html"><i class="fas fa-file-medical"></i> Barangay Records</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="city-health.html"><i class="fas fa-city"></i> City Health Data</a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li class="nav-item">
+                            <small class="text-muted fw-bold">MONITORING</small>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="disease-monitoring.html"><i class="fas fa-virus"></i> Disease Monitoring</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="mortality.html"><i class="fas fa-heartbeat"></i> Mortality Records</a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li class="nav-item">
+                            <small class="text-muted fw-bold">TOOLS</small>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="ai-datasets.html"><i class="fas fa-brain"></i> AI Datasets</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html"><i class="fas fa-sign-out-alt"></i> Exit</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <div class="main-content">
+        <main>
+            <section class="mortality-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-heartbeat"></i> Mortality Records & Statistics</h2>
+                    <div class="stats-overview">
+                        <div class="stat-box">
+                            <span class="stat-number">23</span>
+                            <span class="stat-label">Deaths This Month</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-number">4.2</span>
+                            <span class="stat-label">Deaths per 1,000</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-number">78%</span>
+                            <span class="stat-label">Verified Causes</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Charts Section -->
+                <div class="charts-section">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card shadow-sm">
+                                <div class="card-header bg-primary text-white">
+                                    <h5 class="mb-0"><i class="fas fa-chart-line"></i> Monthly Mortality Trends</h5>
+                                </div>
+                                <div class="card-body">
+                                    <canvas id="monthlyTrendsChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card shadow-sm">
+                                <div class="card-header bg-success text-white">
+                                    <h5 class="mb-0"><i class="fas fa-chart-pie"></i> Leading Causes of Death</h5>
+                                </div>
+                                <div class="card-body">
+                                    <canvas id="causesChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-md-12">
+                            <div class="card shadow-sm">
+                                <div class="card-header bg-info text-white">
+                                    <h5 class="mb-0"><i class="fas fa-chart-bar"></i> Age Distribution</h5>
+                                </div>
+                                <div class="card-body">
+                                    <canvas id="ageChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mortality-overview">
+                    <div class="overview-card">
+                        <div class="card w-100 shadow-sm">
+                            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0"><i class="fas fa-heartbeat"></i> Mortality Records and Statistics</h5>
+                                <button class="btn btn-light btn-sm" data-bs-toggle="modal" data-bs-target="#mortalityModal">
+                                    <i class="fas fa-info-circle"></i> Details
+                                </button>
+                            </div>
+                            <div class="card-body">
+                                <div class="row text-center">
+                                    <div class="col-md-3">
+                                        <div class="p-3 bg-light rounded">
+                                            <h4 class="text-primary">23</h4>
+                                            <small class="text-muted">Deaths This Month</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="p-3 bg-light rounded">
+                                            <h4 class="text-success">4.2</h4>
+                                            <small class="text-muted">Deaths per 1,000</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="p-3 bg-light rounded">
+                                            <h4 class="text-warning">78%</h4>
+                                            <small class="text-muted">Verified Causes</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="p-3 bg-light rounded">
+                                            <h4 class="text-danger">32%</h4>
+                                            <small class="text-muted">Cardiovascular</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="overview-card">
+                        <h3><i class="fas fa-chart-pie"></i> Leading Causes of Death</h3>
+                        <div class="records-table-container">
+                            <table class="records-table" id="causesTable">
+                                <thead>
+                                    <tr>
+                                        <th><i class="fas fa-disease"></i> Cause of Death</th>
+                                        <th><i class="fas fa-percentage"></i> Percentage</th>
+                                        <th><i class="fas fa-chart-bar"></i> Progress</th>
+                                        <th><i class="fas fa-users"></i> Death Count</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Cardiovascular Diseases</td>
+                                        <td>32%</td>
+                                        <td>
+                                            <div class="cause-bar">
+                                                <div class="cause-fill" style="width: 32%"></div>
+                                            </div>
+                                        </td>
+                                        <td>7 deaths</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Cancer</td>
+                                        <td>18%</td>
+                                        <td>
+                                            <div class="cause-bar">
+                                                <div class="cause-fill" style="width: 18%"></div>
+                                            </div>
+                                        </td>
+                                        <td>4 deaths</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Respiratory Diseases</td>
+                                        <td>15%</td>
+                                        <td>
+                                            <div class="cause-bar">
+                                                <div class="cause-fill" style="width: 15%"></div>
+                                            </div>
+                                        </td>
+                                        <td>3 deaths</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Infectious Diseases</td>
+                                        <td>12%</td>
+                                        <td>
+                                            <div class="cause-bar">
+                                                <div class="cause-fill" style="width: 12%"></div>
+                                            </div>
+                                        </td>
+                                        <td>3 deaths</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Other Causes</td>
+                                        <td>23%</td>
+                                        <td>
+                                            <div class="cause-bar">
+                                                <div class="cause-fill" style="width: 23%"></div>
+                                            </div>
+                                        </td>
+                                        <td>5 deaths</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="overview-card">
+                        <h3><i class="fas fa-users"></i> Age Distribution</h3>
+                        <div class="records-table-container">
+                            <table class="records-table" id="ageTable">
+                                <thead>
+                                    <tr>
+                                        <th><i class="fas fa-birthday-cake"></i> Age Range</th>
+                                        <th><i class="fas fa-skull-crossbones"></i> Death Count</th>
+                                        <th><i class="fas fa-percentage"></i> Percentage</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>0-17 years</td>
+                                        <td>2 deaths</td>
+                                        <td>9%</td>
+                                    </tr>
+                                    <tr>
+                                        <td>18-64 years</td>
+                                        <td>8 deaths</td>
+                                        <td>35%</td>
+                                    </tr>
+                                    <tr>
+                                        <td>65+ years</td>
+                                        <td>13 deaths</td>
+                                        <td>56%</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="records-section">
+                    <div class="records-header">
+                        <h3>Mortality Records</h3>
+                        <div class="record-filters">
+                            <select id="causeFilter">
+                                <option value="all">All Causes</option>
+                                <option value="cardiovascular">Cardiovascular</option>
+                                <option value="cancer">Cancer</option>
+                                <option value="respiratory">Respiratory</option>
+                                <option value="infectious">Infectious</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <select id="ageFilter">
+                                <option value="all">All Ages</option>
+                                <option value="0-17">0-17 years</option>
+                                <option value="18-64">18-64 years</option>
+                                <option value="65+">65+ years</option>
+                            </select>
+                            <input type="date" id="dateFilter" placeholder="Filter by date">
+                        </div>
+                    </div>
+
+                    <div class="records-table-container">
+                        <table class="records-table" id="mortalityTable">
+                            <thead>
+                                <tr>
+                                    <th><i class="fas fa-user"></i> Name</th>
+                                    <th><i class="fas fa-calendar"></i> Date</th>
+                                    <th><i class="fas fa-birthday-cake"></i> Age</th>
+                                    <th><i class="fas fa-venus-mars"></i> Gender</th>
+                                    <th><i class="fas fa-disease"></i> Cause of Death</th>
+                                    <th><i class="fas fa-map-marker-alt"></i> Place</th>
+                                    <th><i class="fas fa-user-check"></i> Reported by</th>
+                                    <th><i class="fas fa-certificate"></i> Verification</th>
+                                    <th><i class="fas fa-cogs"></i> Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Juan dela Cruz</td>
+                                    <td>2023-10-15</td>
+                                    <td>72 years</td>
+                                    <td>Male</td>
+                                    <td>Myocardial Infarction</td>
+                                    <td>Home</td>
+                                    <td>Family member</td>
+                                    <td>Medical certificate obtained</td>
+                                    <td>
+                                        <button class="btn-view"><i class="fas fa-eye"></i></button>
+                                        <button class="btn-edit"><i class="fas fa-edit"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Maria Santos</td>
+                                    <td>2023-10-12</td>
+                                    <td>68 years</td>
+                                    <td>Female</td>
+                                    <td>Breast Cancer</td>
+                                    <td>City Hospital</td>
+                                    <td>BHW</td>
+                                    <td>Hospital records</td>
+                                    <td>
+                                        <button class="btn-view"><i class="fas fa-eye"></i></button>
+                                        <button class="btn-edit"><i class="fas fa-edit"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Roberto Reyes</td>
+                                    <td>2023-10-08</td>
+                                    <td>45 years</td>
+                                    <td>Male</td>
+                                    <td>Dengue Hemorrhagic Fever</td>
+                                    <td>City Hospital</td>
+                                    <td>BHW</td>
+                                    <td>Laboratory confirmed</td>
+                                    <td>
+                                        <button class="btn-view"><i class="fas fa-eye"></i></button>
+                                        <button class="btn-edit"><i class="fas fa-edit"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Ana Garcia</td>
+                                    <td>2023-10-05</td>
+                                    <td>3 years</td>
+                                    <td>Female</td>
+                                    <td>Severe Pneumonia</td>
+                                    <td>City Hospital</td>
+                                    <td>BHW</td>
+                                    <td>Medical records</td>
+                                    <td>
+                                        <button class="btn-view"><i class="fas fa-eye"></i></button>
+                                        <button class="btn-edit"><i class="fas fa-edit"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Carlos Mendoza</td>
+                                    <td>2023-10-02</td>
+                                    <td>58 years</td>
+                                    <td>Male</td>
+                                    <td>Chronic Obstructive Pulmonary Disease</td>
+                                    <td>Home</td>
+                                    <td>Family member</td>
+                                    <td>Medical certificate obtained</td>
+                                    <td>
+                                        <button class="btn-view"><i class="fas fa-eye"></i></button>
+                                        <button class="btn-edit"><i class="fas fa-edit"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="pagination">
+                        <button class="btn-prev"><i class="fas fa-chevron-left"></i> Previous</button>
+                        <span class="page-info">Page 1 of 12</span>
+                        <button class="btn-next">Next <i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+
+                <div class="reporting-tools">
+                    <h3><i class="fas fa-tools"></i> Mortality Reporting Tools</h3>
+                    <div class="records-table-container">
+                        <table class="records-table" id="toolsTable">
+                            <thead>
+                                <tr>
+                                    <th><i class="fas fa-wrench"></i> Tool</th>
+                                    <th><i class="fas fa-info-circle"></i> Description</th>
+                                    <th><i class="fas fa-cogs"></i> Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><i class="fas fa-plus-circle"></i> Add New Record</td>
+                                    <td>Report a new death for recording</td>
+                                    <td><button class="btn-edit"><i class="fas fa-plus"></i> Add Record</button></td>
+                                </tr>
+                                <tr>
+                                    <td><i class="fas fa-chart-bar"></i> Generate Statistics</td>
+                                    <td>Create mortality statistics reports</td>
+                                    <td><button class="btn-view"><i class="fas fa-chart-bar"></i> Generate</button></td>
+                                </tr>
+                                <tr>
+                                    <td><i class="fas fa-file-medical"></i> Death Certificate</td>
+                                    <td>Process death certificate requests</td>
+                                    <td><button class="btn-view"><i class="fas fa-file-medical"></i> Process</button></td>
+                                </tr>
+                                <tr>
+                                    <td><i class="fas fa-users"></i> Family Support</td>
+                                    <td>Connect families with support services</td>
+                                    <td><button class="btn-edit"><i class="fas fa-users"></i> Support</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="medical-disclaimer">
+            <p><i class="fas fa-info-circle"></i> <strong>Medical Disclaimer:</strong> This dashboard provides health monitoring tools for barangay health workers. All medical decisions should be made in consultation with qualified healthcare professionals. Data presented is for informational purposes only and does not constitute medical advice.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Filter functionality for table rows
+        document.getElementById('causeFilter').addEventListener('change', function() {
+            const filterValue = this.value;
+            const rows = document.querySelectorAll('#mortalityTable tbody tr');
+
+            rows.forEach(row => {
+                const causeText = row.cells[4].textContent.toLowerCase(); // Cause of Death column
+                if (filterValue === 'all' || causeText.includes(filterValue)) {
+                    row.style.display = 'table-row';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        });
+
+        document.getElementById('ageFilter').addEventListener('change', function() {
+            const filterValue = this.value;
+            const rows = document.querySelectorAll('#mortalityTable tbody tr');
+
+            rows.forEach(row => {
+                const ageText = row.cells[2].textContent; // Age column
+                if (filterValue === 'all') {
+                    row.style.display = 'table-row';
+                } else {
+                    // Simple age range filtering logic
+                    const ageMatch = ageText.match(/(\d+)/);
+                    if (ageMatch) {
+                        const age = parseInt(ageMatch[1]);
+                        let show = false;
+                        if (filterValue === '0-17' && age <= 17) show = true;
+                        else if (filterValue === '18-64' && age >= 18 && age <= 64) show = true;
+                        else if (filterValue === '65+' && age >= 65) show = true;
+                        row.style.display = show ? 'table-row' : 'none';
+                    }
+                }
+            });
+        });
+
+        document.getElementById('dateFilter').addEventListener('change', function() {
+            const filterDate = this.value;
+            const rows = document.querySelectorAll('#mortalityTable tbody tr');
+
+            rows.forEach(row => {
+                const recordDate = row.cells[1].textContent; // Date column
+                if (!filterDate || recordDate === filterDate) {
+                    row.style.display = 'table-row';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        });
+    </script>
+    <!-- Modal for Mortality Details -->
+    <div class="modal fade" id="mortalityModal" tabindex="-1" aria-labelledby="mortalityModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="mortalityModalLabel"><i class="fas fa-heartbeat"></i> Mortality Statistics Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>Monthly Overview</h6>
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    Total Deaths <span class="badge bg-primary rounded-pill">23</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    Deaths per 1,000 <span class="badge bg-success rounded-pill">4.2</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    Verified Causes <span class="badge bg-warning rounded-pill">78%</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Leading Causes</h6>
+                            <div class="progress mb-2">
+                                <div class="progress-bar bg-danger" role="progressbar" style="width: 32%" aria-valuenow="32" aria-valuemin="0" aria-valuemax="100">Cardiovascular 32%</div>
+                            </div>
+                            <div class="progress mb-2">
+                                <div class="progress-bar bg-secondary" role="progressbar" style="width: 18%" aria-valuenow="18" aria-valuemin="0" aria-valuemax="100">Cancer 18%</div>
+                            </div>
+                            <div class="progress mb-2">
+                                <div class="progress-bar bg-info" role="progressbar" style="width: 15%" aria-valuenow="15" aria-valuemin="0" aria-valuemax="100">Respiratory 15%</div>
+                            </div>
+                            <div class="progress mb-2">
+                                <div class="progress-bar bg-success" role="progressbar" style="width: 12%" aria-valuenow="12" aria-valuemin="0" aria-valuemax="100">Infectious 12%</div>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-dark" role="progressbar" style="width: 23%" aria-valuenow="23" aria-valuemin="0" aria-valuemax="100">Other 23%</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <h6>Age Distribution</h6>
+                        <div class="row text-center">
+                            <div class="col-4">
+                                <div class="border rounded p-2">
+                                    <h5 class="text-primary">2</h5>
+                                    <small>0-17 years (9%)</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="border rounded p-2">
+                                    <h5 class="text-success">8</h5>
+                                    <small>18-64 years (35%)</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="border rounded p-2">
+                                    <h5 class="text-warning">13</h5>
+                                    <small>65+ years (56%)</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary">Export Report</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

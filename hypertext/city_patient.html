@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City Patients Management - AI-DSUHIS</title>
+    <link rel="stylesheet" href="../style/CHO.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Additional professional styling for city_patient.html */
+        .search-filter {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .search-bar {
+            display: flex;
+            gap: 10px;
+            flex: 1;
+            min-width: 300px;
+        }
+        .search-bar input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 2px solid #e1e8ed;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        .search-bar input:focus {
+            outline: none;
+            border-color: #27374D;
+        }
+        .search-bar button {
+            background: linear-gradient(135deg, #27374D 0%, #9DB2BF 100%);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        .search-bar button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(25, 118, 210, 0.4);
+        }
+        .filters {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        .filters select {
+            padding: 12px 15px;
+            border: 2px solid #e1e8ed;
+            border-radius: 8px;
+            font-size: 1rem;
+            background: white;
+            cursor: pointer;
+            transition: border-color 0.3s ease;
+        }
+        .filters select:focus {
+            outline: none;
+            border-color: #1976D2;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #388E3C 0%, #4CAF50 100%);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(56, 142, 60, 0.4);
+        }
+        .patient-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #27374D 60%, #9DB2BF 30%, #DDE6ED 10%);
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        .stat-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #27374D;
+        }
+        .stat-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        .stat-card p {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #34495e;
+            margin-bottom: 10px;
+        }
+        .patient-table {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+        .patient-table h2 {
+            margin-bottom: 20px;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #2c3e50;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+        tr:hover {
+            background: #f8f9fa;
+        }
+        .status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .status.active {
+            background: #d4edda;
+            color: #155724;
+        }
+        .status.critical {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .status.inactive {
+            background: #fff3cd;
+            color: #856404;
+        }
+        .action-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            margin-right: 5px;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+        .action-btn.view {
+            color: #1976D2;
+        }
+        .action-btn.view:hover {
+            background: #e3f2fd;
+        }
+        .action-btn.edit {
+            color: #27374D;
+        }
+        .action-btn.edit:hover {
+            background: #fff3e0;
+        }
+        .ai-insights {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .ai-insights h2 {
+            margin-bottom: 20px;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+        }
+        .insight-card {
+            background: linear-gradient(135deg, #27374D 0%, #F7931E 100%);
+            color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+        .insight-card p {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 1rem;
+        }
+        .insight-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .insight-stats span {
+            background: rgba(255,255,255,0.2);
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+        @media (max-width: 768px) {
+            .search-filter {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .filters {
+                justify-content: center;
+            }
+            table {
+                font-size: 0.85rem;
+            }
+            th, td {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2><i class="fas fa-hospital"></i> CHO Dashboard</h2>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="CHO.html"><i class="fas fa-tachometer-alt"></i> City Overview</a></li>
+                <li><a href="city_patient.html" class="active"><i class="fas fa-users"></i> City Patients</a></li>
+                <li><a href="analytics.html"><i class="fas fa-chart-line"></i> Analytics</a></li>
+                <li><a href="system_settings.html"><i class="fas fa-cog"></i> System Settings</a></li>
+                <li><a href="index.html"><i class="fas fa-sign-out-alt"></i> Exit</a></li>
+            </ul>
+        </nav>
+    </div>
+    <div class="main-content">
+        <header>
+            <h1><i class="fas fa-users"></i> City Patients Management</h1>
+            <div class="user-info">
+                <span>Welcome, City Health Officer</span>
+                <i class="fas fa-user-tie"></i>
+            </div>
+        </header>
+        <main>
+            <section class="search-filter">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search patients by name, ID, or barangay..." id="patient-search">
+                    <button><i class="fas fa-search"></i> Search</button>
+                </div>
+                <div class="filters">
+                    <select id="barangay-filter">
+                        <option value="">All Barangays</option>
+                        <option value="zone-a">Zone A</option>
+                        <option value="zone-b">Zone B</option>
+                        <option value="zone-c">Zone C</option>
+                    </select>
+                    <select id="status-filter">
+                        <option value="">All Status</option>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                        <option value="critical">Critical</option>
+                    </select>
+                    <button class="btn-primary"><i class="fas fa-plus"></i> Add New Patient</button>
+                </div>
+            </section>
+
+            <section class="patient-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Total City Patients</h3>
+                    <p>45,230</p>
+                    <span class="trend up"><i class="fas fa-arrow-up"></i> +5.2%</span>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>Active Health Records</h3>
+                    <p>42,180</p>
+                    <span class="trend up"><i class="fas fa-arrow-up"></i> +3.8%</span>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3>Critical Cases</h3>
+                    <p>127</p>
+                    <span class="trend down"><i class="fas fa-arrow-down"></i> -12%</span>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>AI-Monitored Patients</h3>
+                    <p>8,450</p>
+                    <span class="trend up"><i class="fas fa-arrow-up"></i> +15%</span>
+                </div>
+            </section>
+
+            <section class="patient-table">
+                <h2><i class="fas fa-list"></i> Patient Records</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Patient ID</th>
+                            <th>Name</th>
+                            <th>Barangay</th>
+                            <th>Age</th>
+                            <th>Last Visit</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>PAT-001</td>
+                            <td>John Doe</td>
+                            <td>Zone A</td>
+                            <td>35</td>
+                            <td>2023-10-15</td>
+                            <td><span class="status active">Active</span></td>
+                            <td>
+                                <button class="action-btn view"><i class="fas fa-eye"></i></button>
+                                <button class="action-btn edit"><i class="fas fa-edit"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>PAT-002</td>
+                            <td>Jane Smith</td>
+                            <td>Zone B</td>
+                            <td>28</td>
+                            <td>2023-10-12</td>
+                            <td><span class="status critical">Critical</span></td>
+                            <td>
+                                <button class="action-btn view"><i class="fas fa-eye"></i></button>
+                                <button class="action-btn edit"><i class="fas fa-edit"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>PAT-003</td>
+                            <td>Michael Johnson</td>
+                            <td>Zone C</td>
+                            <td>42</td>
+                            <td>2023-10-10</td>
+                            <td><span class="status active">Active</span></td>
+                            <td>
+                                <button class="action-btn view" title="View Details"><i class="fas fa-eye"></i></button>
+                                <button class="action-btn edit" title="Edit Record"><i class="fas fa-edit"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>PAT-004</td>
+                            <td>Sarah Williams</td>
+                            <td>Zone A</td>
+                            <td>31</td>
+                            <td>2023-10-08</td>
+                            <td><span class="status active">Active</span></td>
+                            <td>
+                                <button class="action-btn view" title="View Details"><i class="fas fa-eye"></i></button>
+                                <button class="action-btn edit" title="Edit Record"><i class="fas fa-edit"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>PAT-005</td>
+                            <td>David Brown</td>
+                            <td>Zone B</td>
+                            <td>55</td>
+                            <td>2023-10-05</td>
+                            <td><span class="status inactive">Inactive</span></td>
+                            <td>
+                                <button class="action-btn view" title="View Details"><i class="fas fa-eye"></i></button>
+                                <button class="action-btn edit" title="Edit Record"><i class="fas fa-edit"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="ai-insights">
+                <h2><i class="fas fa-brain"></i> AI Health Insights</h2>
+                <div class="insight-card">
+                    <p><i class="fas fa-lightbulb"></i> AI analysis shows increased cardiovascular risk in patients aged 40+ in Zone B. Recommend targeted screening programs and lifestyle intervention campaigns.</p>
+                    <div class="insight-stats">
+                        <span>Confidence: <strong>92%</strong></span>
+                        <span>Impact Level: <strong>High</strong></span>
+                        <span>Recommended Action: <strong>Priority Screening</strong></span>
+                    </div>
+                </div>
+                <div class="insight-card">
+                    <p><i class="fas fa-chart-line"></i> Predictive model indicates potential rise in respiratory infections. Proactive vaccination drives suggested for vulnerable populations.</p>
+                    <div class="insight-stats">
+                        <span>Confidence: <strong>85%</strong></span>
+                        <span>Impact Level: <strong>Medium</strong></span>
+                        <span>Recommended Action: <strong>Vaccination Campaign</strong></span>
+                    </div>
+                </div>
+                <div class="insight-card">
+                    <p><i class="fas fa-users-cog"></i> AI recommends enhanced monitoring for diabetic patients in Zone C based on recent trends. Implement automated follow-up reminders.</p>
+                    <div class="insight-stats">
+                        <span>Confidence: <strong>88%</strong></span>
+                        <span>Impact Level: <strong>Medium</strong></span>
+                        <span>Recommended Action: <strong>Automated Monitoring</strong></span>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

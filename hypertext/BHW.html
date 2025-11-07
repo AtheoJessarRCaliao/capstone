@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barangay Health Worker Medical Dashboard</title>
+    <link rel="stylesheet" href="../style/BHW.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+</head>
+<body>
+
+    <nav class="navbar bg-body-tertiary fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#" style="color: azure;"><i class="fas fa-stethoscope" style="color:azure;"></i> BHW Dashboard</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+                <div class="offcanvas-header">
+                    <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Menu</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                </div>
+                <div class="offcanvas-body">
+                    <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="BHW.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li class="nav-item">
+                            <small class="text-muted fw-bold">RECORDS</small>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="barangay-records.html"><i class="fas fa-file-medical"></i> Barangay Records</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="patients.html"><i class="fas fa-users"></i> Patient Management</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="immunization.html"><i class="fas fa-syringe"></i> Immunization Records</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="prenatal.html"><i class="fas fa-baby"></i> Prenatal Care</a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li class="nav-item">
+                            <small class="text-muted fw-bold">MONITORING</small>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="disease-monitoring.html"><i class="fas fa-virus"></i> Disease Monitoring</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="mortality.html"><i class="fas fa-heartbeat"></i> Mortality Records</a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li class="nav-item">
+                            <small class="text-muted fw-bold">TOOLS</small>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="ai-datasets.html"><i class="fas fa-brain"></i> AI Datasets</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html"><i class="fas fa-sign-out-alt"></i> Exit</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <div class="main-content">
+        <main>
+            <div class="card welcome-card">
+                <div class="card-icon">
+                    <i class="fas fa-stethoscope"></i>
+                </div>
+                <h2>Welcome to BHW Dashboard</h2>
+                <p>Your health monitoring hub for efficient patient care and data management.</p>
+            </div>
+            <section class="cards">
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h2>Total Residents</h2>
+                    <p>500</p>
+                    <span class="trend up"><i class="fas fa-arrow-up"></i> +2%</span>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h2>Patient Enrollments</h2>
+                    <p>150</p>
+                    <span class="trend up"><i class="fas fa-arrow-up"></i> +5%</span>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-syringe"></i>
+                    </div>
+                    <h2>Total Immunizations</h2>
+                    <p>300</p>
+                    <span class="trend up"><i class="fas fa-arrow-up"></i> +10%</span>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-baby"></i>
+                    </div>
+                    <h2>Prenatal Assessments</h2>
+                    <p>10</p>
+                    <span class="trend neutral"><i class="fas fa-minus"></i> 0%</span>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h2>Vital Signs Monitoring</h2>
+                    <p>85</p>
+                    <span class="trend up"><i class="fas fa-arrow-up"></i> +15%</span>
+                </div>
+            </section>
+            <section class="data-analytics">
+                <div class="analytics-cards" style="perspective: 1000px;">
+                    <div class="analytics-card">
+                        <div class="analytics-header">
+                            <i class="fas fa-weight"></i>
+                            <h3>BMI Distribution</h3>
+                        </div>
+                        <div class="analytics-content">
+                            <div id="bmiPolarChart" style="width: 100%; height: 300px;"></div>
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <div class="analytics-header">
+                            <i class="fas fa-heartbeat"></i>
+                            <h3>Blood Pressure Trends</h3>
+                        </div>
+                        <div class="analytics-content">
+                            <div id="bloodPressureChart" style="width: 100%; height: 300px;"></div>
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <div class="analytics-header">
+                            <i class="fas fa-syringe"></i>
+                            <h3>Vaccination Coverage</h3>
+                        </div>
+                        <div class="analytics-content">
+                            <div id="vaccinationChart" style="width: 100%; height: 300px;"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="communicable-diseases">
+                <h2><i class="fas fa-virus"></i> Communicable Diseases Trends</h2>
+                <div class="analytics-cards">
+                    <div class="analytics-card full-width">
+                        <div class="analytics-header">
+                            <i class="fas fa-chart-area"></i>
+                            <h3>Monthly Disease Cases</h3>
+                        </div>
+                        <div class="analytics-content">
+                            <div id="communicableDiseasesChart" style="width: 100%; height: 400px;"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="non-communicable-diseases">
+                <h2><i class="fas fa-heart"></i> Non-Communicable Diseases Trends</h2>
+                <div class="analytics-cards">
+                    <div class="analytics-card full-width">
+                        <div class="analytics-header">
+                            <i class="fas fa-chart-area"></i>
+                            <h3>Monthly Disease Cases</h3>
+                        </div>
+                        <div class="analytics-content">
+                            <div id="nonCommunicableDiseasesChart" style="width: 100%; height: 400px;"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="recent-activities">
+                <h2><i class="fas fa-history"></i> Recent Medical Activities</h2>
+                <ul>
+                    <li><i class="fas fa-user-plus"></i> Patient John Doe enrolled on 2023-10-01 with BMI 22.5</li>
+                    <li><i class="fas fa-heartbeat"></i> Vital signs recorded for Jane Smith: BP 120/80, Temp 98.6°F, HR 72 bpm</li>
+                    <li><i class="fas fa-baby"></i> Prenatal assessment completed for Mary Johnson: Gestation 28 weeks, Fetal heart rate 140 bpm</li>
+                    <li><i class="fas fa-pills"></i> Medication adherence check for Robert Brown: 95% compliance with hypertension regimen</li>
+                    <li><i class="fas fa-syringe"></i> Vaccination administered to Emily Davis: MMR booster, no adverse reactions</li>
+                    <li><i class="fas fa-chart-line"></i> Chronic disease monitoring for Michael Wilson: Diabetes HbA1c 7.2%, stable</li>
+                </ul>
+            </section>
+
+        </main>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+        <script>
+            // Communicable Diseases Area Chart
+            var options = {
+                series: [{
+                    name: 'Dengue',
+                    data: [10, 15, 12, 18, 20, 25, 22, 28, 30, 35, 32, 38]
+                }, {
+                    name: 'ARI',
+                    data: [8, 12, 10, 14, 16, 18, 15, 20, 22, 25, 23, 28]
+                }, {
+                    name: 'Diarrhea',
+                    data: [5, 7, 6, 9, 11, 13, 10, 15, 17, 20, 18, 22]
+                }],
+                chart: {
+                    type: 'area',
+                    height: 350,
+                    toolbar: {
+                        show: false
+                    }
+                },
+                dataLabels: {
+                    enabled: false
+                },
+                stroke: {
+                    curve: 'smooth'
+                },
+                xaxis: {
+                    categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+                },
+                yaxis: {
+                    title: {
+                        text: 'Cases'
+                    }
+                },
+                fill: {
+                    type: 'gradient',
+                    gradient: {
+                        shade: 'light',
+                        type: 'vertical',
+                        opacityFrom: 0.4,
+                        opacityTo: 0.1,
+                    }
+                },
+                tooltip: {
+                    y: {
+                        formatter: function (val) {
+                            return val + " cases"
+                        }
+                    }
+                }
+            };
+
+            var chart = new ApexCharts(document.querySelector("#communicableDiseasesChart"), options);
+            chart.render();
+
+            // Non-Communicable Diseases Area Chart
+            var options2 = {
+                series: [{
+                    name: 'Hypertension',
+                    data: [20, 25, 22, 28, 30, 35, 32, 38, 40, 45, 42, 48]
+                }, {
+                    name: 'Diabetes',
+                    data: [15, 18, 16, 20, 22, 25, 23, 28, 30, 33, 31, 36]
+                }, {
+                    name: 'Cancer',
+                    data: [5, 7, 6, 9, 11, 13, 10, 15, 17, 20, 18, 22]
+                }],
+                chart: {
+                    type: 'area',
+                    height: 350,
+                    toolbar: {
+                        show: false
+                    }
+                },
+                dataLabels: {
+                    enabled: false
+                },
+                stroke: {
+                    curve: 'smooth'
+                },
+                xaxis: {
+                    categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+                },
+                yaxis: {
+                    title: {
+                        text: 'Cases'
+                    }
+                },
+                fill: {
+                    type: 'gradient',
+                    gradient: {
+                        shade: 'light',
+                        type: 'vertical',
+                        opacityFrom: 0.4,
+                        opacityTo: 0.1,
+                    }
+                },
+                tooltip: {
+                    y: {
+                        formatter: function (val) {
+                            return val + " cases"
+                        }
+                    }
+                }
+            };
+
+            var chart2 = new ApexCharts(document.querySelector("#nonCommunicableDiseasesChart"), options2);
+            chart2.render();
+
+            // BMI Distribution Polar Area Chart
+            var bmiOptions = {
+                series: [25, 50, 25],
+                chart: {
+                    type: 'polarArea',
+                    height: 250
+                },
+                labels: ['Underweight', 'Normal', 'Overweight'],
+                fill: {
+                    opacity: 0.8
+                },
+                responsive: [{
+                    breakpoint: 480,
+                    options: {
+                        chart: {
+                            width: 200
+                        },
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }],
+                tooltip: {
+                    y: {
+                        formatter: function (val) {
+                            return val + "%"
+                        }
+                    }
+                }
+            };
+
+            var bmiChart = new ApexCharts(document.querySelector("#bmiPolarChart"), bmiOptions);
+            bmiChart.render();
+
+            // Blood Pressure Trends Polar Area Chart
+            var bloodPressureOptions = {
+                series: [40, 35, 25],
+                chart: {
+                    type: 'polarArea',
+                    height: 250
+                },
+                labels: ['Normal', 'Elevated', 'Hypertension'],
+                fill: {
+                    opacity: 0.8
+                },
+                responsive: [{
+                    breakpoint: 480,
+                    options: {
+                        chart: {
+                            width: 200
+                        },
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }],
+                tooltip: {
+                    y: {
+                        formatter: function (val) {
+                            return val + "%"
+                        }
+                    }
+                }
+            };
+
+            var bloodPressureChart = new ApexCharts(document.querySelector("#bloodPressureChart"), bloodPressureOptions);
+            bloodPressureChart.render();
+
+            // Vaccination Coverage Polar Area Chart
+            var vaccinationOptions = {
+                series: [85, 78, 92],
+                chart: {
+                    type: 'polarArea',
+                    height: 250
+                },
+                labels: ['Measles', 'Polio', 'DPT'],
+                fill: {
+                    opacity: 0.8
+                },
+                responsive: [{
+                    breakpoint: 480,
+                    options: {
+                        chart: {
+                            width: 200
+                        },
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }],
+                tooltip: {
+                    y: {
+                        formatter: function (val) {
+                            return val + "%"
+                        }
+                    }
+                }
+            };
+
+            var vaccinationChart = new ApexCharts(document.querySelector("#vaccinationChart"), vaccinationOptions);
+            vaccinationChart.render();
+        </script>
+
+        <footer class="medical-disclaimer">
+            <p><i class="fas fa-info-circle"></i> <strong>Medical Disclaimer:</strong> This dashboard provides health monitoring tools for barangay health workers. All medical decisions should be made in consultation with qualified healthcare professionals. Data presented is for informational purposes only and does not constitute medical advice.</p>
+        </footer>
+    </div>
+</body>
+</html>

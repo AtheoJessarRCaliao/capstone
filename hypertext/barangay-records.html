@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barangay Health Records - BHW System</title>
+    <link rel="stylesheet" href="../style/BHW.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar bg-body-tertiary fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#"><i class="fas fa-stethoscope"></i> BHW Dashboard</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+                <div class="offcanvas-header">
+                    <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Menu</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                </div>
+                <div class="offcanvas-body">
+                    <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+                        <li class="nav-item">
+                            <a class="nav-link" href="BHW.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li class="nav-item">
+                            <small class="text-muted fw-bold">RECORDS</small>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="barangay-records.html"><i class="fas fa-file-medical"></i> Barangay Records</a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li class="nav-item">
+                            <small class="text-muted fw-bold">MONITORING</small>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="disease-monitoring.html"><i class="fas fa-virus"></i> Disease Monitoring</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="mortality.html"><i class="fas fa-heartbeat"></i> Mortality Records</a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li class="nav-item">
+                            <small class="text-muted fw-bold">TOOLS</small>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="ai-datasets.html"><i class="fas fa-brain"></i> AI Datasets</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html"><i class="fas fa-sign-out-alt"></i> Exit</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <div class="main-content">
+        <main>
+            <section class="welcome-section">
+                <div class="welcome-card">
+                    <div class="welcome-content">
+                        <h1><i class="fas fa-heartbeat"></i> Welcome to Barangay Health Records</h1>
+                        <p>Access and manage comprehensive health records for your barangay. Monitor patient care, track treatments, and ensure the well-being of your community with our integrated health management system.</p>
+                        <div class="welcome-stats">
+                            <div class="stat-item">
+                                <span class="stat-number">156</span>
+                                <span class="stat-label">Total Records</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">23</span>
+                                <span class="stat-label">Active Cases</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">98%</span>
+                                <span class="stat-label">Health Coverage</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="welcome-image">
+                        <i class="fas fa-stethoscope"></i>
+                    </div>
+                </div>
+            </section>
+
+            <section class="quick-access-section">
+                <h2><i class="fas fa-th-large"></i> Quick Access</h2>
+                <div class="quick-access-grid">
+                    <a href="patients.html" class="quick-access-card">
+                        <div class="card-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Patient Management</h3>
+                        <p>Manage patient enrollments and profiles</p>
+                    </a>
+                    <a href="immunization.html" class="quick-access-card">
+                        <div class="card-icon">
+                            <i class="fas fa-syringe"></i>
+                        </div>
+                        <h3>Immunization Records</h3>
+                        <p>Track vaccination schedules and history</p>
+                    </a>
+                    <a href="prenatal.html" class="quick-access-card">
+                        <div class="card-icon">
+                            <i class="fas fa-baby"></i>
+                        </div>
+                        <h3>Prenatal Care</h3>
+                        <p>Monitor maternal and fetal health</p>
+                    </a>
+                </div>
+            </section>
+
+            <section class="data-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-file-medical"></i> Barangay Health Records Database</h2>
+                    <div class="search-filter">
+                        <div class="search-group">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Search by patient name, diagnosis, or treatment..." id="searchInput">
+                        </div>
+                        <div class="filter-group">
+                            <label for="filterSelect">Filter by Type:</label>
+                            <select id="filterSelect">
+                                <option value="all">All Record Types</option>
+                                <option value="consultation">General Consultations</option>
+                                <option value="prenatal">Prenatal Care</option>
+                                <option value="followup">Disease Follow-ups</option>
+                                <option value="immunization">Immunizations</option>
+                                <option value="monitoring">Chronic Disease Monitoring</option>
+                                <option value="referral">Emergency Referrals</option>
+                            </select>
+                        </div>
+                        <div class="date-filter">
+                            <label for="dateFrom">From:</label>
+                            <input type="date" id="dateFrom">
+                            <label for="dateTo">To:</label>
+                            <input type="date" id="dateTo">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="records-summary">
+                    <div class="summary-stat">
+                        <span class="stat-number">156</span>
+                        <span class="stat-label">Total Records</span>
+                    </div>
+                    <div class="summary-stat">
+                        <span class="stat-number">23</span>
+                        <span class="stat-label">Active Cases</span>
+                    </div>
+                    <div class="summary-stat">
+                        <span class="stat-number">12</span>
+                        <span class="stat-label">This Month</span>
+                    </div>
+                    <div class="summary-stat">
+                        <span class="stat-number">3</span>
+                        <span class="stat-label">Referrals</span>
+                    </div>
+                </div>
+
+                <div class="records-table-container">
+                    <table class="records-table">
+                        <thead>
+                            <tr>
+                                <th><i class="fas fa-calendar"></i> Date & Time</th>
+                                <th><i class="fas fa-tag"></i> Record Type</th>
+                                <th><i class="fas fa-user"></i> Patient Information</th>
+                                <th><i class="fas fa-stethoscope"></i> Clinical Details</th>
+                                <th><i class="fas fa-pills"></i> Treatment Plan</th>
+                                <th><i class="fas fa-chart-line"></i> Status</th>
+                                <th><i class="fas fa-cogs"></i> Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="date-cell">
+                                        <span class="date">2023-10-15</span>
+                                        <span class="time">09:30 AM</span>
+                                    </div>
+                                </td>
+                                <td><span class="record-type consultation"><i class="fas fa-user-md"></i> General Consultation</span></td>
+                                <td>
+                                    <div class="patient-info">
+                                        <span class="patient-name">Maria Santos</span>
+                                        <span class="patient-details">Female, 28 years</span>
+                                        <span class="patient-id">ID: BHW-2023-0456</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="clinical-details">
+                                        <span class="complaint">Fever and productive cough for 3 days</span>
+                                        <span class="diagnosis">Upper Respiratory Tract Infection</span>
+                                        <span class="vitals">Temp: 38.5°C, BP: 120/80, RR: 20</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="treatment-plan">
+                                        <span class="medication">Amoxicillin 500mg TID × 7 days</span>
+                                        <span class="instructions">Paracetamol 500mg PRN, Hydration, Rest</span>
+                                        <span class="followup">Follow-up in 3 days</span>
+                                    </div>
+                                </td>
+                                <td><span class="status active"><i class="fas fa-circle"></i> Active Treatment</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn-view" title="View Full Record"><i class="fas fa-eye"></i></button>
+                                        <button class="btn-edit" title="Edit Record"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-print" title="Print Record"><i class="fas fa-print"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="date-cell">
+                                        <span class="date">2023-10-14</span>
+                                        <span class="time">02:15 PM</span>
+                                    </div>
+                                </td>
+                                <td><span class="record-type prenatal"><i class="fas fa-baby"></i> Prenatal Care</span></td>
+                                <td>
+                                    <div class="patient-info">
+                                        <span class="patient-name">Ana Reyes</span>
+                                        <span class="patient-details">Female, 32 years</span>
+                                        <span class="patient-id">ID: BHW-2023-0389</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="clinical-details">
+                                        <span class="complaint">Routine prenatal check-up</span>
+                                        <span class="diagnosis">24 weeks gestation - Normal</span>
+                                        <span class="vitals">BP: 110/70, FHR: 145 bpm, Weight: 58kg (+1.5kg)</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="treatment-plan">
+                                        <span class="medication">Iron supplements 60mg daily</span>
+                                        <span class="instructions">Continue prenatal vitamins, Regular exercise</span>
+                                        <span class="followup">Next visit: 28 weeks</span>
+                                    </div>
+                                </td>
+                                <td><span class="status active"><i class="fas fa-circle"></i> Active Monitoring</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn-view" title="View Full Record"><i class="fas fa-eye"></i></button>
+                                        <button class="btn-edit" title="Edit Record"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-print" title="Print Record"><i class="fas fa-print"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="date-cell">
+                                        <span class="date">2023-10-13</span>
+                                        <span class="time">10:45 AM</span>
+                                    </div>
+                                </td>
+                                <td><span class="record-type followup"><i class="fas fa-heartbeat"></i> Chronic Disease Follow-up</span></td>
+                                <td>
+                                    <div class="patient-info">
+                                        <span class="patient-name">Jose Garcia</span>
+                                        <span class="patient-details">Male, 65 years</span>
+                                        <span class="patient-id">ID: BHW-2023-0123</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="clinical-details">
+                                        <span class="complaint">Hypertension follow-up visit</span>
+                                        <span class="diagnosis">Essential Hypertension - Well controlled</span>
+                                        <span class="vitals">BP: 140/85, HR: 72 bpm, BMI: 26.2</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="treatment-plan">
+                                        <span class="medication">Amlodipine 5mg daily</span>
+                                        <span class="instructions">Low salt diet, 30 min exercise daily</span>
+                                        <span class="followup">Monthly monitoring</span>
+                                    </div>
+                                </td>
+                                <td><span class="status stable"><i class="fas fa-check-circle"></i> Stable</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn-view" title="View Full Record"><i class="fas fa-eye"></i></button>
+                                        <button class="btn-edit" title="Edit Record"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-print" title="Print Record"><i class="fas fa-print"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="date-cell">
+                                        <span class="date">2023-10-12</span>
+                                        <span class="time">08:30 AM</span>
+                                    </div>
+                                </td>
+                                <td><span class="record-type immunization"><i class="fas fa-syringe"></i> Immunization</span></td>
+                                <td>
+                                    <div class="patient-info">
+                                        <span class="patient-name">Carlos Mendoza</span>
+                                        <span class="patient-details">Male, 1 year</span>
+                                        <span class="patient-id">ID: BHW-2023-0789</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="clinical-details">
+                                        <span class="complaint">Routine immunization schedule</span>
+                                        <span class="diagnosis">MMR vaccination as per EPI schedule</span>
+                                        <span class="vitals">Temp: 36.8°C, Weight: 9.5kg</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="treatment-plan">
+                                        <span class="medication">MMR vaccine (Batch: MMR-2023-045)</span>
+                                        <span class="instructions">Subcutaneous injection, 0.5ml dose</span>
+                                        <span class="followup">Next dose due: 18 months</span>
+                                    </div>
+                                </td>
+                                <td><span class="status completed"><i class="fas fa-check"></i> Completed</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn-view" title="View Full Record"><i class="fas fa-eye"></i></button>
+                                        <button class="btn-edit" title="Edit Record"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-print" title="Print Record"><i class="fas fa-print"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="date-cell">
+                                        <span class="date">2023-10-11</span>
+                                        <span class="time">11:20 AM</span>
+                                    </div>
+                                </td>
+                                <td><span class="record-type monitoring"><i class="fas fa-chart-line"></i> Chronic Disease Monitoring</span></td>
+                                <td>
+                                    <div class="patient-info">
+                                        <span class="patient-name">Rosa Cruz</span>
+                                        <span class="patient-details">Female, 58 years</span>
+                                        <span class="patient-id">ID: BHW-2023-0567</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="clinical-details">
+                                        <span class="complaint">Type 2 Diabetes quarterly review</span>
+                                        <span class="diagnosis">Diabetes Mellitus Type 2 - Fair control</span>
+                                        <span class="vitals">FBS: 145 mg/dL, HbA1c: 7.1%, BP: 135/80</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="treatment-plan">
+                                        <span class="medication">Metformin 500mg BID</span>
+                                        <span class="instructions">Low carb diet, Daily blood glucose monitoring</span>
+                                        <span class="followup">Next review: 3 months</span>
+                                    </div>
+                                </td>
+                                <td><span class="status stable"><i class="fas fa-check-circle"></i> Stable</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn-view" title="View Full Record"><i class="fas fa-eye"></i></button>
+                                        <button class="btn-edit" title="Edit Record"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-print" title="Print Record"><i class="fas fa-print"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="date-cell">
+                                        <span class="date">2023-10-10</span>
+                                        <span class="time">07:45 PM</span>
+                                    </div>
+                                </td>
+                                <td><span class="record-type referral"><i class="fas fa-ambulance"></i> Emergency Referral</span></td>
+                                <td>
+                                    <div class="patient-info">
+                                        <span class="patient-name">Pedro Lopez</span>
+                                        <span class="patient-details">Male, 45 years</span>
+                                        <span class="patient-id">ID: BHW-2023-0890</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="clinical-details">
+                                        <span class="complaint">Severe right lower quadrant abdominal pain</span>
+                                        <span class="diagnosis">Suspected Acute Appendicitis</span>
+                                        <span class="vitals">BP: 90/60, HR: 110, Temp: 38.5°C, RR: 24</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="treatment-plan">
+                                        <span class="medication">IV fluids, Analgesics en route</span>
+                                        <span class="instructions">Immediate transfer to City Hospital ER</span>
+                                        <span class="followup">Post-operative follow-up required</span>
+                                    </div>
+                                </td>
+                                <td><span class="status referred"><i class="fas fa-external-link-alt"></i> Referred</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn-view" title="View Full Record"><i class="fas fa-eye"></i></button>
+                                        <button class="btn-edit" title="Edit Record"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-print" title="Print Record"><i class="fas fa-print"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="pagination">
+                    <button class="btn-prev"><i class="fas fa-chevron-left"></i> Previous</button>
+                    <span class="page-info">Page 1 of 15</span>
+                    <button class="btn-next">Next <i class="fas fa-chevron-right"></i></button>
+                </div>
+            </section>
+        </main>
+
+        <footer class="medical-disclaimer">
+            <p><i class="fas fa-info-circle"></i> <strong>Medical Disclaimer:</strong> This dashboard provides health monitoring tools for barangay health workers. All medical decisions should be made in consultation with qualified healthcare professionals. Data presented is for informational purposes only and does not constitute medical advice.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Enhanced search functionality
+        document.getElementById('searchInput').addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase().trim();
+            const rows = document.querySelectorAll('.records-table tbody tr');
+
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                if (text.includes(searchTerm) || searchTerm === '') {
+                    row.style.display = 'table-row';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        });
+
+        // Enhanced filter functionality
+        document.getElementById('filterSelect').addEventListener('change', function() {
+            const filterValue = this.value;
+            const rows = document.querySelectorAll('.records-table tbody tr');
+
+            rows.forEach(row => {
+                if (filterValue === 'all') {
+                    row.style.display = 'table-row';
+                } else {
+                    const recordTypeSpan = row.querySelector('.record-type');
+                    if (recordTypeSpan) {
+                        const recordType = recordTypeSpan.textContent.toLowerCase().replace(/\s+/g, '-');
+                        if (recordType.includes(filterValue)) {
+                            row.style.display = 'table-row';
+                        } else {
+                            row.style.display = 'none';
+                        }
+                    }
+                }
+            });
+        });
+
+        // Date range filtering
+        document.getElementById('dateFrom').addEventListener('change', applyDateFilter);
+        document.getElementById('dateTo').addEventListener('change', applyDateFilter);
+
+        function applyDateFilter() {
+            const dateFrom = document.getElementById('dateFrom').value;
+            const dateTo = document.getElementById('dateTo').value;
+            const rows = document.querySelectorAll('.records-table tbody tr');
+
+            rows.forEach(row => {
+                const dateCell = row.querySelector('.date');
+                if (dateCell) {
+                    const recordDate = dateCell.textContent;
+                    let showRow = true;
+
+                    if (dateFrom && recordDate < dateFrom) {
+                        showRow = false;
+                    }
+                    if (dateTo && recordDate > dateTo) {
+                        showRow = false;
+                    }
+
+                    row.style.display = showRow ? 'table-row' : 'none';
+                }
+            });
+        }
+
+        // Action button handlers
+        document.addEventListener('DOMContentLoaded', function() {
+            // View button functionality
+            document.querySelectorAll('.btn-view').forEach(button => {
+                button.addEventListener('click', function() {
+                    const row = this.closest('tr');
+                    const patientName = row.querySelector('.patient-name').textContent;
+                    alert(`Viewing full record for: ${patientName}\n\nThis would open a detailed modal or page with complete patient information.`);
+                });
+            });
+
+            // Edit button functionality
+            document.querySelectorAll('.btn-edit').forEach(button => {
+                button.addEventListener('click', function() {
+                    const row = this.closest('tr');
+                    const patientName = row.querySelector('.patient-name').textContent;
+                    alert(`Editing record for: ${patientName}\n\nThis would open an edit form with all record details.`);
+                });
+            });
+
+            // Print button functionality
+            document.querySelectorAll('.btn-print').forEach(button => {
+                button.addEventListener('click', function() {
+                    const row = this.closest('tr');
+                    const patientName = row.querySelector('.patient-name').textContent;
+                    alert(`Printing record for: ${patientName}\n\nThis would generate a printable version of the health record.`);
+                });
+            });
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

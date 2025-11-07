@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City Health Data & Reports - BHW System</title>
+    <link rel="stylesheet" href="../style/BHW.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar bg-body-tertiary fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#"><i class="fas fa-stethoscope"></i> BHW Dashboard</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+                <div class="offcanvas-header">
+                    <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Menu</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                </div>
+                <div class="offcanvas-body">
+                    <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+                        <li class="nav-item">
+                            <a class="nav-link" href="BHW.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li class="nav-item">
+                            <small class="text-muted fw-bold">RECORDS</small>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="barangay-records.html"><i class="fas fa-file-medical"></i> Barangay Records</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="city-health.html"><i class="fas fa-city"></i> City Health Data</a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li class="nav-item">
+                            <small class="text-muted fw-bold">MONITORING</small>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="disease-monitoring.html"><i class="fas fa-virus"></i> Disease Monitoring</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="mortality.html"><i class="fas fa-heartbeat"></i> Mortality Records</a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li class="nav-item">
+                            <small class="text-muted fw-bold">TOOLS</small>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="ai-datasets.html"><i class="fas fa-brain"></i> AI Datasets</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html"><i class="fas fa-sign-out-alt"></i> Exit</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <div class="main-content">
+        <main>
+            <section class="quick-access-section">
+                <h2><i class="fas fa-th-large"></i> Quick Access</h2>
+                <div class="quick-access-grid">
+                    <a href="reports.html" class="quick-access-card">
+                        <div class="card-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Reports & Analytics</h3>
+                        <p>Generate and view health reports and analytics</p>
+                    </a>
+                    <a href="disease-monitoring.html" class="quick-access-card">
+                        <div class="card-icon">
+                            <i class="fas fa-virus"></i>
+                        </div>
+                        <h3>Disease Monitoring</h3>
+                        <p>Track disease outbreaks and surveillance data</p>
+                    </a>
+                    <a href="mortality.html" class="quick-access-card">
+                        <div class="card-icon">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <h3>Mortality Records</h3>
+                        <p>Access mortality statistics and death records</p>
+                    </a>
+                </div>
+            </section>
+
+            <section class="data-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-city"></i> City Health Data & Reports</h2>
+                    <div class="report-filters">
+                        <select id="reportType">
+                            <option value="all">All Reports</option>
+                            <option value="monthly">Monthly Reports</option>
+                            <option value="quarterly">Quarterly Reports</option>
+                            <option value="annual">Annual Reports</option>
+                        </select>
+                        <select id="dataCategory">
+                            <option value="all">All Categories</option>
+                            <option value="population">Population Health</option>
+                            <option value="disease">Disease Surveillance</option>
+                            <option value="immunization">Immunization Coverage</option>
+                            <option value="mortality">Mortality Statistics</option>
+                        </select>
+                        <button class="btn-export"><i class="fas fa-download"></i> Export Data</button>
+                    </div>
+                </div>
+
+                <div class="data-overview">
+                    <div class="overview-card">
+                        <h3>Population Statistics</h3>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <span class="stat-value">45,230</span>
+                                <span class="stat-label">Total Population</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value">12,450</span>
+                                <span class="stat-label">Children (0-17)</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value">28,650</span>
+                                <span class="stat-label">Adults (18-64)</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value">4,130</span>
+                                <span class="stat-label">Elderly (65+)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="overview-card">
+                        <h3>Health Indicators</h3>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <span class="stat-value">87.5%</span>
+                                <span class="stat-label">Immunization Coverage</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value">2.3%</span>
+                                <span class="stat-label">Malnutrition Rate</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value">1.8%</span>
+                                <span class="stat-label">Hypertension Prevalence</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value">4.2%</span>
+                                <span class="stat-label">Diabetes Prevalence</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reports-section">
+                    <h3>Available Reports</h3>
+                    <div class="reports-grid">
+                        <div class="report-card">
+                            <div class="report-icon">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <div class="report-content">
+                                <h4>Monthly Health Bulletin</h4>
+                                <p>Comprehensive monthly health statistics and trends</p>
+                                <span class="report-date">October 2023</span>
+                            </div>
+                            <div class="report-actions">
+                                <button class="btn-view"><i class="fas fa-eye"></i> View</button>
+                                <button class="btn-download"><i class="fas fa-download"></i> Download</button>
+                            </div>
+                        </div>
+
+                        <div class="report-card">
+                            <div class="report-icon">
+                                <i class="fas fa-virus"></i>
+                            </div>
+                            <div class="report-content">
+                                <h4>Disease Surveillance Report</h4>
+                                <p>Weekly disease monitoring and outbreak alerts</p>
+                                <span class="report-date">Week 42, 2023</span>
+                            </div>
+                            <div class="report-actions">
+                                <button class="btn-view"><i class="fas fa-eye"></i> View</button>
+                                <button class="btn-download"><i class="fas fa-download"></i> Download</button>
+                            </div>
+                        </div>
+
+                        <div class="report-card">
+                            <div class="report-icon">
+                                <i class="fas fa-syringe"></i>
+                            </div>
+                            <div class="report-content">
+                                <h4>Immunization Coverage Report</h4>
+                                <p>Vaccination rates by age group and vaccine type</p>
+                                <span class="report-date">Q3 2023</span>
+                            </div>
+                            <div class="report-actions">
+                                <button class="btn-view"><i class="fas fa-eye"></i> View</button>
+                                <button class="btn-download"><i class="fas fa-download"></i> Download</button>
+                            </div>
+                        </div>
+
+                        <div class="report-card">
+                            <div class="report-icon">
+                                <i class="fas fa-heartbeat"></i>
+                            </div>
+                            <div class="report-content">
+                                <h4>Mortality Statistics</h4>
+                                <p>Death rates by cause and demographic factors</p>
+                                <span class="report-date">Annual 2023</span>
+                            </div>
+                            <div class="report-actions">
+                                <button class="btn-view"><i class="fas fa-eye"></i> View</button>
+                                <button class="btn-download"><i class="fas fa-download"></i> Download</button>
+                            </div>
+                        </div>
+
+                        <div class="report-card">
+                            <div class="report-icon">
+                                <i class="fas fa-baby"></i>
+                            </div>
+                            <div class="report-content">
+                                <h4>Maternal & Child Health Report</h4>
+                                <p>Prenatal care, delivery outcomes, and child health</p>
+                                <span class="report-date">September 2023</span>
+                            </div>
+                            <div class="report-actions">
+                                <button class="btn-view"><i class="fas fa-eye"></i> View</button>
+                                <button class="btn-download"><i class="fas fa-download"></i> Download</button>
+                            </div>
+                        </div>
+
+                        <div class="report-card">
+                            <div class="report-icon">
+                                <i class="fas fa-pills"></i>
+                            </div>
+                            <div class="report-content">
+                                <h4>Medication Usage Report</h4>
+                                <p>Common medications dispensed and usage patterns</p>
+                                <span class="report-date">Q3 2023</span>
+                            </div>
+                            <div class="report-actions">
+                                <button class="btn-view"><i class="fas fa-download"></i> Download</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="data-visualization">
+                    <h3>Health Trends Visualization</h3>
+                    <div class="chart-container">
+                        <div class="chart-placeholder">
+                            <i class="fas fa-chart-line"></i>
+                            <p>Interactive health data visualization would be displayed here</p>
+                            <small>Charts showing disease trends, population health indicators, and service utilization</small>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="medical-disclaimer">
+            <p><i class="fas fa-info-circle"></i> <strong>Medical Disclaimer:</strong> This dashboard provides health monitoring tools for barangay health workers. All medical decisions should be made in consultation with qualified healthcare professionals. Data presented is for informational purposes only and does not constitute medical advice.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Filter functionality
+        document.getElementById('reportType').addEventListener('change', function() {
+            const filterValue = this.value;
+            const reports = document.querySelectorAll('.report-card');
+
+            reports.forEach(report => {
+                if (filterValue === 'all') {
+                    report.style.display = 'block';
+                } else {
+                    // In a real implementation, reports would have data attributes for filtering
+                    report.style.display = 'block'; // Placeholder - show all for now
+                }
+            });
+        });
+
+        document.getElementById('dataCategory').addEventListener('change', function() {
+            const filterValue = this.value;
+            const reports = document.querySelectorAll('.report-card');
+
+            reports.forEach(report => {
+                if (filterValue === 'all') {
+                    report.style.display = 'block';
+                } else {
+                    // In a real implementation, reports would have data attributes for filtering
+                    report.style.display = 'block'; // Placeholder - show all for now
+                }
+            });
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+/* General Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #F0F0F0;
+    min-height: 100vh;
+    color: #333;
+}
+
+/* Main Content */
+.main-content {
+    min-height: 100vh;
+}
+
+main {
+    padding: 40px;
+    padding-top: 140px;
+}
+
+/* Dashboard Header */
+.dashboard-header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 20px;
+    background: linear-gradient(135deg, #96A78D 0%, #B6CEB4 100%);
+    border-radius: 12px;
+    color: white;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.dashboard-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.dashboard-header p {
+    font-size: 1.2rem;
+    margin: 0;
+    opacity: 0.9;
+}
+
+
+
+
+
+
+
+
+
+/* Medical Disclaimer */
+.medical-disclaimer {
+    background: #f8f9fa;
+    border-top: 2px solid #96A78D;
+    padding: 20px 40px;
+    margin-top: 40px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #555;
+    line-height: 1.5;
+}
+
+.medical-disclaimer p {
+    margin: 0;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.medical-disclaimer i {
+    color: #96A78D;
+    margin-right: 8px;
+}

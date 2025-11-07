@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Immunization Tracking - BHW Dashboard</title>
+    <link rel="stylesheet" href="../style/BHW.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar bg-body-tertiary fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#"><i class="fas fa-stethoscope"></i> BHW Dashboard</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+                <div class="offcanvas-header">
+                    <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Menu</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                </div>
+                <div class="offcanvas-body">
+                    <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+                        <li class="nav-item">
+                            <a class="nav-link" href="BHW.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li class="nav-item">
+                            <small class="text-muted fw-bold">RECORDS</small>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="barangay-records.html"><i class="fas fa-file-medical"></i> Barangay Records</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="patients.html"><i class="fas fa-users"></i> Patient Management</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="immunization.html"><i class="fas fa-syringe"></i> Immunization Records</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="prenatal.html"><i class="fas fa-baby"></i> Prenatal Care</a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li class="nav-item">
+                            <small class="text-muted fw-bold">MONITORING</small>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="disease-monitoring.html"><i class="fas fa-virus"></i> Disease Monitoring</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="mortality.html"><i class="fas fa-heartbeat"></i> Mortality Records</a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li class="nav-item">
+                            <small class="text-muted fw-bold">TOOLS</small>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="ai-datasets.html"><i class="fas fa-brain"></i> AI Datasets</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html"><i class="fas fa-sign-out-alt"></i> Exit</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <main>
+            <section class="welcome-section">
+                <div class="welcome-card">
+                    <div class="welcome-content">
+                        <h1><i class="fas fa-syringe"></i> Welcome to Immunization Tracking</h1>
+                        <p>Manage vaccination schedules, track immunization records, and ensure timely vaccine administration for your community. Monitor coverage rates and maintain accurate vaccination histories.</p>
+                        <div class="welcome-stats">
+                            <div class="stat-item">
+                                <span class="stat-number">25</span>
+                                <span class="stat-label">Today</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">180</span>
+                                <span class="stat-label">This Month</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">95%</span>
+                                <span class="stat-label">Coverage Rate</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="welcome-image">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                </div>
+            </section>
+
+            <section class="cards">
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-syringe"></i>
+                    </div>
+                    <h2>Immunizations Today</h2>
+                    <p>25</p>
+                    <span class="trend up"><i class="fas fa-arrow-up"></i> +12%</span>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h2>Scheduled This Week</h2>
+                    <p>45</p>
+                    <span class="trend up"><i class="fas fa-arrow-up"></i> +6%</span>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h2>Completed This Month</h2>
+                    <p>180</p>
+                    <span class="trend up"><i class="fas fa-arrow-up"></i> +10%</span>
+                </div>
+
+            </section>
+            <div class="content-grid">
+                <section class="quick-actions">
+                    <h2><i class="fas fa-bolt"></i> Quick Actions</h2>
+                    <div class="action-buttons">
+                        <button class="action-btn" id="recordImmunizationBtn"><i class="fas fa-plus"></i> Record Immunization</button>
+                        <button class="action-btn" id="scheduleAppointmentBtn"><i class="fas fa-calendar-plus"></i> Schedule Appointment</button>
+                        <button class="action-btn"><i class="fas fa-bell"></i> Send Reminders</button>
+                    </div>
+                </section>
+                <section class="recent-activities">
+                    <h2><i class="fas fa-history"></i> Recent Immunization Activities</h2>
+                    <ul>
+                        <li><i class="fas fa-syringe"></i> MMR vaccine administered to Carlos Mendoza</li>
+                        <li><i class="fas fa-calendar-plus"></i> DPT schedule set for Sofia Alvarez</li>
+                        <li><i class="fas fa-check-circle"></i> Polio vaccination completed for Miguel Torres</li>
+                        <li><i class="fas fa-bell"></i> Reminder sent for Hepatitis B due date</li>
+                    </ul>
+                </section>
+            </div>
+            <section class="immunization-schedule">
+                <h2><i class="fas fa-calendar"></i> Today's Immunization Schedule</h2>
+                <div class="records-table-container">
+                    <table class="records-table" id="scheduleTable">
+                        <thead>
+                            <tr>
+                                <th><i class="fas fa-clock"></i> Time</th>
+                                <th><i class="fas fa-user"></i> Patient Name</th>
+                                <th><i class="fas fa-syringe"></i> Vaccine</th>
+                                <th><i class="fas fa-chart-line"></i> Status</th>
+                                <th><i class="fas fa-cogs"></i> Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>9:00 AM</td>
+                                <td>Anna Garcia</td>
+                                <td>BCG</td>
+                                <td><span class="status pending"><i class="fas fa-circle"></i> Pending</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn-view" title="View Details"><i class="fas fa-eye"></i></button>
+                                        <button class="btn-edit" title="Mark Done"><i class="fas fa-check"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>10:30 AM</td>
+                                <td>Roberto Santos</td>
+                                <td>DPT</td>
+                                <td><span class="status completed"><i class="fas fa-circle"></i> Completed</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn-view" title="View Details"><i class="fas fa-eye"></i></button>
+                                        <button class="btn-edit" title="Edit Record"><i class="fas fa-edit"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2:00 PM</td>
+                                <td>Maria Cruz</td>
+                                <td>MMR</td>
+                                <td><span class="status pending"><i class="fas fa-circle"></i> Pending</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn-view" title="View Details"><i class="fas fa-eye"></i></button>
+                                        <button class="btn-edit" title="Mark Done"><i class="fas fa-check"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Immunization Recording Modal -->
+    <div id="immunizationModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-syringe"></i> Record Immunization</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="immunizationForm">
+                    <div class="form-section">
+                        <h3><i class="fas fa-user"></i> Patient Selection</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="patientName">Patient Name *</label>
+                                <select id="patientName" name="patientName" required>
+                                    <option value="">Select Patient</option>
+                                    <option value="john-doe">John Doe</option>
+                                    <option value="jane-smith">Jane Smith</option>
+                                    <option value="mary-johnson">Mary Johnson</option>
+                                    <option value="anna-garcia">Anna Garcia</option>
+                                    <option value="roberto-santos">Roberto Santos</option>
+                                    <option value="maria-cruz">Maria Cruz</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="patientId">Patient ID</label>
+                                <input type="text" id="patientId" name="patientId" readonly placeholder="Auto-filled">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-vial"></i> Vaccine Details</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="vaccineType">Vaccine Type *</label>
+                                <select id="vaccineType" name="vaccineType" required>
+                                    <option value="">Select Vaccine</option>
+                                    <option value="bcg">BCG (Tuberculosis)</option>
+                                    <option value="hepb">Hepatitis B</option>
+                                    <option value="dpt">DPT (Diphtheria, Pertussis, Tetanus)</option>
+                                    <option value="hib">Hib (Haemophilus influenzae type b)</option>
+                                    <option value="polio">Polio (Oral/Injectable)</option>
+                                    <option value="pneumococcal">Pneumococcal</option>
+                                    <option value="rotavirus">Rotavirus</option>
+                                    <option value="measles">Measles</option>
+                                    <option value="mmr">MMR (Measles, Mumps, Rubella)</option>
+                                    <option value="chickenpox">Chickenpox (Varicella)</option>
+                                    <option value="hepa">Hepatitis A</option>
+                                    <option value="typhoid">Typhoid</option>
+                                    <option value="hpv">HPV</option>
+                                    <option value="covid19">COVID-19</option>
+                                    <option value="influenza">Influenza (Flu)</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="vaccineBrand">Vaccine Brand/Manufacturer</label>
+                                <input type="text" id="vaccineBrand" name="vaccineBrand" placeholder="e.g., Pfizer, Moderna">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="batchNumber">Batch/Lot Number</label>
+                                <input type="text" id="batchNumber" name="batchNumber" placeholder="e.g., ABC123">
+                            </div>
+                            <div class="form-group">
+                                <label for="expirationDate">Expiration Date</label>
+                                <input type="date" id="expirationDate" name="expirationDate">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-calendar-check"></i> Administration Details</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="administrationDate">Administration Date *</label>
+                                <input type="date" id="administrationDate" name="administrationDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="administrationTime">Administration Time</label>
+                                <input type="time" id="administrationTime" name="administrationTime">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="doseNumber">Dose Number *</label>
+                                <select id="doseNumber" name="doseNumber" required>
+                                    <option value="">Select Dose</option>
+                                    <option value="1">1st Dose</option>
+                                    <option value="2">2nd Dose</option>
+                                    <option value="3">3rd Dose</option>
+                                    <option value="4">4th Dose</option>
+                                    <option value="5">5th Dose</option>
+                                    <option value="booster">Booster</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="route">Route of Administration *</label>
+                                <select id="route" name="route" required>
+                                    <option value="">Select Route</option>
+                                    <option value="oral">Oral</option>
+                                    <option value="intramuscular">Intramuscular (IM)</option>
+                                    <option value="subcutaneous">Subcutaneous (SC)</option>
+                                    <option value="intradermal">Intradermal</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="site">Injection Site (if applicable)</label>
+                                <select id="site" name="site">
+                                    <option value="">Select Site</option>
+                                    <option value="left-arm">Left Arm</option>
+                                    <option value="right-arm">Right Arm</option>
+                                    <option value="left-thigh">Left Thigh</option>
+                                    <option value="right-thigh">Right Thigh</option>
+                                    <option value="oral">Oral</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="administeredBy">Administered By *</label>
+                                <input type="text" id="administeredBy" name="administeredBy" required placeholder="Health Worker Name">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="adverseEvents">Adverse Events/Reactions</label>
+                                <textarea id="adverseEvents" name="adverseEvents" placeholder="Note any adverse events or reactions"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="nextDueDate">Next Dose Due Date</label>
+                                <input type="date" id="nextDueDate" name="nextDueDate">
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancelImmunizationBtn">Cancel</button>
+                <button type="submit" form="immunizationForm" class="btn btn-primary" id="submitImmunizationBtn">Record Immunization</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Schedule Appointment Modal -->
+    <div id="appointmentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-calendar-plus"></i> Schedule Immunization Appointment</h2>
+                <span class="close" id="appointmentCloseBtn">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="appointmentForm">
+                    <div class="form-section">
+                        <h3><i class="fas fa-user"></i> Patient Information</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="apptPatientName">Patient Name *</label>
+                                <select id="apptPatientName" name="apptPatientName" required>
+                                    <option value="">Select Patient</option>
+                                    <option value="john-doe">John Doe</option>
+                                    <option value="jane-smith">Jane Smith</option>
+                                    <option value="mary-johnson">Mary Johnson</option>
+                                    <option value="anna-garcia">Anna Garcia</option>
+                                    <option value="roberto-santos">Roberto Santos</option>
+                                    <option value="maria-cruz">Maria Cruz</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="apptPatientId">Patient ID</label>
+                                <input type="text" id="apptPatientId" name="apptPatientId" readonly placeholder="Auto-filled">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-vial"></i> Vaccine Information</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="apptVaccineType">Vaccine Type *</label>
+                                <select id="apptVaccineType" name="apptVaccineType" required>
+                                    <option value="">Select Vaccine</option>
+                                    <option value="bcg">BCG (Tuberculosis)</option>
+                                    <option value="hepb">Hepatitis B</option>
+                                    <option value="dpt">DPT (Diphtheria, Pertussis, Tetanus)</option>
+                                    <option value="hib">Hib (Haemophilus influenzae type b)</option>
+                                    <option value="polio">Polio (Oral/Injectable)</option>
+                                    <option value="pneumococcal">Pneumococcal</option>
+                                    <option value="rotavirus">Rotavirus</option>
+                                    <option value="measles">Measles</option>
+                                    <option value="mmr">MMR (Measles, Mumps, Rubella)</option>
+                                    <option value="chickenpox">Chickenpox (Varicella)</option>
+                                    <option value="hepa">Hepatitis A</option>
+                                    <option value="typhoid">Typhoid</option>
+                                    <option value="hpv">HPV</option>
+                                    <option value="covid19">COVID-19</option>
+                                    <option value="influenza">Influenza (Flu)</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="apptDoseNumber">Dose Number *</label>
+                                <select id="apptDoseNumber" name="apptDoseNumber" required>
+                                    <option value="">Select Dose</option>
+                                    <option value="1">1st Dose</option>
+                                    <option value="2">2nd Dose</option>
+                                    <option value="3">3rd Dose</option>
+                                    <option value="4">4th Dose</option>
+                                    <option value="5">5th Dose</option>
+                                    <option value="booster">Booster</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-calendar-check"></i> Appointment Details</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="apptDate">Appointment Date *</label>
+                                <input type="date" id="apptDate" name="apptDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="apptTime">Appointment Time *</label>
+                                <input type="time" id="apptTime" name="apptTime" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="apptLocation">Location *</label>
+                                <select id="apptLocation" name="apptLocation" required>
+                                    <option value="">Select Location</option>
+                                    <option value="barangay-health-station">Barangay Health Station</option>
+                                    <option value="city-health-office">City Health Office</option>
+                                    <option value="mobile-clinic">Mobile Clinic</option>
+                                    <option value="school-clinic">School Clinic</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="apptPriority">Priority Level</label>
+                                <select id="apptPriority" name="apptPriority">
+                                    <option value="normal">Normal</option>
+                                    <option value="urgent">Urgent</option>
+                                    <option value="follow-up">Follow-up</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="apptNotes">Additional Notes</label>
+                                <textarea id="apptNotes" name="apptNotes" placeholder="Any special instructions or notes for the appointment"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="apptScheduledBy">Scheduled By</label>
+                                <input type="text" id="apptScheduledBy" name="apptScheduledBy" placeholder="Health Worker Name">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-bell"></i> Reminder Settings</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="sendReminder">Send Reminder</label>
+                                <input type="checkbox" id="sendReminder" name="sendReminder" checked>
+                            </div>
+                            <div class="form-group">
+                                <label for="reminderDays">Days Before Appointment</label>
+                                <select id="reminderDays" name="reminderDays">
+                                    <option value="1">1 day</option>
+                                    <option value="3">3 days</option>
+                                    <option value="7">7 days</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancelAppointmentBtn">Cancel</button>
+                <button type="submit" form="appointmentForm" class="btn btn-primary" id="submitAppointmentBtn">Schedule Appointment</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get modal elements
+        const immunizationModal = document.getElementById('immunizationModal');
+        const recordBtn = document.getElementById('recordImmunizationBtn');
+        const closeBtn = document.querySelector('#immunizationModal .close');
+        const cancelBtn = document.getElementById('cancelImmunizationBtn');
+        const immunizationForm = document.getElementById('immunizationForm');
+
+        // Patient ID mapping
+        const patientIds = {
+            'john-doe': 'P001',
+            'jane-smith': 'P002',
+            'mary-johnson': 'P003',
+            'anna-garcia': 'P004',
+            'roberto-santos': 'P005',
+            'maria-cruz': 'P006'
+        };
+
+        // Open modal
+        recordBtn.onclick = function() {
+            immunizationModal.style.display = 'block';
+        }
+
+        // Close modal functions
+        closeBtn.onclick = function() {
+            immunizationModal.style.display = 'none';
+        }
+
+        cancelBtn.onclick = function() {
+            immunizationModal.style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target == immunizationModal) {
+                immunizationModal.style.display = 'none';
+            }
+        }
+
+        // Auto-fill patient ID when patient is selected
+        document.getElementById('patientName').addEventListener('change', function() {
+            const selectedValue = this.value;
+            const patientIdField = document.getElementById('patientId');
+            if (selectedValue && patientIds[selectedValue]) {
+                patientIdField.value = patientIds[selectedValue];
+            } else {
+                patientIdField.value = '';
+            }
+        });
+
+        // Set default administration date to today
+        document.getElementById('administrationDate').valueAsDate = new Date();
+
+        // Form submission
+        immunizationForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Basic validation
+            const requiredFields = ['patientName', 'vaccineType', 'administrationDate', 'doseNumber', 'route', 'administeredBy'];
+            let isValid = true;
+
+            requiredFields.forEach(field => {
+                const element = document.getElementById(field);
+                if (!element.value.trim()) {
+                    element.style.borderColor = 'red';
+                    isValid = false;
+                } else {
+                    element.style.borderColor = '#ddd';
+                }
+            });
+
+            if (isValid) {
+                // Here you would typically send the data to a server
+                alert('Immunization record saved successfully!');
+                immunizationModal.style.display = 'none';
+                immunizationForm.reset();
+                document.getElementById('patientId').value = '';
+            } else {
+                alert('Please fill in all required fields.');
+            }
+        });
+
+        // Reset border colors on input
+        document.querySelectorAll('#immunizationModal input, #immunizationModal select, #immunizationModal textarea').forEach(element => {
+            element.addEventListener('input', function() {
+                this.style.borderColor = '#ddd';
+            });
+        });
+
+        // Schedule Appointment Modal
+        const appointmentModal = document.getElementById('appointmentModal');
+        const scheduleBtn = document.getElementById('scheduleAppointmentBtn');
+        const appointmentCloseBtn = document.getElementById('appointmentCloseBtn');
+        const cancelAppointmentBtn = document.getElementById('cancelAppointmentBtn');
+        const appointmentForm = document.getElementById('appointmentForm');
+
+        // Open appointment modal
+        scheduleBtn.onclick = function() {
+            appointmentModal.style.display = 'block';
+        }
+
+        // Close appointment modal functions
+        appointmentCloseBtn.onclick = function() {
+            appointmentModal.style.display = 'none';
+        }
+
+        cancelAppointmentBtn.onclick = function() {
+            appointmentModal.style.display = 'none';
+        }
+
+        // Close appointment modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target == appointmentModal) {
+                appointmentModal.style.display = 'none';
+            }
+        }
+
+        // Auto-fill patient ID for appointment
+        document.getElementById('apptPatientName').addEventListener('change', function() {
+            const selectedValue = this.value;
+            const patientIdField = document.getElementById('apptPatientId');
+            if (selectedValue && patientIds[selectedValue]) {
+                patientIdField.value = patientIds[selectedValue];
+            } else {
+                patientIdField.value = '';
+            }
+        });
+
+        // Set default appointment date to tomorrow
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        document.getElementById('apptDate').valueAsDate = tomorrow;
+
+        // Set default scheduled by
+        document.getElementById('apptScheduledBy').value = 'Health Worker';
+
+        // Appointment form submission
+        appointmentForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Basic validation
+            const requiredFields = ['apptPatientName', 'apptVaccineType', 'apptDoseNumber', 'apptDate', 'apptTime', 'apptLocation'];
+            let isValid = true;
+
+            requiredFields.forEach(field => {
+                const element = document.getElementById(field);
+                if (!element.value.trim()) {
+                    element.style.borderColor = 'red';
+                    isValid = false;
+                } else {
+                    element.style.borderColor = '#ddd';
+                }
+            });
+
+            if (isValid) {
+                // Here you would typically send the data to a server
+                alert('Immunization appointment scheduled successfully!');
+                appointmentModal.style.display = 'none';
+                appointmentForm.reset();
+                document.getElementById('apptPatientId').value = '';
+                document.getElementById('apptDate').valueAsDate = tomorrow;
+                document.getElementById('apptScheduledBy').value = 'Health Worker';
+            } else {
+                alert('Please fill in all required fields.');
+            }
+        });
+
+        // Reset border colors on input for appointment form
+        document.querySelectorAll('#appointmentModal input, #appointmentModal select, #appointmentModal textarea').forEach(element => {
+            element.addEventListener('input', function() {
+                this.style.borderColor = '#ddd';
+            });
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

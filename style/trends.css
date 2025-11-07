@@ -1,0 +1,78 @@
+/* Enrollment Trends */
+.enrollment-trends {
+    margin-top: 40px;
+}
+
+.enrollment-trends h2 {
+    margin-bottom: 20px;
+    color: #2c3e50;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.trend-tabs {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+    gap: 10px;
+}
+
+.tab-button {
+    background: #f8f9fa;
+    border: 2px solid #96A78D;
+    color: #96A78D;
+    padding: 10px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.tab-button:hover {
+    background: #96A78D;
+    color: white;
+}
+
+.tab-button.active {
+    background: #96A78D;
+    color: white;
+    box-shadow: 0 4px 8px rgba(150, 167, 141, 0.3);
+}
+
+.trend-chart-container {
+    position: relative;
+}
+
+.trend-chart {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    display: none;
+}
+
+.trend-chart.active {
+    display: block;
+}
+
+.trend-chart h3 {
+    margin-bottom: 15px;
+    color: #2c3e50;
+    font-size: 1.1rem;
+    text-align: center;
+}
+
+.line-chart {
+    width: 100%;
+    height: 200px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+/* Communicable Diseases Trends */
+.communicable-diseases {
+    margin-top: 40px;
+}
