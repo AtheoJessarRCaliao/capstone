@@ -6,6 +6,7 @@
     <title>Patient Management - BHW Dashboard</title>
     <link rel="stylesheet" href="../style/BHW.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<<<<<<< HEAD
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body>
@@ -98,6 +99,35 @@
                 </div>
             </section>
 
+=======
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2><i class="fas fa-heartbeat"></i> BHW Dashboard</h2>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="BHW.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="patients.html"><i class="fas fa-users"></i> Patients</a></li>
+                <li><a href="immunization.html"><i class="fas fa-syringe"></i> Immunizations</a></li>
+                <li><a href="prenatal.html"><i class="fas fa-baby"></i> Prenatal</a></li>
+                <li><a href="reports.html"><i class="fas fa-chart-line"></i> Reports</a></li>
+                <li><a href="settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+                <li><a href="index.html"><i class="fas fa-sign-out-alt"></i> Exit</a></li>
+            </ul>
+        </nav>
+    </div>
+    <div class="main-content">
+        <header>
+            <h1><i class="fas fa-users"></i> Patient Management</h1>
+            <div class="user-info">
+                <span>Welcome, Health Worker</span>
+                <i class="fas fa-user-circle"></i>
+            </div>
+        </header>
+        <main>
+>>>>>>> c26db48a03d2db728e32963de03149f318b6db17
             <section class="cards">
                 <div class="card">
                     <div class="card-icon">
@@ -134,9 +164,15 @@
             </section>
             <div class="content-grid">
                 <section class="quick-actions">
+<<<<<<< HEAD
                     <h2><i class="fas fa-tasks"></i> Quick Actions</h2>
                     <div class="action-buttons">
                         <button class="action-btn" id="registerPatientBtn"><i class="fas fa-user-plus"></i> Register New Patient</button>
+=======
+                    <h2><i class="fas fa-bolt"></i> Quick Actions</h2>
+                    <div class="action-buttons">
+                        <button class="action-btn" id="registerPatientBtn"><i class="fas fa-user-plus"></i> Register New Patient</button>   
+>>>>>>> c26db48a03d2db728e32963de03149f318b6db17
                         <button class="action-btn"><i class="fas fa-file-export"></i> Export Patient List</button>
                     </div>
                 </section>
@@ -152,6 +188,7 @@
             </div>
             <section class="patient-list">
                 <h2><i class="fas fa-list"></i> Patient List</h2>
+<<<<<<< HEAD
                 <div class="records-table-container">
                     <table class="records-table" id="patientTable">
                         <thead>
@@ -212,6 +249,45 @@
         <footer class="medical-disclaimer">
             <p><i class="fas fa-info-circle"></i> <strong>Medical Disclaimer:</strong> This dashboard provides health monitoring tools for barangay health workers. All medical decisions should be made in consultation with qualified healthcare professionals. Data presented is for informational purposes only and does not constitute medical advice.</p>
         </footer>
+=======
+                <div class="patient-cards">
+                    <div class="patient-card">
+                        <div class="patient-info">
+                            <h3>John Doe</h3>
+                            <p>Age: 35 | Last Visit: 2023-10-01</p>
+                            <span class="status active">Active</span>
+                        </div>
+                        <div class="patient-actions">
+                            <button class="btn-small">View</button>
+                            <button class="btn-small">Edit</button>
+                        </div>
+                    </div>
+                    <div class="patient-card">
+                        <div class="patient-info">
+                            <h3>Jane Smith</h3>
+                            <p>Age: 28 | Last Visit: 2023-09-28</p>
+                            <span class="status active">Active</span>
+                        </div>
+                        <div class="patient-actions">
+                            <button class="btn-small">View</button>
+                            <button class="btn-small">Edit</button>
+                        </div>
+                    </div>
+                    <div class="patient-card">
+                        <div class="patient-info">
+                            <h3>Mary Johnson</h3>
+                            <p>Age: 42 | Last Visit: 2023-09-25</p>
+                            <span class="status follow-up">Follow-up</span>
+                        </div>
+                        <div class="patient-actions">
+                            <button class="btn-small">View</button>
+                            <button class="btn-small">Edit</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+>>>>>>> c26db48a03d2db728e32963de03149f318b6db17
     </div>
 
     <!-- Patient Registration Modal -->
@@ -380,6 +456,7 @@
             });
 
             if (isValid) {
+<<<<<<< HEAD
                 // Get form data
                 const formData = new FormData(patientForm);
                 const patientData = {
@@ -407,11 +484,18 @@
                 modal.style.display = 'none';
                 patientForm.reset();
                 document.getElementById('age').value = '';
+=======
+                // Here you would typically send the data to a server
+                alert('Patient registered successfully!');
+                modal.style.display = 'none';
+                patientForm.reset();
+>>>>>>> c26db48a03d2db728e32963de03149f318b6db17
             } else {
                 alert('Please fill in all required fields.');
             }
         });
 
+<<<<<<< HEAD
         // Function to add patient to table
         function addPatientToTable(patient) {
             const table = document.getElementById('patientTable').getElementsByTagName('tbody')[0];
@@ -451,6 +535,8 @@
             }
         }
 
+=======
+>>>>>>> c26db48a03d2db728e32963de03149f318b6db17
         // Reset border colors on input
         document.querySelectorAll('input, select, textarea').forEach(element => {
             element.addEventListener('input', function() {
