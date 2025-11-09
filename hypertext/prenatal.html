@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="../style/BHW.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
 
@@ -73,137 +74,169 @@
 </nav>
 
 <div class="main-content">
-    <main>
-        <section class="welcome-section">
-            <div class="welcome-card">
-                <div class="welcome-content">
-                    <h1><i class="fas fa-baby"></i> Welcome to Prenatal Care</h1>
-                    <p>Comprehensive maternal health monitoring and pregnancy care management system for barangay health workers. Track pregnancies, schedule checkups, and ensure healthy outcomes for mothers and babies.</p>
-                    <div class="welcome-stats">
-                        <div class="stat-item">
-                            <span class="stat-number">18</span>
-                            <span class="stat-label">Active Cases</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-number">12</span>
-                            <span class="stat-label">Checkups Today</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-number">3</span>
-                            <span class="stat-label">High Risk</span>
+        <main>
+            <section class="welcome-section">
+                <div class="welcome-card">
+                    <div class="welcome-content">
+                        <h1><i class="fas fa-baby"></i> Welcome to Prenatal Care</h1>
+                        <p>Comprehensive maternal health monitoring and pregnancy management for expecting mothers in our community. Track gestational progress, monitor fetal development, and ensure safe deliveries.</p>
+                        <div class="welcome-stats">
+                            <div class="stat-item">
+                                <span class="stat-number">18</span>
+                                <span class="stat-label">Active Cases</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">12</span>
+                                <span class="stat-label">This Month</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">95%</span>
+                                <span class="stat-label">Healthy Outcomes</span>
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div class="welcome-image">
-                    <i class="fas fa-heartbeat"></i>
-                </div>
-            </div>
-        </section>
-
-        <section class="cards">
-            <div class="card">
-                <div class="card-icon">
-                    <i class="fas fa-baby"></i>
-                </div>
-                <h2>Active Prenatal Cases</h2>
-                <p>18</p>
-                <span class="trend up"><i class="fas fa-arrow-up"></i> +15%</span>
-            </div>
-            <div class="card">
-                <div class="card-icon">
-                    <i class="fas fa-calendar-check"></i>
-                </div>
-                <h2>Checkups This Week</h2>
-                <p>12</p>
-                <span class="trend up"><i class="fas fa-arrow-up"></i> +8%</span>
-            </div>
-            <div class="card">
-                <div class="card-icon">
-                    <i class="fas fa-heartbeat"></i>
-                </div>
-                <h2>High-Risk Pregnancies</h2>
-                <p>3</p>
-                <span class="trend neutral"><i class="fas fa-minus"></i> 0%</span>
-            </div>
-            <div class="card">
-                <div class="card-icon">
-                    <i class="fas fa-birthday-cake"></i>
-                </div>
-                <h2>Due This Month</h2>
-                <p>5</p>
-                <span class="trend up"><i class="fas fa-arrow-up"></i> +25%</span>
-            </div>
-        </section>
-
-        <div class="content-grid">
-            <section class="quick-actions">
-                <h2><i class="fas fa-bolt"></i> Quick Actions</h2>
-                <div class="action-buttons">
-                    <button class="action-btn"><i class="fas fa-plus"></i> New Prenatal Registration</button>
-                    <button class="action-btn"><i class="fas fa-calendar-plus"></i> Schedule Checkup</button>
-                    <button class="action-btn"><i class="fas fa-file-medical"></i> Record Checkup</button>
+                    <div class="welcome-image">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
                 </div>
             </section>
-            <section class="recent-activities">
-                <h2><i class="fas fa-history"></i> Recent Prenatal Activities</h2>
-                <ul>
-                    <li><i class="fas fa-plus"></i> New prenatal case registered for Elena Vargas</li>
-                    <li><i class="fas fa-calendar-check"></i> Monthly checkup completed for Rosa Martinez</li>
-                    <li><i class="fas fa-heartbeat"></i> High-risk monitoring initiated for Carmen Lopez</li>
-                    <li><i class="fas fa-birthday-cake"></i> Delivery preparation for Ana Rivera</li>
-                </ul>
-            </section>
-        </div>
 
-        <section class="prenatal-schedule">
-            <h2><i class="fas fa-calendar"></i> Upcoming Prenatal Checkups</h2>
-            <div class="prenatal-cards">
-                <div class="prenatal-card">
-                    <div class="prenatal-date">
-                        <h3>2023-10-05</h3>
-                    </div>
-                    <div class="prenatal-info">
-                        <h4>Maria Santos</h4>
-                        <p>Gestation: 24 weeks</p>
-                        <span class="status normal">Normal</span>
-                    </div>
-                    <div class="prenatal-actions">
-                        <button class="btn-small">View</button>
-                        <button class="btn-small">Schedule</button>
+            <section class="quick-access-section">
+                <h2><i class="fas fa-th-large"></i> Quick Access</h2>
+                <div class="quick-access-grid">
+                    <button class="quick-access-card" id="scheduleCheckupBtn">
+                        <div class="card-icon">
+                            <i class="fas fa-calendar-plus"></i>
+                        </div>
+                        <h3>Schedule Checkup</h3>
+                        <p>Book prenatal appointments</p>
+                    </button>
+                    <button class="quick-access-card" id="recordCheckupBtn">
+                        <div class="card-icon">
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                        <h3>Record Checkup</h3>
+                        <p>Document prenatal visit details</p>
+                    </button>
+                    <button class="quick-access-card" id="highRiskBtn">
+                        <div class="card-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <h3>High Risk Cases</h3>
+                        <p>Monitor critical pregnancies</p>
+                    </button>
+                    <button class="quick-access-card" id="generateReportBtn">
+                        <div class="card-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <h3>Generate Report</h3>
+                        <p>Create prenatal care reports</p>
+                    </button>
+                </div>
+            </section>
+
+            <section class="data-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-baby"></i> Prenatal Database</h2>
+                    <button id="registerPrenatalBtn" class="btn btn-primary add-patient-btn">
+                        <i class="fas fa-user-plus"></i> Add New Prenatal Case
+                    </button>
+                    <div class="search-filter">
+                        <div class="search-group">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Search by patient name, gestational age, or status..." id="searchInput">
+                        </div>
+                        <div class="filter-group">
+                            <label for="filterSelect">Filter by Status:</label>
+                            <select id="filterSelect">
+                                <option value="all">All Cases</option>
+                                <option value="active">Active</option>
+                                <option value="follow-up">Follow-up</option>
+                                <option value="high-risk">High Risk</option>
+                                <option value="completed">Completed</option>
+                            </select>
+                        </div>
+                        <div class="date-filter">
+                            <label for="dateFrom">From:</label>
+                            <input type="date" id="dateFrom">
+                            <label for="dateTo">To:</label>
+                            <input type="date" id="dateTo">
+                        </div>
                     </div>
                 </div>
-                <div class="prenatal-card">
-                    <div class="prenatal-date">
-                        <h3>2023-10-07</h3>
+
+                <div class="records-summary">
+                    <div class="summary-stat">
+                        <span class="stat-number">18</span>
+                        <span class="stat-label">Total Cases</span>
                     </div>
-                    <div class="prenatal-info">
-                        <h4>Josefina Reyes</h4>
-                        <p>Gestation: 32 weeks</p>
-                        <span class="status high-risk">High Risk</span>
+                    <div class="summary-stat">
+                        <span class="stat-number">12</span>
+                        <span class="stat-label">Active This Month</span>
                     </div>
-                    <div class="prenatal-actions">
-                        <button class="btn-small">View</button>
-                        <button class="btn-small">Schedule</button>
+                    <div class="summary-stat">
+                        <span class="stat-number">3</span>
+                        <span class="stat-label">High Risk Cases</span>
                     </div>
-                </div>
-                <div class="prenatal-card">
-                    <div class="prenatal-date">
-                        <h3>2023-10-10</h3>
-                    </div>
-                    <div class="prenatal-info">
-                        <h4>Luisa Fernandez</h4>
-                        <p>Gestation: 28 weeks</p>
-                        <span class="status normal">Normal</span>
-                    </div>
-                    <div class="prenatal-actions">
-                        <button class="btn-small">View</button>
-                        <button class="btn-small">Schedule</button>
+                    <div class="summary-stat">
+                        <span class="stat-number">5</span>
+                        <span class="stat-label">Due This Month</span>
                     </div>
                 </div>
-            </div>
-        </section>
-    </main>
-</div>
+
+                <div class="records-table-container">
+                    <table class="records-table" id="prenatalTable">
+                        <thead>
+                            <tr>
+                                <th><i class="fas fa-user"></i> Patient Name</th>
+                                <th><i class="fas fa-calendar-week"></i> Gestational Age</th>
+                                <th><i class="fas fa-calendar-alt"></i> Due Date</th>
+                                <th><i class="fas fa-chart-line"></i> Status</th>
+                                <th><i class="fas fa-cogs"></i> Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Maria Santos</td>
+                                <td>24 weeks</td>
+                                <td>2024-02-15</td>
+                                <td><span class="status active"><i class="fas fa-circle"></i> Active</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn-view" title="View Prenatal Record"><i class="fas fa-eye"></i></button>
+                                        <button class="btn-edit" title="Edit Prenatal Record"><i class="fas fa-edit"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Rosa Martinez</td>
+                                <td>16 weeks</td>
+                                <td>2024-03-20</td>
+                                <td><span class="status active"><i class="fas fa-circle"></i> Active</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn-view" title="View Prenatal Record"><i class="fas fa-eye"></i></button>
+                                        <button class="btn-edit" title="Edit Prenatal Record"><i class="fas fa-edit"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Carmen Lopez</td>
+                                <td>32 weeks</td>
+                                <td>2024-01-10</td>
+                                <td><span class="status high-risk"><i class="fas fa-exclamation-triangle"></i> High Risk</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn-view" title="View Prenatal Record"><i class="fas fa-eye"></i></button>
+                                        <button class="btn-edit" title="Edit Prenatal Record"><i class="fas fa-edit"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
 
 <!-- New Prenatal Registration Modal -->
 <div id="prenatalModal" class="modal">
@@ -355,9 +388,9 @@
 </div>
 
 <script>
-    // Get modal elements
+    // Modal Management
     const prenatalModal = document.getElementById('prenatalModal');
-    const newPrenatalBtn = document.querySelector('.action-btn:nth-child(1)'); // First button: New Prenatal Registration
+    const registerPrenatalBtn = document.getElementById('registerPrenatalBtn');
     const prenatalCloseBtn = document.getElementById('prenatalCloseBtn');
     const cancelPrenatalBtn = document.getElementById('cancelPrenatalBtn');
     const prenatalForm = document.getElementById('prenatalForm');
@@ -372,8 +405,8 @@
         'maria-cruz': 'P006'
     };
 
-    // Open modal
-    newPrenatalBtn.onclick = function() {
+    // Open registration modal
+    registerPrenatalBtn.onclick = function() {
         prenatalModal.style.display = 'block';
     }
 
@@ -467,7 +500,132 @@
             this.style.borderColor = '#ddd';
         });
     });
+
+    // Quick Actions functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        // Quick Actions buttons
+        const scheduleCheckupBtn = document.getElementById('scheduleCheckupBtn');
+        const recordCheckupBtn = document.getElementById('recordCheckupBtn');
+        const highRiskBtn = document.getElementById('highRiskBtn');
+        const generateReportBtn = document.getElementById('generateReportBtn');
+
+        scheduleCheckupBtn.addEventListener('click', function() {
+            alert('Opening appointment scheduler for prenatal checkup');
+            // Here you would open a scheduling modal or navigate to scheduler
+        });
+
+        recordCheckupBtn.addEventListener('click', function() {
+            alert('Opening checkup recording form');
+            // Here you would open a checkup recording modal
+        });
+
+        highRiskBtn.addEventListener('click', function() {
+            // Filter table to show only high-risk cases
+            const filterSelect = document.getElementById('filterSelect');
+            filterSelect.value = 'high-risk';
+            filterSelect.dispatchEvent(new Event('change'));
+            alert('Filtered to show high-risk prenatal cases');
+        });
+
+        generateReportBtn.addEventListener('click', function() {
+            alert('Generating prenatal care report...');
+            // Here you would generate and download a report
+        });
+
+        // Search functionality
+        const searchInput = document.getElementById('searchInput');
+        const filterSelect = document.getElementById('filterSelect');
+        const table = document.getElementById('prenatalTable');
+        const tbody = table.querySelector('tbody');
+
+        function filterTable() {
+            const searchTerm = searchInput.value.toLowerCase();
+            const filterValue = filterSelect.value;
+            const rows = tbody.querySelectorAll('tr');
+
+            rows.forEach(row => {
+                const cells = row.querySelectorAll('td');
+                const patientName = cells[0].textContent.toLowerCase();
+                const gestationalAge = cells[1].textContent.toLowerCase();
+                const status = cells[3].textContent.toLowerCase();
+
+                const matchesSearch = patientName.includes(searchTerm) || gestationalAge.includes(searchTerm) || status.includes(searchTerm);
+                const matchesFilter = filterValue === 'all' || status.includes(filterValue.toLowerCase());
+
+                row.style.display = matchesSearch && matchesFilter ? '' : 'none';
+            });
+        }
+
+        searchInput.addEventListener('input', filterTable);
+        filterSelect.addEventListener('change', filterTable);
+
+        // Action buttons functionality
+        tbody.addEventListener('click', function(e) {
+            const target = e.target.closest('button');
+            if (!target) return;
+
+            const row = target.closest('tr');
+            const patientName = row.cells[0].textContent;
+
+            if (target.classList.contains('btn-view')) {
+                alert(`Viewing prenatal record for ${patientName}`);
+                // Here you would open a view modal or navigate to detail page
+            } else if (target.classList.contains('btn-edit')) {
+                alert(`Editing prenatal record for ${patientName}`);
+                // Here you would open an edit modal
+            }
+        });
+    });
 </script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<footer class="professional-footer">
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4><i class="fas fa-stethoscope"></i> Barangay Health System</h4>
+            <p>Empowering communities with comprehensive health monitoring and management tools for better healthcare delivery.</p>
+            <div class="footer-links">
+                <a href="about.html" class="footer-link">About Us</a>
+                <a href="privacy.html" class="footer-link">Privacy Policy</a>
+                <a href="terms.html" class="footer-link">Terms of Service</a>
+            </div>
+        </div>
+
+        <div class="footer-section">
+            <h4><i class="fas fa-phone"></i> Contact & Support</h4>
+            <p><i class="fas fa-envelope"></i> support@bhw-system.ph</p>
+            <p><i class="fas fa-phone"></i> Emergency: 911</p>
+            <p><i class="fas fa-clock"></i> 24/7 Health Support</p>
+            <button class="contact-btn" onclick="openContactModal()">
+                <i class="fas fa-comments"></i> Get Support
+            </button>
+        </div>
+
+        <div class="footer-section">
+            <h4><i class="fas fa-info-circle"></i> Medical Disclaimer</h4>
+            <p>This dashboard provides health monitoring tools for barangay health workers. All medical decisions should be made in consultation with qualified healthcare professionals.</p>
+            <div class="disclaimer-note">
+                <strong>Data presented is for informational purposes only and does not constitute medical advice.</strong>
+            </div>
+        </div>
+
+        <div class="footer-section">
+            <h4><i class="fas fa-share-alt"></i> Connect With Us</h4>
+            <div class="social-links">
+                <a href="#" class="social-link" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-link" title="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-link" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="social-link" title="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+            <div class="newsletter">
+                <input type="email" placeholder="Subscribe to updates" class="newsletter-input">
+                <button class="newsletter-btn"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+
+</footer>
+
 </body>
 </html>
